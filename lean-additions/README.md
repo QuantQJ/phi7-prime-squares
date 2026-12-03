@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Six further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Eleven further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -45,6 +45,22 @@ Imports `CandidateIndexSixteenExtension`.
 
 This is the lower bound in the index proposition, in the form used by the two-hyperplane corollary: every point of the generic curve has degree at least 16. It uses the polynomial-ring valuation directly, so no iterated Laurent series field, completeness or defect argument is needed. The theorem gives `≥ 16`; divisibility of the degree by 16 is not proved and is not used by the corollary.
 
+## `CandidateLexValuation.lean`, `CandidateTwoHyperplanes.lean` — the two-hyperplane statement
+
+- `CandidateLexValuation`: the leading-exponent valuation on `k(A_0, …, A_{n-1})` for any `n`; `val_sq_eq_prod` (the values of the variables are independent modulo squares).
+- `exists_index_no_relation`: at a point `b` of the curve there is an index `i₀` such that every linear relation `∑ c_i b_i = 0` over the base field has `c_{i₀} ≠ 0` or `c = 0`.
+- `generic_no_common_point`: let `F = k(A_0, …, A_5)` and `r_0, …, r_5 ∈ k` distinct. In any extension field of `F`, a nonzero solution of `A_i * b_i ^ 2 = s + t * r_i` satisfies no two linearly independent linear relations with coefficients in `F`.
+
+This is the two-hyperplane corollary. It is proved directly from the valuation, without the upper bound 16 for hyperplane sections and without any finiteness assumption on the extension.
+
+## `CandidateEliminantNonvanishing.lean`, `CandidateGenericEliminant.lean`, `CandidateEliminantPolynomial.lean` — the eliminant is nonzero
+
+- `exists_eliminant_ne_zero`: homogeneous forms over a field with no common zero other than the origin in any extension field generate every monomial of some degree `D`, and some choice of rows `monomial * form` of degree `D` has nonzero coefficient determinant. `D` is not explicit.
+- `generic_eliminant_ne_zero`: this for the four quadrics of the generic curve and two independent linear forms over `k(A_0, …, A_5)`.
+- `exists_generic_eliminant`: with `P = k[A_0, …, A_5]` and linear forms whose coefficients in `P` are homogeneous of degree `e`, there are `D` and rows such that the determinant `R ∈ P` is nonzero, is homogeneous of degree `∑` over rows of (1 for a quadric row, `e` for a linear row), and maps to zero under every ring homomorphism from `P` to a field at which the six specialized forms have a common zero other than the origin.
+
+So the resultant step is machine-checked in this form: a nonzero homogeneous polynomial in the alpha variables, with coefficients in `k`, vanishing at every specialization with a common zero. Its degree is at most `max(1, e)` times the number of monomials of degree `D` in six variables; `D` is fixed but not computed, so the manuscript's number 640 is replaced by an unspecified constant.
+
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
 Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type coefficient matrix: rows are monomial multiples of the six forms in degree five, columns are the 252 monomials of degree five in the beta variables.
@@ -56,12 +72,12 @@ Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type
 
 This route gives a nonzero homogeneous eliminant of a fixed degree, at most `252 * 19`, rather than the resultant degree 640 of the paper. The counting step uses only that the degree is fixed, so the exponent is unchanged and only the implied constant differs.
 
-Not yet proved: that the six forms span every form of degree five over the generic alpha field. This is the nonvanishing of the eliminant; it needs the two-hyperplane corollary and an effective statement that forms without a common zero generate everything from a fixed degree on (Macaulay's theorem gives degree five; a different effective route would change the degree and hence the bound `252 * 19`).
+The nonvanishing is proved in the modules above, with an unspecified degree `D` in place of five.
 
 ## Still outside Lean
 
-- For the two-hyperplane corollary: the upper bound 16 for the degree of a point on a hyperplane section of the generic curve, the deduction that two independent hyperplanes share no point, and the descent from the split field `k(A_0, …, A_4)` with `k ⊇ ℚ(ζ_7)` to the rational generic alpha field.
-- The nonvanishing of the eliminant (see above), and the instantiation of the determinant with the actual six forms.
+- The identification of the manuscript's objects with these: its alpha coordinates over `ℚ` versus the variables `A_i` over `k ⊇ ℚ(ζ_7)` (a linear change of variables and a descent of the coefficient field), its two auxiliary forms as `c`, `d` with their linear independence over the generic field, and its curve as `A_i b_i^2 = s + t r_i`.
+- The instantiation of the determinant with the manuscript's actual two auxiliary forms.
 - The Evertse–Silverman multiplicity bound.
 - The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
 
