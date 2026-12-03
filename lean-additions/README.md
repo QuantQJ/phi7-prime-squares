@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Sixteen further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Twenty-four further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -68,7 +68,7 @@ This is the two-hyperplane corollary. It is proved directly from the valuation, 
 - `exists_generic_eliminant`: with `P = k[A_0, …, A_5]` and linear forms whose coefficients in `P` are homogeneous of degree `e`, there are rows of degree `genDegree` such that the determinant `R ∈ P` is nonzero, is homogeneous of degree `∑` over rows of (1 for a quadric row, `e` for a linear row), and maps to zero under every ring homomorphism from `P` to a field at which the six specialized forms have a common zero other than the origin.
 - `sum_rowDeg_le`: that degree is at most `max 1 e` times the number of rows.
 
-So the resultant step is machine-checked with a degree bound that is the same for all auxiliary pairs: the degree of `R` is at most `max 1 e * M`, where `M` is the number of monomials of degree 559 in six variables (`Fintype.card (Cols genDegree)`; as a number, `binomial(564, 5) = 467189912112`, an identity not itself checked in Lean). The bound is far from the manuscript's 640 and no attempt was made to reduce it; the counting step uses only that it is fixed.
+So the resultant step is machine-checked with a degree bound that is the same for all auxiliary pairs: the degree of `R` is at most `max 1 e * M`, where `M` is the number of monomials of degree 559 in six variables (`Fintype.card (Cols genDegree) = 467189912112`, proved in `CandidateEliminantDegreeNumber`). The bound is far from the manuscript's 640 and no attempt was made to reduce it; the counting step uses only that it is fixed.
 
 ## `CandidateRationalEliminant.lean` — the manuscript's coordinates
 
@@ -86,6 +86,17 @@ Let `ζ` be a primitive seventh root of unity in a field `K` of characteristic z
 - `conjugate_equations`: if `a`, `β` are rational coordinate vectors and `x` is rational with `(∑ a_j ζ^j) (∑ β_j ζ^j)^2 = x - ζ`, then `(∑ a_j r_i^j) (∑ β_j r_i^j)^2 = x - r_i` for all six `i`. (The polynomial identity holds modulo the minimal polynomial of `ζ`, which is the seventh cyclotomic polynomial, and each `r_i` is a root of it.)
 - `exists_cyclotomic_eliminant`: `exists_rational_eliminant` with the curve hypothesis replaced by the single equation `α β² = x - ζ` in `K`, with the same degree bound.
 
+## Counting: integer cones, boxes and the height exponent
+
+- `CandidateIntegerConeCount.real_cone_count`: a finite set of integer six-vectors on which a nonzero homogeneous rational polynomial of degree `d` vanishes, with nonzero first coordinate of absolute value at most `N` and the other five coordinates within `R` of centres depending on the first, has at most `(2N+1) * d * (⌈2R⌉+2)^4` elements. Uses `CandidateHomogeneous`, `CandidateGrid` and `CandidateHomogeneousGrid` from `phi7-lean-artifact/`.
+- `CandidatePermutedConeCount.permuted_cone_count`: the same with any coordinate as the radial one.
+- `CandidateBoxAssignment`: the floor-based assignment of normalized five-dimensional directions to `(2M+1)^5` integer labels.
+- `CandidateBoxConeCount.box_cone_count`: the sum over boxes; each box may have its own polynomial, coordinate order and centres, with one degree bound `D` for all boxes.
+- `CandidateBoxEliminantCount.box_count_cyclotomic`: the box count with the eliminants supplied by `exists_cyclotomic_eliminant`. Its inputs are, for each box, two auxiliary rows of rational polynomials homogeneous of degree `e` with a nonzero `2 × 2` minor, and for each integer alpha vector a rational `β ≠ 0` with `α β² = t - ζ` satisfying the two auxiliary relations of its box. The conclusion is `|A| ≤ (2M+1)^5 * (2N+1) * degreeBound e * (⌈2R⌉+2)^4` with `degreeBound e = max 1 e * Fintype.card (Cols genDegree)`.
+- `CandidateRoundedBoxCount`: the rounded count at the manuscript's scales is at most `20250000 * D * C^5 * H^(9999/10000)`. Imports `CandidateCone` from `phi7-lean-artifact/`.
+- `CandidateCyclotomicHeightCount.cyclotomic_count_at_height`: the two combined, `|A| ≤ 20250000 * degreeBound e * C^5 * H^(9999/10000)`, from the cyclotomic identity, the auxiliary rows and explicit radial and cone bounds.
+- `CandidateEliminantDegreeNumber`: `Fintype.card (Cols genDegree) = 467189912112` and `degreeBound 19 = 8876608330128`.
+
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
 Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type coefficient matrix: rows are monomial multiples of the six forms in degree five, columns are the 252 monomials of degree five in the beta variables.
@@ -101,8 +112,9 @@ The nonvanishing is proved in the modules above, in degree 559 in place of five.
 
 ## Still outside Lean
 
-- The Evertse–Silverman multiplicity bound.
-- The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
+- The Evertse–Silverman multiplicity bound (a cited input).
+- The construction, from the counted prime-square pairs, of the auxiliary rows and of the direction, radial and cone data assumed by `cyclotomic_count_at_height`.
+- The passage from the count of alpha vectors to the two hypotheses of `powerSaving_of_labels`, and the sum over dyadic blocks.
 
 ## Compile
 
@@ -114,6 +126,9 @@ lake env lean CandidateIndexSixteenValuation.lean
 lake env lean CandidateEliminationDeterminant.lean
 # Eliminant chain: NormMatrix -> NormBezout -> UniformGeneration -> GenericEliminant
 #   -> EliminantPolynomial -> RationalEliminant -> ConjugateEquations.
+# Counting chain (after CandidateHomogeneous, CandidateGrid, CandidateHomogeneousGrid, CandidateCone
+# from the artifact): IntegerConeCount -> PermutedConeCount, BoxAssignment -> BoxConeCount
+#   -> BoxEliminantCount (also needs ConjugateEquations) -> RoundedBoxCount -> CyclotomicHeightCount.
 # The index-16 modules form a chain: Valuation -> Degree -> Extension -> GenericValuation.
 # Build each to an .olean (lean -o build/<Name>.olean <Name>.lean) with build/ on LEAN_PATH.
 ```
