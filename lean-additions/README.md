@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Twenty-four further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Twenty-five further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -96,6 +96,14 @@ Let `ζ` be a primitive seventh root of unity in a field `K` of characteristic z
 - `CandidateRoundedBoxCount`: the rounded count at the manuscript's scales is at most `20250000 * D * C^5 * H^(9999/10000)`. Imports `CandidateCone` from `phi7-lean-artifact/`.
 - `CandidateCyclotomicHeightCount.cyclotomic_count_at_height`: the two combined, `|A| ≤ 20250000 * degreeBound e * C^5 * H^(9999/10000)`, from the cyclotomic identity, the auxiliary rows and explicit radial and cone bounds.
 - `CandidateEliminantDegreeNumber`: `Fintype.card (Cols genDegree) = 467189912112` and `degreeBound 19 = 8876608330128`.
+
+## `CandidateBoxAuxiliaries.lean` — from vanishing minors to the auxiliary rows
+
+Imports `CandidateProjectiveAuxiliaries` and `CandidateDenominator` from `phi7-lean-artifact/` and `CandidateRationalEliminant`.
+
+- `det_eq_zero_of_abs_lt`: a rational determinant whose rows are cleared to integers by `d i` and whose absolute value is less than `1 / |∏ d i|` is zero.
+- `chart_minor_ne_zero`: rows of degree-19 forms independent over the chart field have a `2 × 2` minor that is a nonzero polynomial.
+- `box_auxiliary_rows`: if every `212520 × 212520` minor of the normalized evaluation matrix of a family of points vanishes, there are two rows of rational forms, homogeneous of degree 19, with a nonzero `2 × 2` minor, whose auxiliary relations vanish at every point of the family. These are the row hypotheses of `box_count_cyclotomic`.
 
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
