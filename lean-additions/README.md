@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Twenty-six further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Twenty-seven further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -96,6 +96,15 @@ Let `ζ` be a primitive seventh root of unity in a field `K` of characteristic z
 - `CandidateRoundedBoxCount`: the rounded count at the manuscript's scales is at most `20250000 * D * C^5 * H^(9999/10000)`. Imports `CandidateCone` from `phi7-lean-artifact/`.
 - `CandidateCyclotomicHeightCount.cyclotomic_count_at_height`: the two combined, `|A| ≤ 20250000 * degreeBound e * C^5 * H^(9999/10000)`, from the cyclotomic identity, the auxiliary rows and explicit radial and cone bounds.
 - `CandidateEliminantDegreeNumber`: `Fintype.card (Cols genDegree) = 467189912112` and `degreeBound 19 = 8876608330128`.
+
+## `CandidateArithmeticSize.lean` — size and integrality of the arithmetic coordinates
+
+Imports `CandidatePrimeSquareChartReduction` from `phi7-lean-artifact/` and `CandidateMinorVanishing`.
+
+- `coords_integer`: the power-basis coordinates of an element of the ring of integers of `K` are integers.
+- `alpha_coords_le`: if `β ^ 2 * α = x - ζ` and the coordinates of `β` are at most `B`, then `Norm(β) ^ 2 * |α_i| ≤ S1 * B ^ 10 * (|x| + 1)` (adjugate of the multiplication matrix; no embeddings).
+- `exists_arithmetic_point`: there are constants `C`, `S` such that for `H ≥ 1`, a prime `p ≠ 7`, `H < x ≤ 2H`, `p ≥ H ^ (249999 / 100000)` and `p ^ 2 ∣ Φ₇(x)` there are integer vectors `a`, `b`, a chart `j` and a chart point `z` with `x - ζ = (Σ a_i ζ^i) (Σ b_i ζ^i) ^ 2`, `|Norm(Σ b_i ζ^i)| = p`, `b_j ≠ 0`, `a ≠ 0`, `z_0 = 1 / x`, the reset point in `normRegion j (C ^ 6)⁻¹`, the chart matrix equation, the beta ratio identities, and `|a_k| ^ 19 * |b_j| ≤ S * H ^ (3807715527 / 5000 / 212520)` for every `k`.
+- `arithmetic_box_rows`: `box_rows` restated for chart points `z` lying in the weighted box around a centre `c`; its hypotheses on each point are the conclusions of `exists_arithmetic_point`.
 
 ## `CandidateMinorVanishing.lean` — the large minors vanish on a weighted box
 
