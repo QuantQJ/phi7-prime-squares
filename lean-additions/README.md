@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Three further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Four further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -19,6 +19,15 @@ Imports Mathlib only.
 
 This is the step `16 ∣ [Γ_E : Γ_L]` in the proof of the index proposition, proved without Smith normal form.
 
+## `CandidateIndexSixteenDegree.lean` — from value groups to field degree
+
+Imports `CandidateIndexSixteenValuation`.
+
+- `linearIndependent_of_distinct_cosets`: elements of a valued extension field whose values lie in distinct cosets of the values of the base field are linearly independent over the base field.
+- `sixteen_le_finrank`: a finite extension `E / L` with a valuation on `E`, such that the values of `A 1, …, A 6 ∈ L` are affinely independent modulo squares of values of `L` and the `r i - r j` are valuation units, which contains a point `A i * b i ^ 2 = s + t * r i`, has degree at least 16.
+
+This replaces the paper's appeal to the degree formula for complete discretely valued fields: only the inequality `[Γ_E : Γ_L] ≤ [E : L]` is used, with no completeness or defect hypothesis.
+
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
 Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type coefficient matrix: rows are monomial multiples of the six forms in degree five, columns are the 252 monomials of degree five in the beta variables.
@@ -34,7 +43,7 @@ Not yet proved: that the six forms span every form of degree five over the gener
 
 ## Still outside Lean
 
-- The equality of field degree and value-group index for finite extensions of the iterated Laurent series field, the passage to closed points of the generic curve, and the two-hyperplane corollary.
+- For the index proposition: the construction of the rank-five valuation on the generic alpha field and its extension to an arbitrary finite extension; the upper bound 16 for the degree of a point on a hyperplane section; the two-hyperplane corollary.
 - The nonvanishing of the eliminant (see above), and the instantiation of the determinant with the actual six forms.
 - The Evertse–Silverman multiplicity bound.
 - The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
@@ -47,4 +56,5 @@ With the artifact built (see `phi7-lean-artifact/README.md`), from the Lake proj
 LEAN_PATH=/path/to/phi7-lean-artifact/.candidate-build:$(lake env printenv LEAN_PATH) lean CandidateFinalAssembly.lean
 lake env lean CandidateIndexSixteenValuation.lean
 lake env lean CandidateEliminationDeterminant.lean
+# CandidateIndexSixteenDegree.lean imports CandidateIndexSixteenValuation: build that to an .olean first and add its directory to LEAN_PATH
 ```
