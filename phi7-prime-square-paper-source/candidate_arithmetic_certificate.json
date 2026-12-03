@@ -1,0 +1,376 @@
+{
+  "status": "PASS",
+  "scope": "exact arithmetic only; analytic/geometric claims require separate proof",
+  "delta": "1/100000",
+  "grid_exponent": "3331/20000",
+  "alpha_exponent": "16667/100000",
+  "beta_exponent": "83333/200000",
+  "coefficient_dimension": 42504,
+  "monomial_dimension": 255024,
+  "minor_size": 212520,
+  "minimum_nullity": 42505,
+  "Taylor_weight_sum": "3816946891/5000",
+  "denominator_cost": "3807715527/5000",
+  "strict_margin": "2307841/1250",
+  "resultant_alpha_degree": 640,
+  "base_count_exponent": "9999/10000",
+  "small_U_count_exponent": "9993/10000",
+  "proposed_final_exponent": "19999/20000",
+  "selected_jets": [
+    {
+      "s_degree": 0,
+      "epsilon_degree": 0,
+      "multiplicity_used": 1
+    },
+    {
+      "s_degree": 1,
+      "epsilon_degree": 0,
+      "multiplicity_used": 5
+    },
+    {
+      "s_degree": 2,
+      "epsilon_degree": 0,
+      "multiplicity_used": 15
+    },
+    {
+      "s_degree": 3,
+      "epsilon_degree": 0,
+      "multiplicity_used": 35
+    },
+    {
+      "s_degree": 4,
+      "epsilon_degree": 0,
+      "multiplicity_used": 70
+    },
+    {
+      "s_degree": 5,
+      "epsilon_degree": 0,
+      "multiplicity_used": 126
+    },
+    {
+      "s_degree": 6,
+      "epsilon_degree": 0,
+      "multiplicity_used": 210
+    },
+    {
+      "s_degree": 0,
+      "epsilon_degree": 1,
+      "multiplicity_used": 1
+    },
+    {
+      "s_degree": 7,
+      "epsilon_degree": 0,
+      "multiplicity_used": 330
+    },
+    {
+      "s_degree": 1,
+      "epsilon_degree": 1,
+      "multiplicity_used": 5
+    },
+    {
+      "s_degree": 8,
+      "epsilon_degree": 0,
+      "multiplicity_used": 495
+    },
+    {
+      "s_degree": 2,
+      "epsilon_degree": 1,
+      "multiplicity_used": 15
+    },
+    {
+      "s_degree": 9,
+      "epsilon_degree": 0,
+      "multiplicity_used": 715
+    },
+    {
+      "s_degree": 3,
+      "epsilon_degree": 1,
+      "multiplicity_used": 35
+    },
+    {
+      "s_degree": 10,
+      "epsilon_degree": 0,
+      "multiplicity_used": 1001
+    },
+    {
+      "s_degree": 4,
+      "epsilon_degree": 1,
+      "multiplicity_used": 70
+    },
+    {
+      "s_degree": 11,
+      "epsilon_degree": 0,
+      "multiplicity_used": 1365
+    },
+    {
+      "s_degree": 5,
+      "epsilon_degree": 1,
+      "multiplicity_used": 126
+    },
+    {
+      "s_degree": 12,
+      "epsilon_degree": 0,
+      "multiplicity_used": 1820
+    },
+    {
+      "s_degree": 6,
+      "epsilon_degree": 1,
+      "multiplicity_used": 210
+    },
+    {
+      "s_degree": 0,
+      "epsilon_degree": 2,
+      "multiplicity_used": 1
+    },
+    {
+      "s_degree": 13,
+      "epsilon_degree": 0,
+      "multiplicity_used": 2380
+    },
+    {
+      "s_degree": 7,
+      "epsilon_degree": 1,
+      "multiplicity_used": 330
+    },
+    {
+      "s_degree": 1,
+      "epsilon_degree": 2,
+      "multiplicity_used": 5
+    },
+    {
+      "s_degree": 14,
+      "epsilon_degree": 0,
+      "multiplicity_used": 3060
+    },
+    {
+      "s_degree": 8,
+      "epsilon_degree": 1,
+      "multiplicity_used": 495
+    },
+    {
+      "s_degree": 2,
+      "epsilon_degree": 2,
+      "multiplicity_used": 15
+    },
+    {
+      "s_degree": 15,
+      "epsilon_degree": 0,
+      "multiplicity_used": 3876
+    },
+    {
+      "s_degree": 9,
+      "epsilon_degree": 1,
+      "multiplicity_used": 715
+    },
+    {
+      "s_degree": 3,
+      "epsilon_degree": 2,
+      "multiplicity_used": 35
+    },
+    {
+      "s_degree": 16,
+      "epsilon_degree": 0,
+      "multiplicity_used": 4845
+    },
+    {
+      "s_degree": 10,
+      "epsilon_degree": 1,
+      "multiplicity_used": 1001
+    },
+    {
+      "s_degree": 4,
+      "epsilon_degree": 2,
+      "multiplicity_used": 70
+    },
+    {
+      "s_degree": 17,
+      "epsilon_degree": 0,
+      "multiplicity_used": 5985
+    },
+    {
+      "s_degree": 11,
+      "epsilon_degree": 1,
+      "multiplicity_used": 1365
+    },
+    {
+      "s_degree": 5,
+      "epsilon_degree": 2,
+      "multiplicity_used": 126
+    },
+    {
+      "s_degree": 18,
+      "epsilon_degree": 0,
+      "multiplicity_used": 7315
+    },
+    {
+      "s_degree": 12,
+      "epsilon_degree": 1,
+      "multiplicity_used": 1820
+    },
+    {
+      "s_degree": 6,
+      "epsilon_degree": 2,
+      "multiplicity_used": 210
+    },
+    {
+      "s_degree": 0,
+      "epsilon_degree": 3,
+      "multiplicity_used": 1
+    },
+    {
+      "s_degree": 19,
+      "epsilon_degree": 0,
+      "multiplicity_used": 8855
+    },
+    {
+      "s_degree": 13,
+      "epsilon_degree": 1,
+      "multiplicity_used": 2380
+    },
+    {
+      "s_degree": 7,
+      "epsilon_degree": 2,
+      "multiplicity_used": 330
+    },
+    {
+      "s_degree": 1,
+      "epsilon_degree": 3,
+      "multiplicity_used": 5
+    },
+    {
+      "s_degree": 20,
+      "epsilon_degree": 0,
+      "multiplicity_used": 10626
+    },
+    {
+      "s_degree": 14,
+      "epsilon_degree": 1,
+      "multiplicity_used": 3060
+    },
+    {
+      "s_degree": 8,
+      "epsilon_degree": 2,
+      "multiplicity_used": 495
+    },
+    {
+      "s_degree": 2,
+      "epsilon_degree": 3,
+      "multiplicity_used": 15
+    },
+    {
+      "s_degree": 21,
+      "epsilon_degree": 0,
+      "multiplicity_used": 12650
+    },
+    {
+      "s_degree": 15,
+      "epsilon_degree": 1,
+      "multiplicity_used": 3876
+    },
+    {
+      "s_degree": 9,
+      "epsilon_degree": 2,
+      "multiplicity_used": 715
+    },
+    {
+      "s_degree": 3,
+      "epsilon_degree": 3,
+      "multiplicity_used": 35
+    },
+    {
+      "s_degree": 22,
+      "epsilon_degree": 0,
+      "multiplicity_used": 14950
+    },
+    {
+      "s_degree": 16,
+      "epsilon_degree": 1,
+      "multiplicity_used": 4845
+    },
+    {
+      "s_degree": 10,
+      "epsilon_degree": 2,
+      "multiplicity_used": 1001
+    },
+    {
+      "s_degree": 4,
+      "epsilon_degree": 3,
+      "multiplicity_used": 70
+    },
+    {
+      "s_degree": 23,
+      "epsilon_degree": 0,
+      "multiplicity_used": 17550
+    },
+    {
+      "s_degree": 17,
+      "epsilon_degree": 1,
+      "multiplicity_used": 5985
+    },
+    {
+      "s_degree": 11,
+      "epsilon_degree": 2,
+      "multiplicity_used": 1365
+    },
+    {
+      "s_degree": 5,
+      "epsilon_degree": 3,
+      "multiplicity_used": 126
+    },
+    {
+      "s_degree": 24,
+      "epsilon_degree": 0,
+      "multiplicity_used": 20475
+    },
+    {
+      "s_degree": 18,
+      "epsilon_degree": 1,
+      "multiplicity_used": 7315
+    },
+    {
+      "s_degree": 12,
+      "epsilon_degree": 2,
+      "multiplicity_used": 1820
+    },
+    {
+      "s_degree": 6,
+      "epsilon_degree": 3,
+      "multiplicity_used": 210
+    },
+    {
+      "s_degree": 0,
+      "epsilon_degree": 4,
+      "multiplicity_used": 1
+    },
+    {
+      "s_degree": 25,
+      "epsilon_degree": 0,
+      "multiplicity_used": 23751
+    },
+    {
+      "s_degree": 19,
+      "epsilon_degree": 1,
+      "multiplicity_used": 8855
+    },
+    {
+      "s_degree": 13,
+      "epsilon_degree": 2,
+      "multiplicity_used": 2380
+    },
+    {
+      "s_degree": 7,
+      "epsilon_degree": 3,
+      "multiplicity_used": 330
+    },
+    {
+      "s_degree": 1,
+      "epsilon_degree": 4,
+      "multiplicity_used": 5
+    },
+    {
+      "s_degree": 26,
+      "epsilon_degree": 0,
+      "multiplicity_used": 18144
+    }
+  ]
+}

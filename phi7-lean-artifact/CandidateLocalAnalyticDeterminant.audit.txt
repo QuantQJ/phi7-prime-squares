@@ -1,0 +1,4 @@
+'CandidateLocalAnalyticDeterminant.fixed_center_analytic_det_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateLocalAnalyticDeterminant.uniform_column_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

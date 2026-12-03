@@ -1,0 +1,7 @@
+'CandidateDimension.coordinate_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDimension.exists_nonzero_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDimension.candidate_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDimension.candidate_auxiliaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDimension.nonzero_minor_not_proportional' depends on axioms: [propext, Quot.sound]
+'CandidateDimension.nonzero_minor_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDimension.candidate_independent_auxiliaries' depends on axioms: [propext, Classical.choice, Quot.sound]

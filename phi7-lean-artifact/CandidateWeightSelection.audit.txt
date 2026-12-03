@@ -1,0 +1,14 @@
+'CandidateWeightSelection.any_exponent_selection_weight_unscaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateWeightSelection.jetToExponent_exponentToJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.exponentToJet_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.exponentToJet_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.any_exponent_selection_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.any_jet_selection_weight_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.mem_cheapJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.cheapJets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.cheapJets_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.any_jet_selection_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.threshold_sum_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightSelection.candidate_selection_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

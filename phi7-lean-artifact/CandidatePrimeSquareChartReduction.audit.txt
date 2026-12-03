@@ -1,0 +1,3 @@
+'CandidatePrimeSquareChartReduction.exists_uniform_prime_square_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

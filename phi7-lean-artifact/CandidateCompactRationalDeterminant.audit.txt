@@ -1,0 +1,3 @@
+'CandidateCompactRationalDeterminant.rational_det_bound_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

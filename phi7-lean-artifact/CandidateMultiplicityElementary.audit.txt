@@ -1,0 +1,8 @@
+'CandidateMultiplicityElementary.prime_factors_height_subpower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateMultiplicityElementary.finite_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMultiplicityElementary.prime_factors_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMultiplicityElementary.exponent_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMultiplicityElementary.square_root_eq_or_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMultiplicityElementary.square_roots_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]

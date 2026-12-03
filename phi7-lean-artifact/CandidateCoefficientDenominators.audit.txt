@@ -1,0 +1,12 @@
+'CandidateCoefficientDenominators.row_basis_normalized_evaluation_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCoefficientDenominators.common_evaluation_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCoefficientDenominators.row_basis_coefficient_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCoefficientDenominators.row_basis_evaluation_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

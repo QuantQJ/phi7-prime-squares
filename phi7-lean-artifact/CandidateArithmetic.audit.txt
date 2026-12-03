@@ -1,0 +1,11 @@
+'CandidateArithmetic.coefficient_dimension' does not depend on any axioms
+'CandidateArithmetic.cutoff_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.cutoff_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.count_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.boundary_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.weight_sum_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.determinant_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.determinant_margin_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.resultant_degree' depends on axioms: [propext]
+'CandidateArithmetic.cone_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmetic.final_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]

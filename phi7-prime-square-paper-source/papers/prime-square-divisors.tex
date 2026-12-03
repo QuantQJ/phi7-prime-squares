@@ -1,0 +1,472 @@
+\input{preamble}
+\title{Large Prime-Square Divisors of the\break Seventh Cyclotomic Polynomial\\[0.5em]\large A proof candidate with explicit determinant parameters}
+\author{James C. Kerr\\\small Independent researcher}
+\date{December 2026\quad\textbullet\quad Version \version}
+\begin{document}
+\maketitle
+\begin{center}\small\url{https://doi.org/10.5281/zenodo.24769074}\end{center}
+\begin{abstract}
+We present a candidate proof of a power-saving bound for large prime-square
+divisors of $\PhiS(x)=1+x+\cdots+x^6$. The proposed estimate counts pairs
+$(x,p)$ with $H<x\leq2H$, $p>H^{5/2-1/100000}$ prime and
+$p^2\mid\PhiS(x)$, and has upper bound $O(H^{1-1/20000})$.
+The argument combines balanced factorization in $\Q(\zeta_7)$, a weighted
+determinant estimate with alpha degree $19$ and beta degree $1$, and an
+index-$16$ obstruction on a generic complete-intersection curve. A dimension
+argument produces two auxiliary coefficient rows independent over the generic
+alpha field. Their resultant is a nonzero homogeneous polynomial of degree
+$640$; counting its zeros retains all exceptional specializations. We give
+the uniform fixed-alpha multiplicity deduction from Evertse--Silverman and
+the exact exponent budget. This preprint records an internally audited
+ordinary-mathematics argument, supported by exact arithmetic checks and a
+separate partial Lean formalization. It is not an externally reviewed result
+or a complete formal proof, and no priority claim is made. It does not prove
+the full large-prime tail or the abc conjecture.
+\end{abstract}
+
+\section{Statement, context, and scope}
+For real $H\geq2$, define
+\[
+ T(H)=\#\{(x,p)\in\Z\times\N:H<x\leq2H,\ p\text{ prime},\
+ p>H^{5/2-\delta},\ p^2\mid\PhiS(x)\},\qquad \delta=10^{-5}.
+\]
+The proposed conclusion is
+\begin{equation}\label{eq:target}
+ T(H)\ll H^{1-1/20000}.
+\end{equation}
+The implied constant is independent of $H$. All degrees and numerical
+parameters below are fixed. The term ``candidate'' describes the review
+status of the complete argument; it is not a substitute for an unstated
+conjectural hypothesis. We supply the argument and identify its classical
+inputs and formalization boundary explicitly.
+
+The threshold has a concrete comparison. For a fixed polynomial $f$,
+Browning--Shparlinski's Lemma 2.5 \cite{BS} bounds the number of triples
+$f(n)=sr^2$, $1\leq n\leq N$, $1\leq s\leq S$, by
+\[
+ (N^{1/2}S^{1/2}+S)(H_fN)^{o(1)},
+\]
+where $H_f$ bounds the coefficients. For a fixed sextic and
+$r>N^{5/2+\epsilon}$, the cofactor has size $O(N^{1-2\epsilon})$,
+giving a power saving for fixed $0<\epsilon<1/2$. At
+$r>N^{5/2-\delta}$ this substitution no longer gives a saving.
+This is a comparison with that estimate, not an assertion that $5/2$
+is a universal barrier for all prior methods.
+
+Number-field extraction, unit balancing, normalized coordinates and
+approximate determinants have close precedents in Reuss \cite{Reuss}.
+The paired projective geometry is also related to the September 2026
+manuscript \cite{OpenAI}. We do not claim these general ingredients as new.
+The curve used below belongs geometrically to the established Humbert--Edge
+family \cite{HER}. The specific mechanism examined here is the use of its
+generic arithmetic index together with two independent auxiliary rows and
+a uniform exceptional-specialization count. The literature comparison is
+bounded; novelty remains unestablished.
+
+The accompanying paper \emph{A Lean 4 Formalization of the Arithmetic-to-Chart
+Reduction for $\Phi_7$} (\href{https://doi.org/10.5281/zenodo.24769092}{doi:10.5281/zenodo.24769092}) describes the machine-checked components.
+Neither its declaration inventory nor finite arithmetic tests certify
+\eqref{eq:target}. In particular, \eqref{eq:target} concerns only primes
+above the displayed cutoff, not all primes $p>H$ and not squarefree density.
+
+\section{Balanced extraction and the arithmetic scales}
+Put $K=\Q(\zeta)$ with $\zeta=\zeta_7$ and
+$\OK=\Z[\zeta]$. Use the integral basis $1,\zeta,\ldots,\zeta^5$.
+The field has discriminant $-7^5$ and three complex places.
+Its Minkowski bound
+\[
+ (4/\pi)^3\frac{6!}{6^6}\sqrt{7^5}<5
+\]
+implies class number one: the residue degrees above $2$ and $3$ are
+$3$ and $6$, so there are no ideals of norm $2$, $3$ or $4$.
+Every ideal class consequently has a representative of norm $1$.
+
+If a prime $p\ne7$ divides $\PhiS(x)$, reduction of $\zeta$ to $x$ gives
+the unique degree-one prime ideal $\mathfrak p$ dividing $x-\zeta$ above $p$.
+The root is simple modulo $p$ and $p$ is unramified. Thus
+$v_{\mathfrak p}(x-\zeta)=v_p(\PhiS(x))$.
+If $p^2\mid\PhiS(x)$, principality produces
+\begin{equation}\label{eq:factor}
+ x-\zeta=\alpha\beta^2,\qquad \alpha,\beta\in\OK,
+ \qquad \Nm(\beta)=p.
+\end{equation}
+Norms of nonzero elements are positive in this totally imaginary field.
+
+For the three nonconjugate complex embeddings $\sigma_i$, subtract
+$(\log p)/6$ from each $\log|\sigma_i(\beta)|$. The resulting vector
+lies in the sum-zero plane. The logarithms of units form a rank-two
+lattice there. Reducing modulo a fixed compact fundamental domain and
+replacing $\alpha$ by the inverse square of the same unit gives
+\begin{equation}\label{eq:balance}
+ c p^{1/6}\leq |\sigma_i(\beta)|\leq C p^{1/6}
+ \quad(1\leq i\leq3).
+\end{equation}
+All constants here and below may depend on $K$. A fixed rule chooses one
+balanced generator, including a rule for boundary and root-of-unity choices.
+There is no height-dependent unit multiplicity.
+
+In a prime block $P<p\leq2P$, put
+\begin{equation}\label{eq:scales}
+ V=P^{1/6},\qquad U=HP^{-1/3}.
+\end{equation}
+The embedding-to-coefficient linear isomorphism and \eqref{eq:factor}--\eqref{eq:balance}
+give $|\beta_i|\ll V$ and $|\alpha_i|\ll U$.
+All embedding absolute values of $\alpha$ are comparable to $U$.
+Since $\PhiS(x)\leq127H^6$ on the interval, actual primes satisfy
+$p\leq\sqrt{127}H^3$. Thus $U$ is bounded below by a fixed positive
+constant in every occupied block. Integer radial coordinates therefore
+have $O(U)$ possibilities even in the final blocks.
+
+\section{The generic curve and its index}
+In $\PP^5_\alpha\times\PP^5_\beta$, impose the four equations obtained
+by setting the coefficients of $\zeta^2,\ldots,\zeta^5$ in
+$\alpha\beta^2$ equal to zero. Each equation has bidegree $(1,2)$.
+The coefficient of $\zeta$ is free in this projective family; it equals
+$-1$ at an original affine solution.
+
+Over a splitting field with roots $r_1,\ldots,r_6$ of $\PhiS$, the
+embedding coordinates satisfy
+\begin{equation}\label{eq:curve}
+ A_i b_i^2=s+t r_i\qquad(1\leq i\leq6).
+\end{equation}
+At the projective generic alpha point, take $A_6=1$ and let
+$F=k(A_1,\ldots,A_5)$, where $k$ has characteristic zero and contains
+the roots. Denote the resulting curve by $C/F$.
+
+\begin{lemma}\label{lem:geometry}
+The curve $C$ is smooth, geometrically integral and nondegenerate in
+$\PP^5$, of degree $16$ and genus $17$.
+\end{lemma}
+\begin{proof}
+Over an algebraic closure rescale by square roots of the $A_i$.
+The map to $\PP^1_{[s:t]}$ is a multiquadratic cover of degree $32$.
+Indeed, the five functions $(z-r_i)/(z-r_6)$ have independent square
+classes: a nonempty product has odd valuation at one of the distinct
+$r_i$. This also proves connectedness and geometric integrality.
+At most one $b_i$ can vanish at a point, since two vanishings force
+$s=t=0$. The Jacobian of the four independent linear constraints on
+the $A_i b_i^2$ has rank four when at most one coordinate is zero.
+The curve is therefore a smooth complete intersection of four quadrics,
+of degree $2^4=16$, with no linear equation.
+There are six branch points, each with inertia order two. Riemann--Hurwitz
+gives $2g-2=-64+6\cdot16=32$.
+\end{proof}
+
+\begin{proposition}\label{prop:index}
+Every closed point of $C/F$ has degree divisible by $16$. The index
+of $C$, the gcd of these degrees, equals $16$.
+\end{proposition}
+\begin{proof}
+Extend constants to $\bar k$ and embed $F$ in
+$L=\bar k((t_1))\cdots((t_5))$ by $A_i\mapsto t_i$.
+The composite valuation has value group $\Gamma_L\simeq\Z^5$,
+with $v(A_i)=e_i$ and $v(A_6)=0$.
+Suppose $C(E)$ is nonempty for a finite extension $E/L$.
+In \eqref{eq:curve}, at least five nonzero right sides have the same
+valuation. This is immediate if $t=0$; otherwise write them as
+$t(r_i-z)$. The differences $r_i-r_j$ have valuation zero, so at
+most one $r_i-z$ has exceptional valuation, including the case it is zero.
+For five such indices, subtraction yields
+\[
+ v(A_i)-v(A_j)=-2(v(b_i)-v(b_j))\in2\Gamma_E.
+\]
+Any five vectors among $0,e_1,\ldots,e_5$ have four independent
+differences modulo $2$. Hence the kernel of
+$\Gamma_L/2\Gamma_L\to\Gamma_E/2\Gamma_E$ has dimension at least four.
+Smith normal form of the lattice inclusion shows that at least four
+invariant factors are even; consequently $16\mid[\Gamma_E:\Gamma_L]$.
+
+Iterate the degree formula for complete discrete valuation fields down
+the five-level tower. The residue characteristics are zero, there is
+no defect, and the final residue field is algebraically closed.
+Thus $[E:L]=[\Gamma_E:\Gamma_L]$; see \cite{Stacks} for the
+complete-DVR degree formula. Every finite extension of $L$ admitting
+a point has degree divisible by $16$.
+
+If $P$ is a closed point over $F$, characteristic zero gives
+$F(P)\otimes_F L=\prod_j E_j$, a finite etale algebra. Each factor
+admits a point, so $16$ divides the sum of their degrees, namely
+$[F(P):F]$. A hyperplane section supplies a zero-cycle of degree $16$,
+which establishes equality of the index.
+\end{proof}
+
+The same conclusion holds over the nonsplit generic alpha field over
+$\Q$. Constant extension followed by the invertible embedding-coordinate
+change gives the split situation. A closed point base changes to a
+zero-cycle with the same total degree, so divisibility descends; a
+rational hyperplane section gives the upper bound before extension.
+
+\begin{corollary}\label{cor:hyperplanes}
+Two $F$-linearly independent linear forms in the beta coordinates have
+no common geometric zero on $C$.
+\end{corollary}
+\begin{proof}
+A common zero locus would contain a closed point $P$. Its degree is
+at least $16$, whereas each hyperplane section has degree $16$.
+Both effective hyperplane divisors must equal $P$. Their ratio has
+no zeros or poles and hence is constant on the projective geometrically
+integral curve. Nondegeneracy then makes the two ambient forms
+proportional, a contradiction.
+\end{proof}
+This assertion is only generic. No index-$16$ assertion is made for
+every rational alpha specialization.
+
+\section{Compact normalized charts and the weighted determinant}
+Choose a maximal beta coefficient $\beta_j\ne0$ and a maximal alpha
+coefficient $\alpha_k\ne0$. Divide by these coordinates. Let
+$s\in\R^5$ denote the remaining beta ratios, and set $\epsilon=1/x$.
+Equation \eqref{eq:factor} gives the exact projective formula
+\begin{equation}\label{eq:chart}
+ [\alpha]=[\beta^{-2}(1-\epsilon\zeta)].
+\end{equation}
+The normalized beta directions lie in a fixed compact set separated
+from norm zero. This follows from $\Nm(\beta)=p$ and
+$|\beta_j|\ll p^{1/6}$. Inversion is rational analytic on a
+neighborhood of that set. The vector of coefficients of $\beta^{-2}$
+never vanishes; its maximum absolute coordinate has a positive minimum
+on the compact set. For small enough $\epsilon$, maximality of
+$\alpha_k$ implies that the same coordinate at $\epsilon=0$ remains
+bounded away from zero. Taking the finitely many chart choices and
+slightly enlarged compact neighborhoods gives uniform analytic formulas
+for all alpha ratios in \eqref{eq:chart}.
+
+Set $w=3331/20000$ and $M=H^w$. Partition the five beta ratios into
+$O(M^5)$ boxes of side $M^{-1}$. In an occupied box choose a center
+from its admissible compact chart; the radius changes only by a fixed
+factor. Taylor expansion at this center and $\epsilon=0$ has variable
+weights $(w,w,w,w,w,1)$. There is one transverse variable, not five
+independent approximation errors.
+
+\begin{lemma}\label{lem:det}
+Let a fixed finite family of functions be analytic on uniform
+neighborhoods of these compact centers. For any $R$ chosen functions
+and $R$ points in a weighted box, the determinant of their evaluations
+is $O(H^{-W_R})$, uniformly in centers and points, where $W_R$ is the
+sum of the $R$ least distinct Taylor-monomial weights.
+\end{lemma}
+\begin{proof}
+Expand each column into its absolutely convergent Taylor series.
+In the multilinear determinant expansion, repeated Taylor monomials
+produce proportional evaluation columns and contribute zero.
+Every surviving term uses $R$ distinct monomials and has weight at
+least $W_R$. Uniform analytic coefficient bounds follow by taking
+a smaller common complex neighborhood of the rational analytic charts.
+To justify factoring out $H^{-W_R}$ from the infinite sum, fix one
+sufficiently large $H_0$. The remaining terms are dominated by
+$H_0^{W_R}$ times an absolutely convergent series at the scaled
+radii for $H_0$. This is a fixed constant. The finite number of
+column selections is absorbed into it.
+\end{proof}
+
+Use all monomials $\alpha^I\beta_i$ with $|I|=19$ and $0\leq i\leq5$.
+Put
+\[
+ C_0=\binom{24}{5}=42504,\qquad N=6C_0=255024,
+ \qquad R=5C_0=212520.
+\]
+Normalized values have common row denominator $\alpha_k^{19}\beta_j$.
+A nonzero $R$-minor therefore has absolute value at least
+$c^R(U^{19}V)^{-R}$, because clearing its row denominators produces
+a nonzero integer determinant.
+
+A Taylor monomial of tangential degree $a$ and transverse degree $b$
+has weight $aw+b$ and multiplicity $\binom{a+4}{4}$. Exact enumeration
+gives
+\begin{equation}\label{eq:weight}
+ W_R=\frac{3816946891}{5000}.
+\end{equation}
+In integer units $1/20000$, the cutoff is $86606$: there are $194376$
+monomials strictly below it, and $18144$ of the $27405$ monomials
+of tangential degree $26$ complete the selection. Two independent
+arithmetic scripts in the artifact reproduce the inventory.
+
+At the lowest prime scale, write $U=H^u$, $V=H^v$, where
+\[
+ u=\frac{16667}{100000},\qquad v=\frac{249999}{600000}.
+\]
+Then
+\begin{equation}\label{eq:margin}
+ R(19u+v)=\frac{3807715527}{5000},\qquad
+ W_R-R(19u+v)=\frac{2307841}{1250}>0.
+\end{equation}
+For larger $P$, the exponent of $U^{19}V$ is
+$19-\frac{37}{6}\log_H P$, which decreases. Thus every $R$-minor
+vanishes for all sufficiently large $H$, uniformly over prime blocks.
+All determinant constants are fixed, however large. If a box has
+fewer than $R$ rows, its rank is already less than $R$.
+
+\section{Two independent auxiliaries and a resultant}
+The rational evaluation kernel has dimension at least
+$N-R+1=C_0+1$. Its elements have the form
+\[
+ G(\alpha,\beta)=\sum_{i=0}^5 C_i(\alpha)\beta_i,
+ \qquad C_i\text{ homogeneous of degree }19.
+\]
+If this space spanned at most a line over $\Q(\alpha)$, projection
+onto a coordinate nonzero on the line would give an injective
+$\Q$-linear map into the $C_0$-dimensional coefficient space.
+This contradicts its dimension. We obtain $G_1,G_2$ whose coefficient
+rows are independent over $\Q(\alpha)$. Dehomogenization preserves
+this independence over each projective alpha function field: a
+nonzero homogeneous $2\times2$ coefficient minor stays nonzero.
+
+Let $F_1,\ldots,F_4$ be the exact quadrics of the projective family.
+The homogeneous resultant in the six beta variables is
+\[
+ \mathcal R(\alpha)=\operatorname{Res}_\beta
+ (F_1,F_2,F_3,F_4,G_1,G_2).
+\]
+Corollary~\ref{cor:hyperplanes} makes it nonzero over the generic
+alpha field. Standard resultant specialization and multidegree
+properties \cite{Sturmfels} show that it vanishes at the alpha
+coordinates of every original point in the box and is homogeneous
+of degree
+\begin{equation}\label{eq:resultantdegree}
+ 4\cdot2^3\cdot1+2\cdot2^4\cdot19=640.
+\end{equation}
+Its coefficients may be large and depend on the box and height.
+Only nonvanishing and fixed degree will be used.
+
+This construction retains the specializations where auxiliary rows
+become dependent or identically zero. They also force resultant
+vanishing. In particular, generic disjointness does not imply the
+absence of arithmetic solutions at all special alpha values.
+
+\section{Counting the exceptional alpha values}
+By the uniform derivative bounds in \eqref{eq:chart}, the alpha
+direction in one beta box is within $O(M^{-1}+H^{-1})=O(M^{-1})$
+of a fixed direction. Fix the maximal alpha coordinate
+$\alpha_k=t\ne0$. There are $O(U)$ choices, and each other coefficient
+lies in an interval of length $O(U/M)$ whose center can depend on $t$.
+
+If $\mathcal R$ is nonzero and homogeneous, its slice at any nonzero
+$t$ is nonzero. For each monomial in the remaining variables,
+homogeneity fixes a unique power of the removed variable, so no
+coefficient cancellation can occur after this specialization.
+A nonzero polynomial of degree at most $d$ on five finite sets each
+of size at most $L$ has at most $dL^4$ zeros (enlarge the sets to
+equal size and apply induction on the variables). Here $d=640$.
+Consequently the number of alpha values per box is
+\begin{equation}\label{eq:cone}
+ \ll U(1+U/M)^4.
+\end{equation}
+This bound is uniform in all coefficients and interval centers.
+Repeated alpha values in different boxes cause only overcounting.
+
+\section{A uniform multiplicity bound from Evertse--Silverman}
+For $n\geq1$, let
+\[
+ A(n)=\#\{x\in\Z:\exists y\in\Z,\ \PhiS(x)=ny^2\}.
+\]
+We record the precise classical input to avoid a hidden dependence
+on the twisting parameter.
+Apply Theorem 1(b) of Evertse--Silverman \cite{ES} with base field
+$\Q$, polynomial $f_n=\PhiS/n$, root field $K=\Q(\zeta_7)$ and
+$S$ consisting of the infinite place and primes dividing $7n$.
+The coefficients are $S$-integers, $\deg f_n=6$, and
+\[
+ \operatorname{disc}(f_n)=-7^5/n^{10}
+\]
+is an $S$-unit. The one fixed root field contains all six roots.
+The theorem bounds the number of $S$-integral $x$ for which $f_n(x)$
+is a nonzero rational square by
+\[
+ 7^{6(4+9s)}4^{\kappa_2(K)},\qquad s=1+\omega(7n),
+\]
+where $\kappa_2$ is the $2$-rank of the ideal class group.
+Every integer solution is included, and $\PhiS$ has no rational root.
+It follows that
+\begin{equation}\label{eq:twist}
+ A(n)\leq 7^{132}4^{\kappa_2(K)}(7^{54})^{\omega(n)}
+ \ll_\varepsilon n^\varepsilon.
+\end{equation}
+The last inequality is elementary: separate primes below the fixed
+threshold $(7^{54})^{1/\varepsilon}$; each larger prime contributes
+a factor at most its $\varepsilon$th power. No varying class group
+or coefficient-height bound is being used.
+
+For a fixed nonzero integral $\alpha$ in \eqref{eq:factor}, put
+$n=\Nm(\alpha)>0$. Taking norms gives
+$\PhiS(x)=n\Nm(\beta)^2$. For fixed $x$ there are at most two beta
+values, since they solve a quadratic equation in the field $K$.
+Thus every alpha fiber has at most $2A(n)$ pairs $(x,\beta)$.
+For the original prime pairs, $p$ is then determined by $x$ and $n$.
+The lower prime cutoff gives $n<127H^{1+2\delta}$.
+Given any fixed $\eta>0$, take
+$\varepsilon=\eta/(1+2\delta)$ in \eqref{eq:twist} to obtain
+a uniform $O_\eta(H^\eta)$ multiplicity. This applies to exceptional
+auxiliary specializations as well as ordinary ones.
+
+\section{The final exponent budget}
+There are $O(M^5)$ boxes. Summing \eqref{eq:cone} gives
+\[
+ M^5U(1+U/M)^4\ll
+ \begin{cases}
+ MU^5,&U\geq M,\\
+ M^5U\leq M^6,&U<M.
+ \end{cases}
+\]
+At the smallest prime scale,
+\[
+ w+5u=\frac{9999}{10000},\qquad 6w=\frac{9993}{10000}.
+\]
+The first bound improves as $P$ increases; the second is independent
+of $P$. Each prime block therefore contributes
+$O_\eta(H^{9999/10000+\eta})$. The possible primes lie below
+$\sqrt{127}H^3$, so $O(\log H)$ blocks suffice. Set
+$\eta=1/40000$ and absorb the logarithm using another $1/40000$
+of exponent slack. This gives the proposed conclusion
+\eqref{eq:target}. Finitely many small heights and the prime $7$
+are absorbed into the constant.
+
+\section{Evidence, limitations, and reproducibility}
+The artifact contains two exact rational/integer parameter checks,
+the original internal audit notes, and Lean sources with build logs.
+The exact checks verify dimensions, the weight inventory and exponent
+inequalities. They do not construct a $212520$-square matrix or
+expand the degree-$640$ resultant; neither computation is needed
+by the argument. Internal audit notes were produced with AI assistance
+and are not external peer review.
+
+The Lean development proves the arithmetic-to-chart endpoint and
+many analytic and counting components, with their stated hypotheses.
+The full generic-index/resultant argument, the external multiplicity
+theorem and the final arithmetic point-count assembly are not proved
+in that development. The companion paper gives the detailed boundary.
+The tiny explicit saving is a feasible parameter choice, not a claim
+of an optimized exponent. No numerical asymptotic threshold is supplied.
+
+\paragraph{Authorship and assistance.}
+The research notes, proof development, computational checks, formalization,
+and preparation of this manuscript used AI assistance, including OpenAI
+Codex. The named author is James C. Kerr. Compilation and internal
+agent audits are distinguished from independent human mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{BS} T. D. Browning and I. E. Shparlinski,
+\emph{Square-free values of random polynomials}, J. Number Theory
+261 (2024), 220--240. \href{https://doi.org/10.1016/j.jnt.2024.02.013}{doi:10.1016/j.jnt.2024.02.013}. Lemma 2.5.
+\bibitem{Reuss} T. Reuss, \emph{Power-free values of polynomials},
+\href{https://arxiv.org/abs/1307.2802}{arXiv:1307.2802};
+\href{https://doi.org/10.1112/blms/bdu116}{doi:10.1112/blms/bdu116}.
+\bibitem{HER} R. Auffarth, G. Lucchini Arteche and A. M. Rojas,
+\emph{A decomposition of the Jacobian of a Humbert--Edge curve},
+Contemp. Math. 766 (2021), 31--38.
+\href{https://arxiv.org/abs/1905.12690}{arXiv:1905.12690}.
+\bibitem{ES} J.-H. Evertse and J. H. Silverman,
+\emph{Uniform bounds for the number of solutions to $Y^n=f(X)$},
+Math. Proc. Cambridge Philos. Soc. 100 (1986), 237--248.
+\href{https://doi.org/10.1017/S0305004100066068}{doi:10.1017/S0305004100066068}. Theorem 1(b).
+\bibitem{Stacks} The Stacks Project Authors,
+\emph{Extensions of discrete valuation rings}, Tag 0EXQ,
+Remark 15.113.6. \url{https://stacks.math.columbia.edu/tag/0EXQ}.
+\bibitem{Sturmfels} B. Sturmfels, \emph{Solving Systems of Polynomial
+Equations}, CBMS Regional Conference Series in Mathematics 97,
+American Mathematical Society, 2002. Theorem 4.4.
+\url{https://math.berkeley.edu/~bernd/cbms.pdf}.
+\bibitem{OpenAI} OpenAI, \emph{Squarefree values of quartics and
+power-free values of polynomials}, research manuscript,
+September 24, 2026, Sections 4--5.
+\href{https://github.com/openai/math/tree/main/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026}{Primary manuscript repository}.
+\end{thebibliography}
+\end{document}

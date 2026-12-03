@@ -1,0 +1,237 @@
+{
+  "complete_suite": false,
+  "modules": [
+    {
+      "module": "CandidateUnitBalancing",
+      "sha256": "54b18f53f03cf8a6bdfd4682a0f0db7fec8d94b434f5972a0de03f2c2b490aa4",
+      "axiom_reports": 2,
+      "declarations": [
+        "CandidateUnitBalancing.exists_unit_norm_le_mul",
+        "CandidateUnitBalancing.exists_unit_mixedEmbedding_norm_le_mul"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateEmbeddingCoefficientBound",
+      "sha256": "ce9fc2bf5c7edfa7efda9368f59c8167cbd924a7adb1b3b2e0f74876bb63e722",
+      "axiom_reports": 1,
+      "declarations": [
+        "CandidateEmbeddingCoefficientBound.exists_coefficient_bound"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicSevenPID",
+      "sha256": "46e114355ab0230d42aaec87d3a46e4d9384c374909418a280be8575edee0b64",
+      "axiom_reports": 4,
+      "declarations": [
+        "CandidateCyclotomicSevenPID.orderOf_two_mod_seven",
+        "CandidateCyclotomicSevenPID.orderOf_three_mod_seven",
+        "CandidateCyclotomicSevenPID.minkowskiBound_lt_five",
+        "CandidateCyclotomicSevenPID.seven_pid"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicPowerBasis",
+      "sha256": "ac9e93b46a420f32bc364dc3a7c3805ec09f15da67af8e62170e3c3cd4ebf174",
+      "axiom_reports": 11,
+      "declarations": [
+        "CandidateCyclotomicPowerBasis.phi_monic",
+        "CandidateCyclotomicPowerBasis.phi_irreducible",
+        "CandidateCyclotomicPowerBasis.natDegree_phi",
+        "CandidateCyclotomicPowerBasis.powerBasis_dim",
+        "CandidateCyclotomicPowerBasis.powerBasis_gen",
+        "CandidateCyclotomicPowerBasis.basis_eq_pow",
+        "CandidateCyclotomicPowerBasis.phi_eq_sum",
+        "CandidateCyclotomicPowerBasis.zeta_sum_seven",
+        "CandidateCyclotomicPowerBasis.zeta_pow_six",
+        "CandidateCyclotomicPowerBasis.finrank_K",
+        "CandidateCyclotomicPowerBasis.numberField_K"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateRationalChartCoordinates",
+      "sha256": "70821bcb6aa7f4d27eb7eed40f262ae710055f55d894e4af6fe92973a468708e",
+      "axiom_reports": 7,
+      "declarations": [
+        "CandidateRationalChartCoordinates.map_companion",
+        "CandidateRationalChartCoordinates.map_coordinateMatrix",
+        "CandidateRationalChartCoordinates.evaluatedChartMatrix_eq",
+        "CandidateRationalChartCoordinates.center_zero",
+        "CandidateRationalChartCoordinates.eval_chartBeta_center",
+        "CandidateRationalChartCoordinates.matrix_at_center",
+        "CandidateRationalChartCoordinates.norm_at_center"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidatePowerBasisMatrix",
+      "sha256": "8139d2f664fe88401db84d95fa3c3b91ff4c6a377dd477e251f08ef6540a9eaa",
+      "axiom_reports": 6,
+      "declarations": [
+        "CandidatePowerBasisMatrix.leftMulMatrix_generator",
+        "CandidatePowerBasisMatrix.leftMulMatrix_coordinates",
+        "CandidatePowerBasisMatrix.norm_eq_companion_det",
+        "CandidatePowerBasisMatrix.repr_one",
+        "CandidatePowerBasisMatrix.repr_generator",
+        "CandidatePowerBasisMatrix.arithmetic_matrix_equation"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicIdealGenerator",
+      "sha256": "e4daa1cfa1857584d63baf4da02e92a8bfc8de5d9dfff5546fc9194a6f1b94f0",
+      "axiom_reports": 3,
+      "declarations": [
+        "CandidateCyclotomicIdealGenerator.exists_generator_of_absNorm",
+        "CandidateCyclotomicIdealGenerator.exists_square_factor_of_span_le",
+        "CandidateCyclotomicIdealGenerator.exists_linear_square_factor"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateBalancedCoefficients",
+      "sha256": "ea3435f3d056e31e77052863f163180d0748fd10d7019b08427ec4656187e363",
+      "axiom_reports": 3,
+      "declarations": [
+        "CandidateBalancedCoefficients.abs_norm_unit_mul",
+        "CandidateBalancedCoefficients.exists_unit_coefficient_bound",
+        "CandidateBalancedCoefficients.cyclotomic_seven_norm_p_coefficients"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicFieldStructure",
+      "sha256": "d54dba5befbc8b77da5d4d0048d363cff0e824c49f2666bf8bdef3541b91541b",
+      "axiom_reports": 7,
+      "declarations": [
+        "CandidateCyclotomicFieldStructure.zeta_isPrimitiveRoot",
+        "CandidateCyclotomicFieldStructure.cyclotomicExtension",
+        "CandidateCyclotomicFieldStructure.totallyComplex",
+        "CandidateCyclotomicFieldStructure.real_places_zero",
+        "CandidateCyclotomicFieldStructure.complex_places_three",
+        "CandidateCyclotomicFieldStructure.discriminant_eq",
+        "CandidateCyclotomicFieldStructure.discriminant_natAbs"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicFieldReduction",
+      "sha256": "89e275544bc9b4aae7ac3f938e4fe2fef9c13d4b3f6cd4ceb39271b20b17b327",
+      "axiom_reports": 5,
+      "declarations": [
+        "CandidateCyclotomicFieldReduction.multiplication_matrix",
+        "CandidateCyclotomicFieldReduction.field_norm_eq_det",
+        "CandidateCyclotomicFieldReduction.chart_norm_is_field_norm",
+        "CandidateCyclotomicFieldReduction.field_equation_to_coordinates",
+        "CandidateCyclotomicFieldReduction.field_equation_to_real_chart"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicSquareDivisibility",
+      "sha256": "d93b074d050d69f93556e7556d0ec1bdcb51cbe05fa2239949f6bfdee1ee5d12",
+      "axiom_reports": 5,
+      "declarations": [
+        "CandidateCyclotomicSquareDivisibility.cyclotomic_eval",
+        "CandidateCyclotomicSquareDivisibility.taylor_identity",
+        "CandidateCyclotomicSquareDivisibility.derivative_relation",
+        "CandidateCyclotomicSquareDivisibility.derivative_coprime",
+        "CandidateCyclotomicSquareDivisibility.zeta_sub_int_mem_square"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicBalancedFactorization",
+      "sha256": "130550a0b70f728b78c33fecca832ce48649f681afdb66971e138e6732a4454d",
+      "axiom_reports": 2,
+      "declarations": [
+        "CandidateCyclotomicBalancedFactorization.unit_adjust_square",
+        "CandidateCyclotomicBalancedFactorization.exists_uniform_balanced_factorization"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicPrimeIdeal",
+      "sha256": "b31787de80ce927d9b2b0c27f76da94de016f522211d3022e272e320a42ab2f9",
+      "axiom_reports": 12,
+      "declarations": [
+        "CandidateCyclotomicPrimeIdeal.integerPowerBasis_gen",
+        "CandidateCyclotomicPrimeIdeal.integerPowerBasis_minpoly",
+        "CandidateCyclotomicPrimeIdeal.residueMap_zeta",
+        "CandidateCyclotomicPrimeIdeal.residueMap_surjective",
+        "CandidateCyclotomicPrimeIdeal.primeIdeal_isPrime",
+        "CandidateCyclotomicPrimeIdeal.primeIdeal_isMaximal",
+        "CandidateCyclotomicPrimeIdeal.prime_mem_primeIdeal",
+        "CandidateCyclotomicPrimeIdeal.zeta_sub_int_mem_primeIdeal",
+        "CandidateCyclotomicPrimeIdeal.primeIdeal_absNorm",
+        "CandidateCyclotomicPrimeIdeal.exists_primeIdeal",
+        "CandidateCyclotomicPrimeIdeal.isRootMod_of_dvd",
+        "CandidateCyclotomicPrimeIdeal.exists_primeIdeal_of_dvd"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicNormalizedReduction",
+      "sha256": "9dc82c0d5a8ae91717008ab38fe90fbf6f0335202128a44a965c72966a21b0e6",
+      "axiom_reports": 4,
+      "declarations": [
+        "CandidateCyclotomicNormalizedReduction.scalar_square_cancel",
+        "CandidateCyclotomicNormalizedReduction.normalized_factorization",
+        "CandidateCyclotomicNormalizedReduction.normalized_beta_coordinate",
+        "CandidateCyclotomicNormalizedReduction.normalized_field_equation_to_real_chart"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateBalancedNormRegion",
+      "sha256": "19a8767408851731719fd728fc726168373132310b522d5b17d17f2704911ab4",
+      "axiom_reports": 5,
+      "declarations": [
+        "CandidateBalancedNormRegion.coords_smul",
+        "CandidateBalancedNormRegion.maximal_coordinate_ne_zero",
+        "CandidateBalancedNormRegion.center_mem_cube",
+        "CandidateBalancedNormRegion.abs_norm_inv_smul",
+        "CandidateBalancedNormRegion.balanced_center_mem_normRegion"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicFreyFactorization",
+      "sha256": "4b265b2f34cb8e0bc33d31ce63a39537163b1e0b314b1ea1f90d5cbd9fc9fd6d",
+      "axiom_reports": 2,
+      "declarations": [
+        "CandidateCyclotomicFreyFactorization.exists_factorization",
+        "CandidateCyclotomicFreyFactorization.exists_uniform_balanced_factorization"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidateCyclotomicArithmeticPoint",
+      "sha256": "b3c71799662f059c2721ac65be5e21989cf57b2080da6c26509bf27dd73c96a1",
+      "axiom_reports": 5,
+      "declarations": [
+        "CandidateCyclotomicArithmeticPoint.point_zero",
+        "CandidateCyclotomicArithmeticPoint.reset_point",
+        "CandidateCyclotomicArithmeticPoint.eval_beta_point",
+        "CandidateCyclotomicArithmeticPoint.norm_reset_point_ne_zero",
+        "CandidateCyclotomicArithmeticPoint.field_alpha_ratio_at_point"
+      ],
+      "compiler_exit": 0
+    },
+    {
+      "module": "CandidatePrimeSquareChartReduction",
+      "sha256": "181aebde89d123f74531832eddb48b084d8852098ca41fbdaf583aecd722f935",
+      "axiom_reports": 1,
+      "declarations": [
+        "CandidatePrimeSquareChartReduction.exists_uniform_prime_square_chart"
+      ],
+      "compiler_exit": 0
+    }
+  ],
+  "project": "/Users/qj/kerr-lean-v435",
+  "toolchain": "/Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin",
+  "scope": "component verification; not the full counting theorem"
+}

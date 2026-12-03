@@ -1,0 +1,20 @@
+'CandidateCyclotomicChartFormulas.square_mul_adjugate_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartFormulas.numerator_identity_of_mulVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartFormulas.chartMatrix_square_mulVec_P' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartFormulas.chartBeta_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartFormulas.adjugate_square_mul_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartFormulas.chartMatrix_square_mulVec_U' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartFormulas.chartMatrix_square_mulVec_V' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartFormulas.exists_eval_chartU_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartFormulas.eval_adjugate_square_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartFormulas.evaluated_chart_numerator_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,17 @@
+'CandidateCyclotomicChartInstantiation.isCompact_normRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartInstantiation.normRegion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartInstantiation.normRegion_norm_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartInstantiation.chartP_ne_zero_on_centers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartInstantiation.cyclotomic_columns_det_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartInstantiation.cyclotomic_center_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicChartInstantiation.cyclotomic_chart_instantiated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+'CandidateWeightedDeterminant.indexed_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightedDeterminant.candidate_polynomial_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightedDeterminant.candidate_partialSum_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

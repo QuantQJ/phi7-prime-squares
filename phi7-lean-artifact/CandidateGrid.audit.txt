@@ -1,0 +1,5 @@
+'CandidateGrid.zeros_card_le_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGrid.sum_slice_zeros_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGrid.pad_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGrid.zeros_card_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGrid.zeros_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]

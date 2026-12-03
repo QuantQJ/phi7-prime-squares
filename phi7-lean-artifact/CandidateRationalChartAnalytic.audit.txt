@@ -1,0 +1,10 @@
+'CandidateRationalChartAnalytic.polynomial_eval_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartAnalytic.polynomial_composition_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateRationalChartAnalytic.rational_chart_column_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateRationalChartAnalytic.rational_chart_column_has_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

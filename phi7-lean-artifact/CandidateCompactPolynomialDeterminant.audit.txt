@@ -1,0 +1,3 @@
+'CandidateCompactPolynomialDeterminant.compact_polynomial_evaluation_det_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

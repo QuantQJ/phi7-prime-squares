@@ -1,0 +1,1 @@
+'CandidateEmbeddingCoefficientBound.exists_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

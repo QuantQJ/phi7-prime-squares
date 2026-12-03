@@ -1,0 +1,2 @@
+'CandidateAnalyticRemainder.weighted_box_remainder_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateAnalyticRemainder.weighted_box_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

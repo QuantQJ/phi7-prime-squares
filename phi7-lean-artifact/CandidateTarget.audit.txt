@@ -1,0 +1,3 @@
+'CandidateTarget.phiSeven_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTarget.phiSeven_eq_cyclotomic_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTarget.mem_largePrimes' depends on axioms: [propext, Classical.choice, Quot.sound]

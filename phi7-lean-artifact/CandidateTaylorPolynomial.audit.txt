@@ -1,0 +1,6 @@
+'CandidateTaylorPolynomial.partialSum_eq_sum_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorPolynomial.support_degree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorPolynomial.eval_diagonalPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorPolynomial.diagonalPolynomial_totalDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorPolynomial.eval_taylorPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorPolynomial.taylorPolynomial_totalDegree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

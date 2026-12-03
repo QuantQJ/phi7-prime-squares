@@ -1,0 +1,15 @@
+'CandidateCompactCoefficientDeterminant.coefficientConstant_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCompactCoefficientDeterminant.continuous_coefficientConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCompactCoefficientDeterminant.coefficientConstant_bounded_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCompactCoefficientDeterminant.weighted_det_bound_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCompactCoefficientDeterminant.candidate_weighted_det_bound_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,4 @@
+'CandidateCyclotomicSevenPID.orderOf_two_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicSevenPID.orderOf_three_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicSevenPID.minkowskiBound_lt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicSevenPID.seven_pid' depends on axioms: [propext, Classical.choice, Quot.sound]

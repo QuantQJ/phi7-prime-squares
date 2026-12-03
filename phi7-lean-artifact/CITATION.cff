@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the companion preprint when using this artifact."
+title: "A Lean 4 Formalization of the Arithmetic-to-Chart Reduction for Phi_7"
+authors:
+  - family-names: Kerr
+    given-names: James C.
+version: 0.1.0-alpha
+doi: 10.5281/zenodo.24769092
+date-released: 2026-12-03

@@ -1,0 +1,15 @@
+'CandidateCyclotomicArithmeticChartBridge.arithmetic_coordinate_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicArithmeticChartBridge.arithmetic_maximal_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicArithmeticChartBridge.arithmetic_centers_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicArithmeticChartBridge.arithmetic_ratio_at_chart_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicArithmeticChartBridge.arithmetic_alpha_ratio_at_chart_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

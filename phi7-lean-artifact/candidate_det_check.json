@@ -1,0 +1,23 @@
+{
+  "status": "PASS: exact arithmetic only; analytic and algebraic proofs audited separately",
+  "C": 42504,
+  "N": 255024,
+  "R": 212520,
+  "nullity_lower_bound": 42505,
+  "scaled_weight_cutoff": 86606,
+  "jets_strictly_below_cutoff": 194376,
+  "jets_taken_at_cutoff": 18144,
+  "cutoff_classes": [
+    [
+      26,
+      0,
+      27405
+    ]
+  ],
+  "sum_weights": "3816946891/5000",
+  "denominator_exponent": "3807715527/5000",
+  "margin": "2307841/1250",
+  "large_U_cone_exponent": "9999/10000",
+  "small_U_cone_exponent": "9993/10000",
+  "final_exponent_including_two_slacks": "19999/20000"
+}

@@ -1,0 +1,3 @@
+'CandidateTaylorMatrix.evaluation_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorMatrix.monomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTaylorMatrix.polynomial_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

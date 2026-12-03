@@ -1,0 +1,7 @@
+'CandidateCyclotomicFieldStructure.zeta_isPrimitiveRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldStructure.cyclotomicExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldStructure.totallyComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldStructure.real_places_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldStructure.complex_places_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldStructure.discriminant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldStructure.discriminant_natAbs' depends on axioms: [propext, Classical.choice, Quot.sound]

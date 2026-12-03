@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-12-03T04:23:55.594569+00:00",
+  "fresh_candidate_module_build": true,
+  "modules": 63,
+  "named_axiom_reports": 284,
+  "source_hashes_verified": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Verified components; not the final prime-pair counting theorem",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "dependency_environment": "Existing local Mathlib project; upstream dependencies were not freshly rebuilt",
+  "compiler": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "arithmetic_checks": [
+    "candidate_arithmetic_certificate.py: PASS",
+    "candidate_det_check.py: PASS"
+  ]
+}

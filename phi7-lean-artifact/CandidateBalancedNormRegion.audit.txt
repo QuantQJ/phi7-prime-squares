@@ -1,0 +1,5 @@
+'CandidateBalancedNormRegion.coords_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBalancedNormRegion.maximal_coordinate_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBalancedNormRegion.center_mem_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBalancedNormRegion.abs_norm_inv_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBalancedNormRegion.balanced_center_mem_normRegion' depends on axioms: [propext, Classical.choice, Quot.sound]

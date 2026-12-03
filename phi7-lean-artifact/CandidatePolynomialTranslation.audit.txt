@@ -1,0 +1,16 @@
+'CandidatePolynomialTranslation.eval_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidatePolynomialTranslation.continuous_coeff_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidatePolynomialTranslation.support_translate_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidatePolynomialTranslation.specialize_universalTranslate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidatePolynomialTranslation.coeff_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidatePolynomialTranslation.coeff_translate_eq_zero_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidatePolynomialTranslation.support_translate_subset_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidatePolynomialTranslation.coeff_translate_eq_zero_of_not_mem_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+'CandidateBalancedCoefficients.abs_norm_unit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBalancedCoefficients.exists_unit_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBalancedCoefficients.cyclotomic_seven_norm_p_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

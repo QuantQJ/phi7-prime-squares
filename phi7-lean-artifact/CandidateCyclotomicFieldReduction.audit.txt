@@ -1,0 +1,9 @@
+'CandidateCyclotomicFieldReduction.multiplication_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldReduction.field_norm_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldReduction.chart_norm_is_field_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFieldReduction.field_equation_to_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicFieldReduction.field_equation_to_real_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

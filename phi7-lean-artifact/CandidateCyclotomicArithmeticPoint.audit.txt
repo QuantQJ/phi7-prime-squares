@@ -1,0 +1,7 @@
+'CandidateCyclotomicArithmeticPoint.point_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicArithmeticPoint.reset_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicArithmeticPoint.eval_beta_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicArithmeticPoint.norm_reset_point_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicArithmeticPoint.field_alpha_ratio_at_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

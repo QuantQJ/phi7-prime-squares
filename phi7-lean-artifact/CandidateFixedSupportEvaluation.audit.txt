@@ -1,0 +1,3 @@
+'CandidateFixedSupportEvaluation.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateFixedSupportEvaluation.support_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateFixedSupportEvaluation.monomial_box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

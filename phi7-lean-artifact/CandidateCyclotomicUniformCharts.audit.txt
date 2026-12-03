@@ -1,0 +1,3 @@
+'CandidateCyclotomicUniformCharts.cyclotomic_all_charts_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,4 @@
+'CandidateUnitBalancing.exists_unit_norm_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateUnitBalancing.exists_unit_mixedEmbedding_norm_le_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

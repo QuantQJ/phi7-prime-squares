@@ -1,0 +1,3 @@
+'CandidateCyclotomicArithmeticDeterminant.arithmetic_normalized_det_bound_all_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
