@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Four further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Six further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -28,6 +28,23 @@ Imports `CandidateIndexSixteenValuation`.
 
 This replaces the paper's appeal to the degree formula for complete discretely valued fields: only the inequality `[Γ_E : Γ_L] ≤ [E : L]` is used, with no completeness or defect hypothesis.
 
+## `CandidateIndexSixteenExtension.lean` — extending the valuation
+
+Imports `CandidateIndexSixteenDegree`.
+
+- `exists_valuationSubring_extension`: a valuation on a field extends to any extension field, with the same integers below (Chevalley, from Mathlib's domination theorem for local subrings).
+- `sixteen_le_finrank_of_valuation`: the degree bound with all hypotheses stated on the base field.
+
+## `CandidateGenericValuation.lean` — the generic alpha field
+
+Imports `CandidateIndexSixteenExtension`.
+
+- `lexVal`: the valuation on `k[A_0, …, A_4]` given by the lexicographic leading exponent, with values in `ℤ^5`; `genericVal` is its extension to the fraction field `GenericField k`.
+- `genericVal_independent`: the values of `A_0, …, A_4, 1` are affinely independent modulo squares of the value group.
+- `sixteen_le_finrank_generic`: for any field `k`, any six distinct `r i ∈ k`, and any finite extension `E` of `k(A_0, …, A_4)`: if `E` contains `b`, `s`, `t` with `(s, t) ≠ (0, 0)` and `A_i * b_i ^ 2 = s + t * r_i` for all six `i` (with `A_5 = 1`), then `[E : k(A_0, …, A_4)] ≥ 16`.
+
+This is the lower bound in the index proposition, in the form used by the two-hyperplane corollary: every point of the generic curve has degree at least 16. It uses the polynomial-ring valuation directly, so no iterated Laurent series field, completeness or defect argument is needed. The theorem gives `≥ 16`; divisibility of the degree by 16 is not proved and is not used by the corollary.
+
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
 Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type coefficient matrix: rows are monomial multiples of the six forms in degree five, columns are the 252 monomials of degree five in the beta variables.
@@ -39,11 +56,11 @@ Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type
 
 This route gives a nonzero homogeneous eliminant of a fixed degree, at most `252 * 19`, rather than the resultant degree 640 of the paper. The counting step uses only that the degree is fixed, so the exponent is unchanged and only the implied constant differs.
 
-Not yet proved: that the six forms span every form of degree five over the generic alpha field. This is the nonvanishing of the eliminant; it needs the two-hyperplane corollary and Macaulay's theorem for forms without a common zero.
+Not yet proved: that the six forms span every form of degree five over the generic alpha field. This is the nonvanishing of the eliminant; it needs the two-hyperplane corollary and an effective statement that forms without a common zero generate everything from a fixed degree on (Macaulay's theorem gives degree five; a different effective route would change the degree and hence the bound `252 * 19`).
 
 ## Still outside Lean
 
-- For the index proposition: the construction of the rank-five valuation on the generic alpha field and its extension to an arbitrary finite extension; the upper bound 16 for the degree of a point on a hyperplane section; the two-hyperplane corollary.
+- For the two-hyperplane corollary: the upper bound 16 for the degree of a point on a hyperplane section of the generic curve, the deduction that two independent hyperplanes share no point, and the descent from the split field `k(A_0, …, A_4)` with `k ⊇ ℚ(ζ_7)` to the rational generic alpha field.
 - The nonvanishing of the eliminant (see above), and the instantiation of the determinant with the actual six forms.
 - The Evertse–Silverman multiplicity bound.
 - The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
@@ -56,5 +73,6 @@ With the artifact built (see `phi7-lean-artifact/README.md`), from the Lake proj
 LEAN_PATH=/path/to/phi7-lean-artifact/.candidate-build:$(lake env printenv LEAN_PATH) lean CandidateFinalAssembly.lean
 lake env lean CandidateIndexSixteenValuation.lean
 lake env lean CandidateEliminationDeterminant.lean
-# CandidateIndexSixteenDegree.lean imports CandidateIndexSixteenValuation: build that to an .olean first and add its directory to LEAN_PATH
+# The index-16 modules form a chain: Valuation -> Degree -> Extension -> GenericValuation.
+# Build each to an .olean (lean -o build/<Name>.olean <Name>.lean) with build/ on LEAN_PATH.
 ```

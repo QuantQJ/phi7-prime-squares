@@ -17,7 +17,7 @@ The Lean development proves the arithmetic-to-chart reduction (`CandidatePrimeSq
 
 ## Additions after v0.1.0-alpha
 
-- `lean-additions/`: three further Lean modules: the final counting step from the two bounds the earlier steps are meant to supply; the valuation core of the index-16 argument (`16` divides the value-group index); and the specialization half of the resultant argument (a determinant eliminant that vanishes at every common zero and is homogeneous of fixed degree). See `lean-additions/README.md` for exact statements and for what remains outside Lean.
+- `lean-additions/`: six further Lean modules: the final counting step from the two bounds the earlier steps are meant to supply; the lower bound of the index-16 proposition (every point of the generic curve over a finite extension of `k(A_0, …, A_4)` has degree at least 16); and the specialization half of the resultant argument (a determinant eliminant that vanishes at every common zero and is homogeneous of fixed degree). See `lean-additions/README.md` for exact statements and for what remains outside Lean.
 - `novelty/`: a numerical comparison with the Browning–Shparlinski lemma and the September 2026 OpenAI manuscript at the 5/2 cutoff.
 
 These are not part of the Zenodo records.
