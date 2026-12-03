@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Twenty-five further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Twenty-six further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -96,6 +96,15 @@ Let `ζ` be a primitive seventh root of unity in a field `K` of characteristic z
 - `CandidateRoundedBoxCount`: the rounded count at the manuscript's scales is at most `20250000 * D * C^5 * H^(9999/10000)`. Imports `CandidateCone` from `phi7-lean-artifact/`.
 - `CandidateCyclotomicHeightCount.cyclotomic_count_at_height`: the two combined, `|A| ≤ 20250000 * degreeBound e * C^5 * H^(9999/10000)`, from the cyclotomic identity, the auxiliary rows and explicit radial and cone bounds.
 - `CandidateEliminantDegreeNumber`: `Fintype.card (Cols genDegree) = 467189912112` and `degreeBound 19 = 8876608330128`.
+
+## `CandidateMinorVanishing.lean` — the large minors vanish on a weighted box
+
+Imports `CandidateCyclotomicArithmeticDeterminant`, `CandidateCoefficientDenominators`, `CandidateDenominator` from `phi7-lean-artifact/` and `CandidateBoxAuxiliaries`.
+
+- `det_eq_zero_of_bounds`: an upper bound `U` for a rational determinant and a bound `B` for its integer row denominators with `U * B ^ n < 1` force the determinant to vanish.
+- `abs_det_sum_le`: a determinant whose entries are sums over `L` is bounded by `|L| ^ n` times a uniform bound for the determinants of the single-term selections.
+- `minors_vanish`: for all sufficiently large `H`, uniformly in the chart `j`, the leading coordinate `k`, the admissible centre and the family of integer points in one weighted box, every `212520 × 212520` minor of the normalized evaluation matrix is zero. Hypotheses on the points: the chart equations of `arithmetic_normalized_det_bound_all_charts`, and the size bound `|a_k| ^ 19 * |b_j| ≤ S * H ^ (3807715527 / 5000 / 212520)`.
+- `box_rows`: under the same hypotheses the box has two rational auxiliary rows of degree 19 with a nonzero `2 × 2` minor, the row hypotheses of `box_count_cyclotomic`.
 
 ## `CandidateBoxAuxiliaries.lean` — from vanishing minors to the auxiliary rows
 
