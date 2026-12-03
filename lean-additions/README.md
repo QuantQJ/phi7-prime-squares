@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Eleven further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Twelve further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -59,7 +59,18 @@ This is the two-hyperplane corollary. It is proved directly from the valuation, 
 - `generic_eliminant_ne_zero`: this for the four quadrics of the generic curve and two independent linear forms over `k(A_0, …, A_5)`.
 - `exists_generic_eliminant`: with `P = k[A_0, …, A_5]` and linear forms whose coefficients in `P` are homogeneous of degree `e`, there are `D` and rows such that the determinant `R ∈ P` is nonzero, is homogeneous of degree `∑` over rows of (1 for a quadric row, `e` for a linear row), and maps to zero under every ring homomorphism from `P` to a field at which the six specialized forms have a common zero other than the origin.
 
-So the resultant step is machine-checked in this form: a nonzero homogeneous polynomial in the alpha variables, with coefficients in `k`, vanishing at every specialization with a common zero. Its degree is at most `max(1, e)` times the number of monomials of degree `D` in six variables; `D` is fixed but not computed, so the manuscript's number 640 is replaced by an unspecified constant.
+So the resultant step is machine-checked in this form for each fixed pair of auxiliary forms: a nonzero homogeneous polynomial in the alpha variables, with coefficients in `k`, vanishing at every specialization with a common zero.
+
+**Open point: the degree is not uniform.** `D`, and with it the degree of `R`, is obtained from a non-effective argument and may depend on the two auxiliary forms. The counting step needs one degree bound valid for all auxiliary forms of the given degree (the manuscript's 640). This requires an effective version of `exists_degree_monomial_mem` for the four quadrics and two linear forms (for instance Macaulay's bound `D = 5`), which is not proved here.
+
+## `CandidateRationalEliminant.lean` — the manuscript's coordinates
+
+- `sub`, `eval_sub`, `sub_isHomogeneous`: linear substitutions of the variables.
+- `descend`: a nonzero form over `k` yields a nonzero rational form of the same degree vanishing at the same rational points.
+- `exists_minor_ne_zero`: rows independent over the fraction field have a nonzero `2 × 2` minor (this matches the conclusion of `CandidateAuxiliaries.independent_auxiliaries`).
+- `exists_rational_eliminant`: let `k ⊇ ℚ` contain six distinct `r_i`, and let `c`, `d` be rows of rational polynomials, homogeneous of degree `e` in the six alpha coordinates, with a nonzero `2 × 2` minor. Then there is a nonzero homogeneous `R ∈ ℚ[α_0, …, α_5]` such that `R(a) = 0` for all rational `a`, `β ≠ 0` with `(∑ a_j r_i^j) (∑ β_j r_i^j)^2 = s + t r_i` for some `s, t ∈ k` and all `i`, `∑ c_j(a) β_j = 0` and `∑ d_j(a) β_j = 0`.
+
+The passage between the alpha coordinates and the conjugates `A_i` is the Vandermonde change of variables; the passage from `k` to `ℚ` is `descend`. The same open point applies: the degree of `R` is not yet bounded independently of `c`, `d`.
 
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
@@ -76,8 +87,8 @@ The nonvanishing is proved in the modules above, with an unspecified degree `D` 
 
 ## Still outside Lean
 
-- The identification of the manuscript's objects with these: its alpha coordinates over `ℚ` versus the variables `A_i` over `k ⊇ ℚ(ζ_7)` (a linear change of variables and a descent of the coefficient field), its two auxiliary forms as `c`, `d` with their linear independence over the generic field, and its curve as `A_i b_i^2 = s + t r_i`.
-- The instantiation of the determinant with the manuscript's actual two auxiliary forms.
+- A degree bound for the eliminant that is uniform in the auxiliary forms (see the open point above).
+- The derivation of the conjugate equations `A_i b_i^2 = s + t r_i` from `β^2 α = x - ζ` by applying the six embeddings of `ℚ(ζ_7)`.
 - The Evertse–Silverman multiplicity bound.
 - The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
 
