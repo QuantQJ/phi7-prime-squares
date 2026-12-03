@@ -144,7 +144,8 @@ theorem exists_rational_eliminant (r : Fin 6 → k) (hr : Function.Injective r) 
     (c d : Fin 6 → MvPolynomial (Fin 6) ℚ)
     (hc : ∀ j, (c j).IsHomogeneous e) (hd : ∀ j, (d j).IsHomogeneous e)
     (m n : Fin 6) (hminor : c m * d n - c n * d m ≠ 0) :
-    ∃ (N : ℕ) (R : MvPolynomial (Fin 6) ℚ), R ≠ 0 ∧ R.IsHomogeneous N ∧
+    ∃ (N : ℕ) (R : MvPolynomial (Fin 6) ℚ),
+      N ≤ max 1 e * Fintype.card (Cols genDegree) ∧ R ≠ 0 ∧ R.IsHomogeneous N ∧
       ∀ a β : Fin 6 → ℚ, β ≠ 0 →
         (∃ s t : k, ∀ i, (∑ j, algebraMap ℚ k (a j) * r i ^ (j : ℕ)) *
           (∑ j, algebraMap ℚ k (β j) * r i ^ (j : ℕ)) ^ 2 = s + t * r i) →
@@ -213,9 +214,9 @@ theorem exists_rational_eliminant (r : Fin 6 → k) (hr : Function.Injective r) 
     · have : y * (al (hat (c m)) * al (hat (d n)) - al (hat (c n)) * al (hat (d m))) = 0 := by
         linear_combination al (hat (c m)) * hx n - al (hat (c n)) * hx m
       exact (mul_eq_zero.mp this).resolve_right hmin
-  obtain ⟨D, row, -, h⟩ := exists_generic_eliminant k r hr e (tr c) (tr d)
+  obtain ⟨row, -, h⟩ := exists_generic_eliminant k r hr e (tr c) (tr d)
     (tr_hom c hc) (tr_hom d hd) hcd
-  generalize Matrix.det (Matrix.of fun ρ (s : Cols D) =>
+  generalize Matrix.det (Matrix.of fun ρ (s : Cols genDegree) =>
     (monomial (row ρ).1 (1 : P k) * formsP k r (tr c) (tr d) (row ρ).2).coeff s.1) = R0 at h
   obtain ⟨hne, hhom, hvan⟩ := h
   have hR1 : sub V R0 ≠ 0 := by
@@ -224,7 +225,7 @@ theorem exists_rational_eliminant (r : Fin 6 → k) (hr : Function.Injective r) 
     rw [sub_comp, hVW, sub_one, map_zero] at this
     exact hne this
   obtain ⟨R, hRne, hRhom, hR⟩ := descend (sub V R0) hR1 _ (sub_isHomogeneous V hhom)
-  refine ⟨_, R, hRne, hRhom, ?_⟩
+  refine ⟨_, R, sum_rowDeg_le e row, hRne, hRhom, ?_⟩
   intro a β hβ ⟨s, t, hst⟩ hca hda
   apply hR
   rw [eval_sub]

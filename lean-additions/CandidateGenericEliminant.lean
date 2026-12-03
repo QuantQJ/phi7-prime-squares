@@ -1,5 +1,6 @@
 import CandidateTwoHyperplanes
 import CandidateEliminantNonvanishing
+import CandidateUniformGeneration
 
 /-! The eliminant of the generic curve and two hyperplanes is nonzero.
 
@@ -130,23 +131,93 @@ theorem generic_forms_no_common_zero (r : Fin 6 → k) (hr : Function.Injective 
     aeval_lin] at hd
   exact CandidateTwoHyperplanes.generic_no_common_point k r hr y hy0 s t hst c d hcd hc hd
 
-/-- **Nonvanishing of the eliminant for the generic curve.** -/
+/-- A degree in which the six forms generate every monomial, for every admissible pair of
+linear forms. -/
+irreducible_def genDegree : ℕ := 559
+
+/-- **Uniform generation.** Every monomial of degree `genDegree` lies in the ideal of the
+six forms. -/
+theorem generic_monomial_mem (r : Fin 6 → k) (hr : Function.Injective r)
+    (c d : Fin 6 → RatField 6 k)
+    (hcd : ∀ x y : RatField 6 k, x • c + y • d = 0 → x = 0 ∧ y = 0)
+    (μ : Fin 6 →₀ ℕ) (hμ : μ.degree = genDegree) :
+    monomial μ (1 : RatField 6 k) ∈ Ideal.span (Set.range (forms k r c d)) := by
+  classical
+  haveI : Infinite (RatField 6 k) := Infinite.of_injective
+    (algebraMap (MvPolynomial (Fin 6) k) (RatField 6 k)) (IsFractionRing.injective _ _)
+  let lam : Fin 17 → RatField 6 k := fun i => Infinite.natEmbedding (RatField 6 k) i
+  have hlam : Function.Injective lam :=
+    (Infinite.natEmbedding (RatField 6 k)).injective.comp Fin.val_injective
+  let A : Fin 6 → RatField 6 k := gen 6 k
+  let R : Fin 6 → RatField 6 k := fun j => const 6 k (r j)
+  have h45 : R 5 - R 4 ≠ 0 := by
+    intro h
+    have := val_const_sub 6 k (hr.ne (show (5 : Fin 6) ≠ 4 by decide))
+    rw [h, map_zero] at this
+    exact zero_ne_one this
+  let u : Fin 4 → RatField 6 k := fun i => (R 5 - R 4) * A (CandidateUniformGeneration.e4 i)
+  have hu : ∀ i, u i ≠ 0 := fun i => mul_ne_zero h45 (gen_ne_zero 6 k _)
+  let p : Fin 4 → RatField 6 k := fun i =>
+    (u i)⁻¹ * ((R 5 - R (CandidateUniformGeneration.e4 i)) * A 4)
+  let q : Fin 4 → RatField 6 k := fun i =>
+    (u i)⁻¹ * ((R (CandidateUniformGeneration.e4 i) - R 4) * A 5)
+  refine CandidateUniformGeneration.monomial_mem_of_degree _ p q c d lam hlam ?_ ?_ ?_ ?_ μ
+    (le_of_eq (hμ.trans genDegree_def).symm)
+  · intro z hz hc hd
+    refine generic_forms_no_common_zero k r hr c d hcd _ z fun κ => ?_
+    rcases κ with i | i
+    · have hui : algebraMap (RatField 6 k) (AlgebraicClosure (RatField 6 k)) (u i) ≠ 0 :=
+        (map_ne_zero _).mpr (hu i)
+      have h := hz i
+      have h' : algebraMap _ (AlgebraicClosure (RatField 6 k)) (u i) *
+            z (CandidateUniformGeneration.e4 i) ^ 2 =
+          algebraMap _ _ ((R 5 - R (CandidateUniformGeneration.e4 i)) * A 4) * z 4 ^ 2 +
+          algebraMap _ _ ((R (CandidateUniformGeneration.e4 i) - R 4) * A 5) * z 5 ^ 2 := by
+        rw [h]
+        simp only [p, q, map_mul, map_inv₀]
+        field_simp
+      simp only [u, R, A, map_mul, map_sub] at h'
+      simp only [forms, Sum.elim_inl, quadAt, map_sub, map_mul, map_pow, aeval_C, aeval_X]
+      linear_combination h'
+    · simp only [forms, Sum.elim_inr]
+      split_ifs
+      · rw [aeval_lin]; exact hc
+      · rw [aeval_lin]; exact hd
+  · intro i
+    have e : X (CandidateUniformGeneration.e4 i) ^ 2 -
+        (C (p i) * X 4 ^ 2 + C (q i) * X 5 ^ 2) =
+        C (u i)⁻¹ * forms k r c d (Sum.inl i) := by
+      have h1 : C (u i)⁻¹ * (C (const 6 k (r 5) - const 6 k (r 4)) *
+          C (gen 6 k (CandidateUniformGeneration.e4 i))) =
+          (1 : MvPolynomial (Fin 6) (RatField 6 k)) := by
+        rw [← C_mul, ← C_mul]
+        exact (congrArg C (inv_mul_cancel₀ (hu i))).trans C_1
+      simp only [forms, Sum.elim_inl, quadAt, p, q, R, A, C_mul]
+      linear_combination (-(X (CandidateUniformGeneration.e4 i) ^ 2 :
+        MvPolynomial (Fin 6) (RatField 6 k))) * h1
+    rw [e]
+    exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨Sum.inl i, rfl⟩)
+  · exact Ideal.subset_span ⟨Sum.inr 0, by simp [forms, lin]⟩
+  · exact Ideal.subset_span ⟨Sum.inr 1, by simp [forms, lin]⟩
+
+/-- **Nonvanishing of the eliminant for the generic curve**, in the fixed degree
+`genDegree`. -/
 theorem generic_eliminant_ne_zero (r : Fin 6 → k) (hr : Function.Injective r)
     (c d : Fin 6 → RatField 6 k)
-    (hcd : ∀ x y : RatField 6 k, x • c + y • d = 0 → x = 0 ∧ y = 0) :
-    ∃ D : ℕ, ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (col : ι → Fin 6 →₀ ℕ),
-      Function.Injective col → (∀ s, (col s).degree = D) →
-      ∃ row : ι → (Fin 6 →₀ ℕ) × (Fin 4 ⊕ Fin 2),
-        (∀ ρ, (row ρ).1.degree + formDeg (row ρ).2 = D) ∧
-        Matrix.det (Matrix.of fun ρ s =>
-          (monomial (row ρ).1 (1 : RatField 6 k) * forms k r c d (row ρ).2).coeff (col s)) ≠ 0 :=
-  CandidateEliminantNonvanishing.exists_eliminant_ne_zero (forms k r c d) formDeg
-    (forms_isHomogeneous k r c d)
-    (fun E _ _ y hy => generic_forms_no_common_zero k r hr c d hcd E y hy)
+    (hcd : ∀ x y : RatField 6 k, x • c + y • d = 0 → x = 0 ∧ y = 0)
+    (ι : Type) [Fintype ι] [DecidableEq ι] (col : ι → Fin 6 →₀ ℕ)
+    (hcol : Function.Injective col) (hdeg : ∀ s, (col s).degree = genDegree) :
+    ∃ row : ι → (Fin 6 →₀ ℕ) × (Fin 4 ⊕ Fin 2),
+      (∀ ρ, (row ρ).1.degree + formDeg (row ρ).2 = genDegree) ∧
+      Matrix.det (Matrix.of fun ρ s =>
+        (monomial (row ρ).1 (1 : RatField 6 k) * forms k r c d (row ρ).2).coeff (col s)) ≠ 0 :=
+  CandidateEliminantNonvanishing.eliminant_ne_zero_of_degree (forms k r c d) formDeg
+    (forms_isHomogeneous k r c d) genDegree (generic_monomial_mem k r hr c d hcd) ι col hcol hdeg
 
 end Generic
 
 #print axioms generic_forms_no_common_zero
+#print axioms generic_monomial_mem
 #print axioms generic_eliminant_ne_zero
 
 end CandidateGenericEliminant

@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Twelve further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Fifteen further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -53,24 +53,31 @@ This is the lower bound in the index proposition, in the form used by the two-hy
 
 This is the two-hyperplane corollary. It is proved directly from the valuation, without the upper bound 16 for hyperplane sections and without any finiteness assumption on the extension.
 
-## `CandidateEliminantNonvanishing.lean`, `CandidateGenericEliminant.lean`, `CandidateEliminantPolynomial.lean` — the eliminant is nonzero
+## `CandidateNormMatrix.lean`, `CandidateNormBezout.lean`, `CandidateUniformGeneration.lean` — a generation degree that does not depend on the auxiliary forms
 
-- `exists_eliminant_ne_zero`: homogeneous forms over a field with no common zero other than the origin in any extension field generate every monomial of some degree `D`, and some choice of rows `monomial * form` of degree `D` has nonzero coefficient determinant. `D` is not explicit.
-- `generic_eliminant_ne_zero`: this for the four quadrics of the generic curve and two independent linear forms over `k(A_0, …, A_5)`.
-- `exists_generic_eliminant`: with `P = k[A_0, …, A_5]` and linear forms whose coefficients in `P` are homogeneous of degree `e`, there are `D` and rows such that the determinant `R ∈ P` is nonzero, is homogeneous of degree `∑` over rows of (1 for a quadric row, `e` for a linear row), and maps to zero under every ring homomorphism from `P` to a field at which the six specialized forms have a common zero other than the origin.
+- `mulMat4`: the 16 × 16 matrix of multiplication by `γ + ∑ g_i b_i` on the monomials `∏ b_i^{e_i}` (`e_i ∈ {0, 1}`) of an algebra with `b_i^2 = c_i`, `i < 4`. `det_mulMat4_eq_zero_of_relation`: if `γ + ∑ g_i b_i = 0` then the determinant (the norm) is zero. `exists_sign_of_det_eq_zero`: over a field with `c_i = β_i^2`, a vanishing norm gives `γ + ∑ ± g_i β_i = 0` for some signs.
+- `pow_eq_zero_of_norms`: in an algebra with `b_i^2 = p_i x^2 + q_i y^2` and finitely many linear relations whose norms (polynomials of degree at most 32 in `x / y`) have no common root, `y^47 = 0`. The exponent comes from a Bézout identity with cofactors of degree at most 31.
+- `no_common_root`: for 17 members `h_1 + λ h_2` of a pencil of linear forms, a common root of the 17 norms gives, by pigeonhole on the 16 sign patterns, one point lying on two members, hence on `h_1` and `h_2`.
+- `monomial_mem_of_degree`: over an infinite field, if four quadrics `X_i^2 - p_i X_4^2 - q_i X_5^2` and two linear forms have no common zero other than the origin over the algebraic closure, every monomial of degree at least 559 lies in the ideal they generate (each `X_j^94` does). The number 559 does not depend on `p`, `q` or the linear forms.
 
-So the resultant step is machine-checked in this form for each fixed pair of auxiliary forms: a nonzero homogeneous polynomial in the alpha variables, with coefficients in `k`, vanishing at every specialization with a common zero.
+## `CandidateEliminantNonvanishing.lean`, `CandidateGenericEliminant.lean`, `CandidateEliminantPolynomial.lean` — the eliminant is nonzero, in a fixed degree
 
-**Open point: the degree is not uniform.** `D`, and with it the degree of `R`, is obtained from a non-effective argument and may depend on the two auxiliary forms. The counting step needs one degree bound valid for all auxiliary forms of the given degree (the manuscript's 640). This requires an effective version of `exists_degree_monomial_mem` for the four quadrics and two linear forms (for instance Macaulay's bound `D = 5`), which is not proved here.
+- `eliminant_ne_zero_of_degree`: if homogeneous forms over a field generate every monomial of degree `D`, some choice of rows `monomial * form` of degree `D` has nonzero coefficient determinant. (`exists_eliminant_ne_zero` is the earlier version with a non-explicit `D`.)
+- `generic_monomial_mem`: the four quadrics of the generic curve and any two independent linear forms over `k(A_0, …, A_5)` generate every monomial of degree `genDegree = 559`.
+- `generic_eliminant_ne_zero`: the nonzero determinant, in degree `genDegree`.
+- `exists_generic_eliminant`: with `P = k[A_0, …, A_5]` and linear forms whose coefficients in `P` are homogeneous of degree `e`, there are rows of degree `genDegree` such that the determinant `R ∈ P` is nonzero, is homogeneous of degree `∑` over rows of (1 for a quadric row, `e` for a linear row), and maps to zero under every ring homomorphism from `P` to a field at which the six specialized forms have a common zero other than the origin.
+- `sum_rowDeg_le`: that degree is at most `max 1 e` times the number of rows.
+
+So the resultant step is machine-checked with a degree bound that is the same for all auxiliary pairs: the degree of `R` is at most `max 1 e * M`, where `M` is the number of monomials of degree 559 in six variables (`Fintype.card (Cols genDegree)`; as a number, `binomial(564, 5) = 467189912112`, an identity not itself checked in Lean). The bound is far from the manuscript's 640 and no attempt was made to reduce it; the counting step uses only that it is fixed.
 
 ## `CandidateRationalEliminant.lean` — the manuscript's coordinates
 
 - `sub`, `eval_sub`, `sub_isHomogeneous`: linear substitutions of the variables.
 - `descend`: a nonzero form over `k` yields a nonzero rational form of the same degree vanishing at the same rational points.
 - `exists_minor_ne_zero`: rows independent over the fraction field have a nonzero `2 × 2` minor (this matches the conclusion of `CandidateAuxiliaries.independent_auxiliaries`).
-- `exists_rational_eliminant`: let `k ⊇ ℚ` contain six distinct `r_i`, and let `c`, `d` be rows of rational polynomials, homogeneous of degree `e` in the six alpha coordinates, with a nonzero `2 × 2` minor. Then there is a nonzero homogeneous `R ∈ ℚ[α_0, …, α_5]` such that `R(a) = 0` for all rational `a`, `β ≠ 0` with `(∑ a_j r_i^j) (∑ β_j r_i^j)^2 = s + t r_i` for some `s, t ∈ k` and all `i`, `∑ c_j(a) β_j = 0` and `∑ d_j(a) β_j = 0`.
+- `exists_rational_eliminant`: let `k ⊇ ℚ` contain six distinct `r_i`, and let `c`, `d` be rows of rational polynomials, homogeneous of degree `e` in the six alpha coordinates, with a nonzero `2 × 2` minor. Then there are `N ≤ max 1 e * Fintype.card (Cols genDegree)` and a nonzero `R ∈ ℚ[α_0, …, α_5]`, homogeneous of degree `N`, such that `R(a) = 0` for all rational `a`, `β ≠ 0` with `(∑ a_j r_i^j) (∑ β_j r_i^j)^2 = s + t r_i` for some `s, t ∈ k` and all `i`, `∑ c_j(a) β_j = 0` and `∑ d_j(a) β_j = 0`.
 
-The passage between the alpha coordinates and the conjugates `A_i` is the Vandermonde change of variables; the passage from `k` to `ℚ` is `descend`. The same open point applies: the degree of `R` is not yet bounded independently of `c`, `d`.
+The passage between the alpha coordinates and the conjugates `A_i` is the Vandermonde change of variables; the passage from `k` to `ℚ` is `descend`. Both preserve the degree, so the bound on `N` depends only on `e`.
 
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
@@ -83,11 +90,10 @@ Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type
 
 This route gives a nonzero homogeneous eliminant of a fixed degree, at most `252 * 19`, rather than the resultant degree 640 of the paper. The counting step uses only that the degree is fixed, so the exponent is unchanged and only the implied constant differs.
 
-The nonvanishing is proved in the modules above, with an unspecified degree `D` in place of five.
+The nonvanishing is proved in the modules above, in degree 559 in place of five.
 
 ## Still outside Lean
 
-- A degree bound for the eliminant that is uniform in the auxiliary forms (see the open point above).
 - The derivation of the conjugate equations `A_i b_i^2 = s + t r_i` from `β^2 α = x - ζ` by applying the six embeddings of `ℚ(ζ_7)`.
 - The Evertse–Silverman multiplicity bound.
 - The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
@@ -100,6 +106,8 @@ With the artifact built (see `phi7-lean-artifact/README.md`), from the Lake proj
 LEAN_PATH=/path/to/phi7-lean-artifact/.candidate-build:$(lake env printenv LEAN_PATH) lean CandidateFinalAssembly.lean
 lake env lean CandidateIndexSixteenValuation.lean
 lake env lean CandidateEliminationDeterminant.lean
+# Eliminant chain: NormMatrix -> NormBezout -> UniformGeneration -> GenericEliminant
+#   -> EliminantPolynomial -> RationalEliminant.
 # The index-16 modules form a chain: Valuation -> Degree -> Extension -> GenericValuation.
 # Build each to an .olean (lean -o build/<Name>.olean <Name>.lean) with build/ on LEAN_PATH.
 ```

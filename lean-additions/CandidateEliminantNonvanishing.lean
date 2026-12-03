@@ -116,23 +116,17 @@ section Determinant
 
 variable {F : Type u} [Field F] {σ : Type v} [Fintype σ] {κ : Type*} [Fintype κ]
 
-/-- **Nonvanishing of the eliminant.** -/
-theorem exists_eliminant_ne_zero (g : κ → MvPolynomial σ F) (dg : κ → ℕ)
-    (hg : ∀ k, (g k).IsHomogeneous (dg k))
-    (hzero : ∀ (E : Type (max u v)) [Field E] [Algebra F E] (y : σ → E),
-      (∀ k, aeval y (g k) = 0) → y = 0) :
-    ∃ D : ℕ, ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (c : ι → σ →₀ ℕ),
-      Function.Injective c → (∀ s, (c s).degree = D) →
-      ∃ row : ι → (σ →₀ ℕ) × κ, (∀ r, (row r).1.degree + dg (row r).2 = D) ∧
-        Matrix.det (Matrix.of fun r s =>
-          (monomial (row r).1 (1 : F) * g (row r).2).coeff (c s)) ≠ 0 := by
+/-- Nonvanishing of the eliminant in a degree `D` in which the forms generate every
+monomial. -/
+theorem eliminant_ne_zero_of_degree (g : κ → MvPolynomial σ F) (dg : κ → ℕ)
+    (hg : ∀ k, (g k).IsHomogeneous (dg k)) (D : ℕ)
+    (hD : ∀ μ : σ →₀ ℕ, μ.degree = D → monomial μ (1 : F) ∈ Ideal.span (Set.range g))
+    (ι : Type) [Fintype ι] [DecidableEq ι] (c : ι → σ →₀ ℕ)
+    (hcinj : Function.Injective c) (hc : ∀ s, (c s).degree = D) :
+    ∃ row : ι → (σ →₀ ℕ) × κ, (∀ r, (row r).1.degree + dg (row r).2 = D) ∧
+      Matrix.det (Matrix.of fun r s =>
+        (monomial (row r).1 (1 : F) * g (row r).2).coeff (c s)) ≠ 0 := by
   classical
-  have hI : ∀ (E : Type (max u v)) [Field E] [Algebra F E] (y : σ → E),
-      (∀ p ∈ Ideal.span (Set.range g), aeval y p = 0) → y = 0 := by
-    intro E _ _ y hy
-    exact hzero E y fun k => hy _ (Ideal.subset_span ⟨k, rfl⟩)
-  obtain ⟨D, hD⟩ := exists_degree_monomial_mem _ hI
-  refine ⟨D, fun ι _ _ c hcinj hc => ?_⟩
   let R := {x : (σ →₀ ℕ) × κ // x.1.degree + dg x.2 = D}
   let T : MvPolynomial σ F →ₗ[F] (ι → F) :=
     { toFun := fun p s => p.coeff (c s)
@@ -161,8 +155,27 @@ theorem exists_eliminant_ne_zero (g : κ → MvPolynomial σ F) (dg : κ → ℕ
   obtain ⟨sel, hsel⟩ := CandidateEliminationDeterminant.exists_det_ne_zero_of_span w hspan
   exact ⟨fun r => (sel r).1, fun r => (sel r).2, hsel⟩
 
+/-- **Nonvanishing of the eliminant.** -/
+theorem exists_eliminant_ne_zero (g : κ → MvPolynomial σ F) (dg : κ → ℕ)
+    (hg : ∀ k, (g k).IsHomogeneous (dg k))
+    (hzero : ∀ (E : Type (max u v)) [Field E] [Algebra F E] (y : σ → E),
+      (∀ k, aeval y (g k) = 0) → y = 0) :
+    ∃ D : ℕ, ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (c : ι → σ →₀ ℕ),
+      Function.Injective c → (∀ s, (c s).degree = D) →
+      ∃ row : ι → (σ →₀ ℕ) × κ, (∀ r, (row r).1.degree + dg (row r).2 = D) ∧
+        Matrix.det (Matrix.of fun r s =>
+          (monomial (row r).1 (1 : F) * g (row r).2).coeff (c s)) ≠ 0 := by
+  classical
+  have hI : ∀ (E : Type (max u v)) [Field E] [Algebra F E] (y : σ → E),
+      (∀ p ∈ Ideal.span (Set.range g), aeval y p = 0) → y = 0 := by
+    intro E _ _ y hy
+    exact hzero E y fun k => hy _ (Ideal.subset_span ⟨k, rfl⟩)
+  obtain ⟨D, hD⟩ := exists_degree_monomial_mem _ hI
+  exact ⟨D, fun ι _ _ c hcinj hc => eliminant_ne_zero_of_degree g dg hg D hD ι c hcinj hc⟩
+
 end Determinant
 
+#print axioms eliminant_ne_zero_of_degree
 #print axioms exists_eliminant_ne_zero
 
 end CandidateEliminantNonvanishing
