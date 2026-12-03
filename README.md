@@ -2,7 +2,7 @@
 
 Author: James C. Kerr. Version 0.1.0-alpha, December 2026.
 
-This repository mirrors two Zenodo records, unchanged:
+The directories `phi7-prime-square-paper-source/` and `phi7-lean-artifact/` and the two PDFs mirror two Zenodo records, unchanged:
 
 - **Paper** — *Large Prime-Square Divisors of the Seventh Cyclotomic Polynomial: A Proof Candidate with Explicit Determinant Parameters*, [doi:10.5281/zenodo.24769074](https://doi.org/10.5281/zenodo.24769074). File `prime-square-divisors.pdf`; LaTeX source, arithmetic checkers and audit notes in `phi7-prime-square-paper-source/`.
 - **Lean companion** — *A Lean 4 Formalization of the Arithmetic-to-Chart Reduction for Phi_7*, [doi:10.5281/zenodo.24769092](https://doi.org/10.5281/zenodo.24769092). File `lean-arithmetic-to-chart.pdf`; the 63 Lean modules, pinned dependencies, verification script and logs in `phi7-lean-artifact/`.
@@ -14,6 +14,13 @@ For `Phi_7(x) = 1 + x + ... + x^6`, the paper gives a candidate proof that the n
 ## What Lean checks
 
 The Lean development proves the arithmetic-to-chart reduction (`CandidatePrimeSquareChartReduction.exists_uniform_prime_square_chart`) and further rank, determinant, denominator and counting components, each with its hypotheses stated. The counting theorem itself is stated as the proposition `CandidateTarget.CandidatePowerSaving` and is not asserted by any file. The generic-index and resultant construction, the Evertse-Silverman input and the point-to-box assembly are outside the formal proof.
+
+## Additions after v0.1.0-alpha
+
+- `lean-additions/`: two further Lean modules. One proves the final counting step from the two bounds the earlier steps are meant to supply. The other proves the valuation core of the index-16 argument (`16` divides the value-group index). See `lean-additions/README.md` for exact statements and for what remains outside Lean.
+- `novelty/`: a numerical comparison with the Browning–Shparlinski lemma and the September 2026 OpenAI manuscript at the 5/2 cutoff.
+
+These are not part of the Zenodo records.
 
 ## Reproduce
 
