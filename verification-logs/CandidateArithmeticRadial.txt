@@ -1,0 +1,4 @@
+'CandidateArithmeticRadial.radial_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmeticRadial.exists_arithmetic_point_with_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

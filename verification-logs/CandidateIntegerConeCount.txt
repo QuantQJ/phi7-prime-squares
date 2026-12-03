@@ -1,0 +1,5 @@
+'CandidateIntegerConeCount.interval_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIntegerConeCount.integer_slice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIntegerConeCount.integer_cone_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIntegerConeCount.real_interval_to_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIntegerConeCount.real_cone_count' depends on axioms: [propext, Classical.choice, Quot.sound]

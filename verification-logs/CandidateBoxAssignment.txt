@@ -1,0 +1,4 @@
+'CandidateBoxAssignment.boxIndex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBoxAssignment.card_boxLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBoxAssignment.distance_to_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBoxAssignment.same_box_distance' depends on axioms: [propext, Classical.choice, Quot.sound]

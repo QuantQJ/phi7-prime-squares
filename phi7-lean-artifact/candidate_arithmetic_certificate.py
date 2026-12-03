@@ -48,6 +48,10 @@ assert N-R+1 == C+1
 resultant_degree = 4*8 + 2*16*19
 eta = F(1,40000)
 assert resultant_degree == 640
+assert comb(564,5) == 467189912112
+assert 19*comb(564,5) == 8876608330128
+assert w+5*u+eta == F(39997,40000)
+assert w+5*u+eta <= F(19999,20000)
 assert w+5*u == F(9999,10000)
 assert 6*w == F(9993,10000)
 assert w+5*u+2*eta == F(19999,20000)
@@ -60,7 +64,11 @@ out = {
     'minimum_nullity':N-R+1,
     'Taylor_weight_sum':str(W),'denominator_cost':str(height_cost),
     'strict_margin':str(margin),
-    'resultant_alpha_degree':resultant_degree,
+    'classical_resultant_degree_not_used':resultant_degree,
+    'uniform_generation_degree':559,
+    'uniform_eliminant_columns':comb(564,5),
+    'uniform_eliminant_degree_bound':19*comb(564,5),
+    'global_assembly_exponent':str(w+5*u+eta),
     'base_count_exponent':str(w+5*u),
     'small_U_count_exponent':str(6*w),
     'proposed_final_exponent':str(w+5*u+2*eta),

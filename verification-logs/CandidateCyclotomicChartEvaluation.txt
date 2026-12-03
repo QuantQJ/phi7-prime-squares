@@ -1,0 +1,7 @@
+'CandidateCyclotomicChartEvaluation.eval_chartBeta_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartEvaluation.map_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartEvaluation.eval_chartMatrix_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartEvaluation.eval_chartU_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartEvaluation.eval_chartV_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartEvaluation.eval_chartP_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicChartEvaluation.eval_chartNorm_congr' depends on axioms: [propext, Classical.choice, Quot.sound]

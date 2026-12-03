@@ -1,0 +1,2 @@
+'CandidateTwoHyperplanes.exists_index_no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTwoHyperplanes.generic_no_common_point' depends on axioms: [propext, Classical.choice, Quot.sound]

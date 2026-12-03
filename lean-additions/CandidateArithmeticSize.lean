@@ -61,7 +61,7 @@ theorem adjugate_entry_le (M : Matrix (Fin 6) (Fin 6) ℝ) (E : ℝ) (hE : 0 < E
         split_ifs with hk
         · by_cases hl : l = i
           · subst hl; simp [abs_of_pos hE]
-          · simp [Pi.single_apply, hl, hE.le]
+          · simp [hl, hE.le]
         · exact h k l)
     simpa [Nat.factorial] using this
   rw [← h1, abs_mul, abs_of_pos hE] at h2
@@ -182,7 +182,7 @@ section Main
 open CandidateCyclotomicArithmeticPoint CandidateCyclotomicChartInstantiation
 open CandidateCyclotomicNormalizedReduction
 
-theorem final_size (T C H q A Bv : ℝ) (hT : 0 < T) (hC : 0 < C) (hH : 1 ≤ H)
+theorem final_size (T C H q A Bv : ℝ) (hT : 0 < T) (_hC : 0 < C) (hH : 1 ≤ H)
     (hq : H ^ (249999 / 100000 : ℝ) ≤ q) (hA : 0 ≤ A) (hBv : 0 ≤ Bv)
     (h1 : q ^ 2 * A ≤ T * (q ^ (1 / 6 : ℝ)) ^ 10 * H) (h2 : Bv ≤ C * q ^ (1 / 6 : ℝ)) :
     A ^ 19 * Bv ≤ T ^ 19 * C * H ^ (3807715527 / 5000 / 212520 : ℝ) := by
@@ -285,9 +285,9 @@ theorem exists_arithmetic_point :
     apply hr
     rw [hb j, h0]; simp
   · by_contra hall
-    push_neg at hall
+    push Not at hall
     have h1 := congrFun hmat' 1
-    simp [hall, Matrix.mulVec, dotProduct, basisVector, Pi.single_apply] at h1
+    simp [hall, Matrix.mulVec, dotProduct, basisVector] at h1
   · intro v
     rw [hβ v, hbR, hbR]
   · intro k

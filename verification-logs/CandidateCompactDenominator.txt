@@ -1,0 +1,4 @@
+'CandidateCompactDenominator.uniform_neighborhood_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCompactDenominator.weighted_box_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

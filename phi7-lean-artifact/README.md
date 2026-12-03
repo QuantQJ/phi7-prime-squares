@@ -1,4 +1,6 @@
-# Phi_7 research artifact, version 0.1.0-alpha
+# Original arithmetic-to-chart artifact, retained within release 0.2.0
+
+This directory preserves the original 63-module core and its historical audit inventory. The current full development also uses `../lean-additions/`. Read [the current proof scope](../PROOF_SCOPE.md), [root README](../README.md), and root `release-verification.json` for the end-to-end conditional theorem. The core-only verifier below does not audit the full release.
 
 Author: James C. Kerr. December 2026.
 
@@ -6,7 +8,7 @@ This snapshot accompanies two preprints: *Large Prime-Square Divisors of the Sev
 
 ## Scope
 
-The number-theory paper is an internally audited ordinary-mathematics proof candidate, not externally peer reviewed or fully formalized. The Lean development proves the arithmetic-to-chart endpoint and additional components with their explicit hypotheses. It does not assert CandidateTarget.CandidatePowerSaving. No proof of the abc conjecture, full p > H tail, squarefree density, or established priority is claimed.
+The original core proves the arithmetic-to-chart endpoint and additional components. Release 0.2.0 adds a complete chain to CandidateTarget.CandidatePowerSaving, conditional on the explicit fixed-alpha multiplicity corollary. That classical input is not formalized; the manuscript has not been externally reviewed. No proof of the abc conjecture, full p > H tail, squarefree density, or established priority is claimed.
 
 The 63 registered modules have 284 named axiom-audit targets. This is not a count of novel discoveries or a completion percentage. Read the source types, not just the report counts.
 

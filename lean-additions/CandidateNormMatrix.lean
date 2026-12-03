@@ -35,6 +35,7 @@ theorem step_mulVec (A : Matrix ι ι R) (g c b μ : R) (v : ι → R)
   · simp [smul_mulVec, mulVec_smul, hA]; ring
   · simp [smul_mulVec, mulVec_smul, hA, ← hb]; ring
 
+omit [Fintype ι] in
 theorem step_add_smul (A : Matrix ι ι R) (g c δ : R) :
     step (A + δ • 1) g c = step A g c + δ • 1 := by
   rw [step, step, ← fromBlocks_one, fromBlocks_smul, fromBlocks_add]
@@ -54,6 +55,7 @@ theorem det_step (A : Matrix ι ι R) (g β : R) :
     at hdet
   simpa using hdet
 
+omit [Fintype ι] in
 theorem step_map {S : Type*} [CommRing S] (f : R →+* S) (A : Matrix ι ι R) (g c : R) :
     (step A g c).map f = step (A.map f) (f g) (f c) := by
   ext (i | i) (j | j) <;> simp [step, Matrix.one_apply, apply_ite f]
@@ -117,7 +119,7 @@ theorem mulMat4_map {S : Type*} [CommRing S] (f : R →+* S) (g c : Fin 4 → R)
     (mulMat4 g c γ).map f = mulMat4 (fun i => f (g i)) (fun i => f (c i)) (f γ) := by
   simp only [mulMat4, step_map]
   congr 4
-  ext i j; simp [M0, Matrix.one_apply]
+  ext i j; simp [M0]
 
 theorem map_det_mulMat4 {S : Type*} [CommRing S] (f : R →+* S) (g c : Fin 4 → R) (γ : R) :
     f (mulMat4 g c γ).det = (mulMat4 (fun i => f (g i)) (fun i => f (c i)) (f γ)).det := by

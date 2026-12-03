@@ -1,0 +1,7 @@
+'CandidateRationalChartCoordinates.map_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartCoordinates.map_coordinateMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartCoordinates.evaluatedChartMatrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartCoordinates.center_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartCoordinates.eval_chartBeta_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartCoordinates.matrix_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalChartCoordinates.norm_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]

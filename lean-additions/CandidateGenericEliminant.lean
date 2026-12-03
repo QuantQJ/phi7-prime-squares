@@ -143,7 +143,7 @@ theorem generic_monomial_mem (r : Fin 6 → k) (hr : Function.Injective r)
     (μ : Fin 6 →₀ ℕ) (hμ : μ.degree = genDegree) :
     monomial μ (1 : RatField 6 k) ∈ Ideal.span (Set.range (forms k r c d)) := by
   classical
-  haveI : Infinite (RatField 6 k) := Infinite.of_injective
+  have : Infinite (RatField 6 k) := Infinite.of_injective
     (algebraMap (MvPolynomial (Fin 6) k) (RatField 6 k)) (IsFractionRing.injective _ _)
   let lam : Fin 17 → RatField 6 k := fun i => Infinite.natEmbedding (RatField 6 k) i
   have hlam : Function.Injective lam :=

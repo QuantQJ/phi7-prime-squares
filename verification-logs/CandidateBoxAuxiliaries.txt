@@ -1,0 +1,3 @@
+'CandidateBoxAuxiliaries.det_eq_zero_of_abs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBoxAuxiliaries.chart_minor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateBoxAuxiliaries.box_auxiliary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

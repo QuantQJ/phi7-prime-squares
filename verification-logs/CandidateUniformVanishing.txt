@@ -1,0 +1,7 @@
+'CandidateUniformVanishing.eventually_all_zero_of_power_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateUniformVanishing.eventually_rank_lt_of_uniform_minor_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateUniformVanishing.candidate_eventually_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

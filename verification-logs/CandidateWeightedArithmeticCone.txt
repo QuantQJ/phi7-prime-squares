@@ -1,0 +1,2 @@
+'CandidateWeightedArithmeticCone.weighted_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateWeightedArithmeticCone.weighted_arithmetic_cones' depends on axioms: [propext, Classical.choice, Quot.sound]

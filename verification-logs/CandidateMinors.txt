@@ -1,0 +1,7 @@
+'CandidateMinors.candidate_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinors.rank_lt_of_fewer_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinors.eventually_zero_of_power_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinors.exists_independent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinors.exists_nonsingular_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinors.exists_nonzero_minor_of_le_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinors.rank_lt_of_minors_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]

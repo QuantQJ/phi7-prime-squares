@@ -1,0 +1,2 @@
+'CandidateRationalEliminant.exists_rational_eliminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateRationalEliminant.exists_minor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

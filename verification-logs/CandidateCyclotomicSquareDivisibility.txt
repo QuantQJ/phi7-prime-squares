@@ -1,0 +1,7 @@
+'CandidateCyclotomicSquareDivisibility.cyclotomic_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicSquareDivisibility.taylor_identity' depends on axioms: [propext, Quot.sound]
+'CandidateCyclotomicSquareDivisibility.derivative_relation' depends on axioms: [propext, Quot.sound]
+'CandidateCyclotomicSquareDivisibility.derivative_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicSquareDivisibility.zeta_sub_int_mem_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

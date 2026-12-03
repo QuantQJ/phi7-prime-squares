@@ -1,0 +1,3 @@
+'CandidateDenominator.cleared_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDenominator.nonzero_integer_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateDenominator.determinant_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

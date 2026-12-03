@@ -1,0 +1,5 @@
+'CandidateChartUniformSize.compact_vector_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateChartUniformSize.eventually_small_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateChartUniformSize.compact_eventually_small_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

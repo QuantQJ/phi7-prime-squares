@@ -1,0 +1,6 @@
+'CandidateIndexSixteenValuation.exists_common_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenValuation.exists_common_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenValuation.sixteen_dvd_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenValuation.sixteen_dvd_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenValuation.sixteen_dvd_index_of_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenValuation.model_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

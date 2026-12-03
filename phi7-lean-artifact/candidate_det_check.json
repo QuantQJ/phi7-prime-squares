@@ -19,5 +19,7 @@
   "margin": "2307841/1250",
   "large_U_cone_exponent": "9999/10000",
   "small_U_cone_exponent": "9993/10000",
-  "final_exponent_including_two_slacks": "19999/20000"
+  "historical_exponent_including_two_slacks": "19999/20000",
+  "global_assembly_exponent": "39997/40000",
+  "final_target_exponent": "19999/20000"
 }

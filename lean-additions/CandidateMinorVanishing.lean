@@ -26,7 +26,7 @@ section Generic
 
 theorem det_eq_zero_of_bounds {n : ℕ} (M : Matrix (Fin n) (Fin n) ℚ) (d : Fin n → ℚ)
     (Mz : Matrix (Fin n) (Fin n) ℤ) (hclear : ∀ i j, d i * M i j = (Mz i j : ℚ))
-    (hd : ∀ i, d i ≠ 0) (B U : ℝ) (hB0 : 0 ≤ B) (hB : ∀ i, |(d i : ℝ)| ≤ B)
+    (hd : ∀ i, d i ≠ 0) (B U : ℝ) (_hB0 : 0 ≤ B) (hB : ∀ i, |(d i : ℝ)| ≤ B)
     (hU : |(M.det : ℝ)| ≤ U) (hlt : U * B ^ n < 1) : M.det = 0 := by
   by_contra h
   have h1 := CandidateDenominator.determinant_lower_bound M d Mz hclear hd h
@@ -197,7 +197,7 @@ theorem minors_vanish (η : ℝ) (hη : 0 < η) (S : ℝ) :
       rw [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.submatrix_apply,
         evaluationMatrix_apply, cast_evaluateRow]
       refine Finset.sum_congr rfl fun l _ => ?_
-      simp [eq_ratCast]
+      simp
     rw [hdet, hP]
     refine abs_det_sum_le _ _ fun lam => ?_
     exact hH.2 j k (fun t => (v t, lam t)) c hc (fun i => y (u i)) (fun i w => hy (u i) w)

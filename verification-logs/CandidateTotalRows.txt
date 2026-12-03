@@ -1,0 +1,2 @@
+'CandidateTotalRows.default_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateTotalRows.extend_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

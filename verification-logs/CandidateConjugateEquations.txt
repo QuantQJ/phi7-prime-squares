@@ -1,0 +1,2 @@
+'CandidateConjugateEquations.conjugate_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateConjugateEquations.exists_cyclotomic_eliminant' depends on axioms: [propext, Classical.choice, Quot.sound]

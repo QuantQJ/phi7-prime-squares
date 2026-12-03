@@ -1,0 +1,6 @@
+'CandidateIndexSixteenExtension.exists_valuationSubring_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateIndexSixteenExtension.sixteen_le_finrank_of_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,8 @@
+'CandidateChartConeGeometry.polynomial_ratios_uniform_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateChartConeGeometry.cyclotomic_ratios_uniform_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateChartConeGeometry.cone_of_lipschitz_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateChartConeGeometry.box_point_distance' depends on axioms: [propext, Classical.choice, Quot.sound]

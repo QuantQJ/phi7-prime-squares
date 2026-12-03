@@ -1,0 +1,2 @@
+'CandidateHomogeneousGrid.homogeneous_grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateHomogeneousGrid.degree640_grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

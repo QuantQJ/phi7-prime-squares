@@ -1,0 +1,10 @@
+'CandidateCyclotomicNormalizedReduction.scalar_square_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicNormalizedReduction.normalized_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicNormalizedReduction.normalized_beta_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateCyclotomicNormalizedReduction.normalized_field_equation_to_real_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

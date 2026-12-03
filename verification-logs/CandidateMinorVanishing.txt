@@ -1,0 +1,5 @@
+'CandidateMinorVanishing.det_eq_zero_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinorVanishing.abs_det_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinorVanishing.eventually_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinorVanishing.minors_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateMinorVanishing.box_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

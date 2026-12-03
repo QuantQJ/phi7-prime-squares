@@ -1,0 +1,14 @@
+'CandidateChartCenterTransfer.maximal_perturbation_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateChartCenterTransfer.isCompact_centerSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateChartCenterTransfer.eval_chartPolynomial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateChartCenterTransfer.denominator_lower_bound_on_centerSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateChartCenterTransfer.denominator_ne_zero_on_centerSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CandidateChartCenterTransfer.mem_centerSet_of_maximal_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,2 @@
+'CandidateEliminantDegreeNumber.columns_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateEliminantDegreeNumber.degree_bound_19' depends on axioms: [propext, Classical.choice, Quot.sound]

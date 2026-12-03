@@ -1,0 +1,2 @@
+'CandidateGenericValuation.genericVal_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGenericValuation.sixteen_le_finrank_generic' depends on axioms: [propext, Classical.choice, Quot.sound]

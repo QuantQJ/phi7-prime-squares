@@ -1,0 +1,5 @@
+'CandidateAuxiliaries.independent_auxiliaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateAuxiliaries.rowBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateAuxiliaries.evaluationMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateAuxiliaries.evaluationMatrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateAuxiliaries.independent_auxiliaries_of_minors' depends on axioms: [propext, Classical.choice, Quot.sound]

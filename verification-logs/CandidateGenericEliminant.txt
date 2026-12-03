@@ -1,0 +1,3 @@
+'CandidateGenericEliminant.generic_forms_no_common_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGenericEliminant.generic_monomial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateGenericEliminant.generic_eliminant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

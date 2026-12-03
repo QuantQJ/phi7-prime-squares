@@ -1,0 +1,4 @@
+'CandidateCyclotomicFreyFactorization.exists_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCyclotomicFreyFactorization.exists_uniform_balanced_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

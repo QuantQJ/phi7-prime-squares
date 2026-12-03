@@ -1,0 +1,3 @@
+'CandidateCompletedAssembly.powerSaving_of_fixedAlphaMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

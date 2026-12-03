@@ -116,6 +116,7 @@ section Determinant
 
 variable {F : Type u} [Field F] {σ : Type v} [Fintype σ] {κ : Type*} [Fintype κ]
 
+omit [Fintype σ] in
 /-- Nonvanishing of the eliminant in a degree `D` in which the forms generate every
 monomial. -/
 theorem eliminant_ne_zero_of_degree (g : κ → MvPolynomial σ F) (dg : κ → ℕ)

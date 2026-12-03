@@ -1,0 +1,3 @@
+'CandidateUniformGeneration.no_common_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateUniformGeneration.pow_eq_zero_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateUniformGeneration.monomial_mem_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

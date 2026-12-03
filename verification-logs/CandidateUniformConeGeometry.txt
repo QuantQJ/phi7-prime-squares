@@ -1,0 +1,1 @@
+'CandidateUniformConeGeometry.all_charts_uniform_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]

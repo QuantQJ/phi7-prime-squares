@@ -1,0 +1,4 @@
+'CandidateCyclotomicBalancedFactorization.unit_adjust_square' depends on axioms: [propext]
+'CandidateCyclotomicBalancedFactorization.exists_uniform_balanced_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the paper and formalization report."
+title: "Large Prime-Square Divisors of the Seventh Cyclotomic Polynomial: A Proof with a Lean-Checked Counting Chain"
+authors:
+  - family-names: Kerr
+    given-names: James C.
+version: 0.2.0
+doi: 10.5281/zenodo.24775519
+date-released: 2026-12-03
+repository-code: "https://github.com/QuantQJ/phi7-prime-squares"

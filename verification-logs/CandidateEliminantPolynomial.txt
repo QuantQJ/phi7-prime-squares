@@ -1,0 +1,1 @@
+'CandidateEliminantPolynomial.exists_generic_eliminant' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'CandidateIndexSixteenDegree.sixteen_le_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenDegree.exists_map_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateIndexSixteenDegree.linearIndependent_of_distinct_cosets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

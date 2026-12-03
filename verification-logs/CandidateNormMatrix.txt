@@ -1,0 +1,4 @@
+'CandidateNormMatrix.det_mulMat4_eq_zero_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateNormMatrix.exists_sign_of_det_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateNormMatrix.det_mulMat4_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateNormMatrix.natDegree_det_mulMat4_le' depends on axioms: [propext, Classical.choice, Quot.sound]

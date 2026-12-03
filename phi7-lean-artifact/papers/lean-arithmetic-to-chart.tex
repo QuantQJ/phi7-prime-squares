@@ -1,370 +1,215 @@
 \input{preamble}
-\title{A Lean 4 Formalization of the\break Arithmetic-to-Chart Reduction for $\Phi_7$}
+\title{Lean 4 Verification of a Power-Saving Argument\break for the Seventh Cyclotomic Polynomial}
 \author{James C. Kerr\\\small Independent researcher}
 \date{December 2026\quad\textbullet\quad Version \version}
 \begin{document}
 \maketitle
-\begin{center}\small\url{https://doi.org/10.5281/zenodo.24769092}\end{center}
+\begin{center}\small\url{https://doi.org/10.5281/zenodo.24775563}\end{center}
 \begin{abstract}
-We describe a Lean 4 development connecting prime-square divisibility of
-the seventh cyclotomic polynomial to normalized rational coordinate charts
-in its degree-six number field. Starting with a prime $p\ne7$, a positive
-integer $x$ and $p^2\mid\Phi_7(x)$, the principal endpoint constructs
-integral $\alpha,\beta$ with $x-\zeta_7=\alpha\beta^2$, absolute norm
-$p$ for $\beta$, and a coefficient bound $Cp^{1/6}$ with one constant
-independent of both arithmetic inputs. It supplies a maximal nonzero
-beta coordinate, membership in a fixed norm-separated region and exact
-normalized chart identities. The proof derives the field and basis,
-principality, norm-$p$ ideal, square containment and unit balancing;
-these are not input hypotheses. The accompanying development contains
-63 modules with 284 named axiom reports, including determinant and
-counting components. We explain its interfaces, reproducibility and
-limits. The complete prime-pair power-saving theorem is not a theorem
-of this development: the generic-index/resultant argument, external
-Diophantine input and final point-count assembly remain outside it.
+We describe an end-to-end Lean 4 proof of the proposed large-prime-square
+count for $\Phi_7$, conditional on an explicit fixed-alpha multiplicity
+corollary of the published Evertse--Silverman theorem. The development
+constructs integral arithmetic witnesses, proves their size bounds,
+assigns them to admissible weighted boxes, obtains independent auxiliary
+forms from determinant vanishing, constructs uniformly bounded-degree
+eliminants, derives the geometric counting data and sums the actual
+prime-pair fibers. The final theorem's only external mathematical
+hypothesis is the stated multiplicity corollary. Its ordinary mathematical
+deduction is supplied in the companion number-theory paper; that
+corollary and its deduction are not formalized here. Kernel verification,
+external mathematical review, and research novelty are separate matters.
 \end{abstract}
 
-\section{A completed endpoint within a larger project}
-The motivating ordinary-mathematics manuscript \cite{companion} proposes
-a bound for prime-square divisors of $\PhiS(x)$ above a cutoff slightly
-below $H^{5/2}$. Its proof uses algebraic number theory, analytic
-determinants, projective geometry and Diophantine multiplicity estimates.
-Formalizing only isolated numerical inequalities would leave unclear
-whether those inequalities apply to the arithmetic points being counted.
-The endpoint studied here addresses that interface: it begins with
-integer divisibility and ends with actual normalized chart data.
-
-This paper presents a formalization artifact, not a claim that its
-classical arithmetic ingredients are new. The unit-balancing and
-coefficient-chart strategy has precedents in Reuss \cite{Reuss}.
-The implementation builds on Lean 4 and Mathlib \cite{Lean,Mathlib}.
-The contribution documented here is the connected construction and its
-explicit proof boundary. The code remains research code; it is not
-claimed to have been incorporated into Mathlib or externally reviewed.
-
-\section{The principal theorem}
-Let $K=\Q[X]/(\PhiS)$, let $\zeta$ denote the image of $X$, and use
-the six-element power basis. Write $c_i(b)\in\Q$ for its coordinates.
-The central source theorem is
-\begin{center}
-\artifactfile{CandidatePrimeSquareChartReduction.}\par
-\artifactfile{exists_uniform_prime_square_chart}.
-\end{center}
-Its quantifier order is essential: the positive constant is chosen
-\emph{before} the prime and integer inputs.
-
-\begin{theorem}[Mathematical rendering of the formal endpoint]\label{thm:endpoint}
-There exists $C>0$ such that, for every prime $p\ne7$ and integer
-$x>0$ with $p^2\mid\PhiS(x)$, there are $\alpha,\beta\in\OK$ and
-$j\in\{0,\ldots,5\}$ satisfying
-\begin{align*}
- x-\zeta&=\alpha\beta^2,& |\Nm(\beta)|&=p,\\
- |c_i(\beta)|&\leq Cp^{1/6}\quad(0\leq i\leq5),&
- |c_i(\beta)|&\leq |c_j(\beta)|,\quad c_j(\beta)\ne0.
-\end{align*}
-The beta vector normalized by $c_j(\beta)$ belongs, in the explicit
-chart coordinates, to the region whose coordinate bounds are one and
-whose absolute norm is at least $C^{-6}$. Evaluation of the chart-beta
-polynomials gives $c_i(\beta)/c_j(\beta)$. At the actual chart point
-with transverse coordinate $1/x$, the chart-alpha polynomial ratios
-equal $c_i(\alpha)/c_k(\alpha)$ for every $i,k$.
-\end{theorem}
-
-The source states the last identities using totalized field division,
-as is standard in Lean: an equality of ratios alone is not a proof
-that the denominator is nonzero. The maximal beta denominator is
-explicitly nonzero. The separate maximal-alpha-coordinate and
-center-transfer results provide nonvanishing for geometric alpha
-charts at sufficiently large heights. The constant $C$ is existential;
-the theorem does not compute a numerical value.
-
-The complete statement, including all chart expressions, is in the
-archived source. A short schematic rendering of its arithmetic
-quantifiers is:
+\section{Exact endpoint and external input}
+For natural heights $H$, the target is
+\[
+ \#\{(x,p):H<x\leq2H,\ p\text{ prime},\
+ p>H^{5/2-1/100000},\ p^2\mid\Phi_7(x)\}
+ \ll H^{1-1/20000}.
+\]
+The source declares the target as
+\artifactfile{CandidateTarget.CandidatePowerSaving}, an existential constant
+and eventual-height inequality for the finite pair count. The endpoint is
 \begin{Verbatim}[fontsize=\small]
-exists C > 0, for every prime p != 7 and integer x > 0,
-  p^2 divides cyclotomic(7)(x) ->
-  exists integral alpha beta and chart index j,
-    norm, factorization, uniform coefficient bound,
-    maximal nonzero coordinate, norm-region membership,
-    and exact chart evaluation identities.
+CandidateCompletedAssembly.powerSaving_of_fixedAlphaMultiplicity
+  (hMultiplicity : FixedAlphaMultiplicity) :
+  CandidateTarget.CandidatePowerSaving
 \end{Verbatim}
-This display is explanatory pseudocode, not a substitute for the Lean
-signature or a separate compiled theorem.
+This is a theorem with a hypothesis, not an axiom declaration and not an
+unconditional formal proof of Evertse--Silverman.
 
-\section{From divisibility to an integral square factor}
-\subsection{The field, power basis and multiplication model}
-Cyclotomic irreducibility constructs the actual quotient field.
-The power-basis modules identify the primitive root, six rational
-coordinates and integral basis. The companion matrix $S$ for
-multiplication by $\zeta$ realizes multiplication by
-$b=\sum_{i=0}^5 b_i\zeta^i$ as
+Here is the exact mathematical content of the hypothesis. Put
+$u=50001/300000$. For every fixed $T>0$, there is $C_T>0$ such that,
+for every natural $H\geq8$, one integer $F$ satisfies
+$F\leq C_T H^{1/40000}$ and bounds the number of counted prime pairs
+admitting a representation
 \[
- B(b)=\sum_{i=0}^5 b_iS^i.
+ x-\zeta=\Bigl(\sum_{i=0}^5a_i\zeta^i\Bigr)
+          \Bigl(\sum_{i=0}^5b_i\zeta^i\Bigr)^2,
+ \qquad \left|N\Bigl(\sum b_i\zeta^i\Bigr)\right|=p
 \]
-Its determinant equals the field norm. These identities connect field
-equalities to the explicit matrix equations used by the chart modules;
-the matrix is not an unrelated numerical surrogate.
+for each fixed integer vector $a$ with $|a_i|\leq TH^u$.
+The vector $b$ ranges over integer vectors; the input counts prime pairs,
+not representations with signs. It neither assumes a label-count bound
+nor any determinant or geometric conclusion.
 
-The relevant files include
-\artifactfile{CandidateCyclotomicPowerBasis.lean},
-\artifactfile{CandidatePowerBasisMatrix.lean}, and
-\artifactfile{CandidateCyclotomicFieldReduction.lean}.
-Rational coordinates are subsequently cast to real coordinates for
-norm bounds and analytic charts, with those transitions proved.
+The number-theory paper derives this from Theorem 1(b) of Evertse--Silverman,
+using $f_n=\Phi_7/n$ and the fixed root field $\Q(\zeta_7)$. The
+ordinary deduction includes integrality and positivity of the norm,
+the identity $\Phi_7(x)=N(\alpha)p^2$, the bound
+$N(\alpha)\leq127H^{50001/50000}$, and the correct rescaling of the
+subpower exponent. Thus the formal boundary includes both the published
+theorem and its explicit fixed-alpha specialization.
 
-\subsection{Principality and the norm-$p$ ideal}
-The field-structure modules derive the signature and discriminant.
-The principality proof uses a Minkowski bound below five and the
-inertia degrees above two and three. Their prime-ideal norms are
-eight and $729$, excluding the possible nontrivial representative
-norms below five. The ring of integers is therefore a principal
-ideal ring, derived within the development.
-
-Given $p\mid\PhiS(x)$, evaluation of the integral power-basis generator
-at $x\bmod p$ gives a surjective ring homomorphism
+\section{Arithmetic witnesses and size}
+The integral basis is $1,\zeta,\ldots,\zeta^5$.
+\artifactfile{CandidateArithmeticSize.coords_integer} proves integrality of
+coordinates in that basis. The balanced extraction theorem supplies
+$x-\zeta=\alpha\beta^2$ with $|N(\beta)|=p$ and
+$|\beta_i|\leq C p^{1/6}$.
+An adjugate estimate yields
 \[
- \OK\longrightarrow\Z/p\Z.
+ p^2|\alpha_i|\leq T p^{10/6}H.
 \]
-Its kernel is an actual maximal prime ideal of absolute norm $p$,
-containing $p$ and $\zeta-x$. This first construction does not need
-$p\ne7$. The restriction is used in the next step.
-
-\subsection{Square containment and a generator}
-For $p\ne7$, the cyclotomic polynomial and its derivative are
-coprime at the relevant residue root. A polynomial Taylor identity,
-together with $p^2\mid\PhiS(x)$, proves membership of $\zeta-x$
-in the square of the constructed ideal. Principality then supplies
-a generator $\beta$ and an integral quotient $\alpha$ with
-$x-\zeta=\alpha\beta^2$. Absolute ideal norm and generator norm
-give $|\Nm(\beta)|=p$.
-
-These constructions are separated into
-\artifactfile{CandidateCyclotomicPrimeIdeal.lean},
-\artifactfile{CandidateCyclotomicSquareDivisibility.lean},
-\artifactfile{CandidateCyclotomicIdealGenerator.lean}, and
-\artifactfile{CandidateCyclotomicFreyFactorization.lean}.
-The final theorem does not receive an ideal, a principal generator,
-or an ideal-square membership proof as an additional hypothesis.
-
-\section{Uniform balancing and entry into the chart}
-\subsection{One constant across all arithmetic inputs}
-Mathlib's Dirichlet-unit fundamental-region machinery supplies a
-bounded representative after scaling to norm one. A real linear
-map from the mixed embedding space to the six power-basis
-coefficients transfers the bound to coefficient space.
-The three modules
-\artifactfile{CandidateUnitBalancing.lean},
-\artifactfile{CandidateEmbeddingCoefficientBound.lean}, and
-\artifactfile{CandidateBalancedCoefficients.lean}
-separate the unit action, linear comparison and final estimate.
-
-If the original factorization is $\alpha\beta^2=x-\zeta$, replacing
-$\beta$ by $u\beta$ and $\alpha$ by $u^{-2}\alpha$ preserves it.
-Because $u$ is a unit of $\OK$, both new factors remain integral.
-The corresponding identity is proved in
-\artifactfile{CandidateCyclotomicBalancedFactorization.lean}.
-This is why balancing can be used inside an arithmetic factorization,
-rather than merely for an independently chosen field element.
-
-\subsection{Norm separation after normalization}
-Choose $j$ maximizing $|c_j(\beta)|$. A nonzero norm implies
-$\beta\ne0$, so the maximum is nonzero. All normalized coordinates
-have absolute value at most one. Homogeneity of the degree-six norm
-and the coefficient estimate give
+\artifactfile{CandidateArithmeticRadial} retains this estimate in the
+arithmetic witness construction. Together with the prime cutoff it gives
+both
 \[
- \left|\Nm\left(c_j(\beta)^{-1}\beta\right)\right|
- =\frac{p}{|c_j(\beta)|^6}\geq C^{-6}.
+ |\alpha_i|\leq TH^{50001/300000},\qquad
+ |\alpha_k|^{19}|\beta_j|
+ \leq S H^{3807715527/(5000\cdot212520)}.
 \]
-This is a fixed compact region separated from the norm-zero locus.
-The norm-separation constant does not vary with $x$ or $p$.
-The corresponding source is
-\artifactfile{CandidateBalancedNormRegion.lean}.
+The constants are fixed before the height and pair are chosen.
+\artifactfile{CandidateCountingChartPoint.exists_counting_chart_point}
+returns the same integral witnesses, both chart indices, a nonzero
+maximal alpha coordinate, the normalized point and all chart equations.
+For $H\geq8$, the cutoff itself implies $p\ne7$; there is no separate
+exceptional-prime hypothesis at this endpoint.
 
-\subsection{Exact rational coordinate identities}
-The field equation gives
-$\alpha=x\beta^{-2}(1-x^{-1}\zeta)$.
-An adjugate construction produces polynomial numerators for the
-inverse-square coordinates and their dependence on the single
-transverse variable. The implementation identifies evaluations of
-these formulas with the actual alpha and beta coordinate ratios.
-The matrix equation uses $c_j(\beta)^2\alpha$ after normalizing beta;
-this scale factor is proved and cancels in alpha ratios. Omitting
-it would break the connection to the arithmetic equation.
+\section{Boxes, determinants and auxiliary rows}
+Set $w=3331/20000$ and $M=\lceil H^w\rceil$.
+The label of a normalized beta direction is the vector of floors of its
+five coordinates multiplied by $M$. There are at most $(2M+1)^5$ labels.
+\artifactfile{CandidateOccupiedBoxes} chooses the center of each occupied
+box from an actual member with its epsilon coordinate reset to zero.
+It proves displacement bounds $H^{-1}$ in that coordinate and $H^{-w}$
+in the other five. Center admissibility is derived from the arithmetic
+matrix equation and the maximal alpha coordinate.
 
-The endpoint theorem composes these constructions. It introduces
-no assumptions about a basis identification, unit bound, field-to-matrix
-equation or normalized-region membership.
+The analytic upper bound and integral-denominator lower bound force all
+$212520$-square evaluation minors to vanish at sufficiently large heights,
+uniformly over charts and centers. The coefficient space has enough
+rational dimension to supply two rows of degree-$19$ forms independent
+over the alpha function field. The joining theorem
+\artifactfile{CandidateOccupiedBoxRows.occupied_box_rows} derives these
+rows for the constructed occupied boxes. \artifactfile{CandidateTotalRows}
+fills unused labels with arbitrary independent homogeneous rows; no
+vanishing condition is imposed on an empty label.
 
-\section{Additional verified components and their interfaces}
-The complete artifact also formalizes infrastructure for the proposed
-determinant and counting argument. These components have value only
-with their hypotheses kept visible.
+\section{Generic obstruction and uniform elimination}
+The polynomial-ring leading-exponent valuation gives the generic
+parameters independent value-group directions. At a point of the
+curve $A_i b_i^2=s+t r_i$, all but possibly one of the right-hand sides
+have the same valuation. The corresponding five beta coordinates have
+distinct value classes modulo the base value group. A linear relation
+omitting the exceptional coordinate must therefore be zero, so two
+independent linear relations cannot hold. This is proved for points
+in arbitrary extension fields by
+\artifactfile{CandidateTwoHyperplanes.generic_no_common_point}.
+The related finite-extension lower bound is sixteen; exact divisibility
+of point degrees is not needed for the final argument.
 
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}}
-\toprule
-Component & Formal content and boundary\\\midrule
-\endhead
-Target predicate & Defines the finite prime-pair count for natural-number
-heights, proves the membership characterization, and relates the polynomial
-to Mathlib's cyclotomic polynomial. The desired asymptotic bound is a
-proposition definition, not a theorem.\\[0.6em]
-Coefficient space and rank & Degree-$19$ homogeneous polynomials in six
-variables have dimension $42504$. The six-row coefficient space has
-dimension $255024$. A rank bound below $212520$ produces two coefficient
-rows independent over the relevant rational-function field.\\[0.6em]
-Weight selection & Every selection of $212520$ distinct six-variable
-Taylor exponents has weighted sum at least $3816946891/5000$ for weights
-$(1,3331/20000,\ldots,3331/20000)$. This is a theorem about actual
-exponent vectors, not just a supplied inventory.\\[0.6em]
-Analytic determinants & Finite Taylor factorization, remainder bounds
-and determinant perturbation give the fixed-center estimate. Compact
-rational-function arguments supply uniform constants over centers.
-Explicit cyclotomic formulas instantiate the rational charts.\\[0.6em]
-Arithmetic determinant & One theorem bounds normalized alpha/beta
-evaluation determinants over all $36$ charts, under explicit
-coordinate-equation and weighted-box-placement hypotheses. The full
-assignment of arithmetic points to these boxes remains separate.\\[0.6em]
-Denominators & Integer row denominators give a lower bound for nonzero
-rational determinants. Fixed denominators clear the chosen rational
-coefficient basis. Arithmetic size connections still need final assembly.\\[0.6em]
-Polynomial zero counts & Nonzero homogeneous polynomials have nonzero
-slices at a nonzero fixed coordinate. A degree-$d$ grid bound applies
-to those slices. It assumes the polynomial; it does not construct the
-candidate's resultant.\\[0.6em]
-Multiplicity and exponents & Proves the elementary subpower bound for
-$B^{\omega(n)}$, height-exponent conversion, the quadratic root bound,
-cone regimes and logarithm absorption. It does not import or prove
-Evertse--Silverman.\\
-\bottomrule
-\end{longtable}
+A norm construction on sixteen squarefree monomials, applied to seventeen
+members of the pencil of the two linear forms, supplies a uniform ideal
+generation bound. Binary affine Bezout identities yield powers $47$ of
+the last two variables; the quadric equations yield powers $94$ of every
+variable. Every degree-$559$ monomial belongs to the ideal.
+The coefficient matrix in this fixed degree therefore has a nonzero
+maximal minor over the generic field. Its determinant is polynomial and
+homogeneous in alpha and vanishes at every common nonzero beta zero,
+including degenerate auxiliary specializations.
 
-The fully instantiated determinant endpoint is
-\begin{center}
-\artifactfile{CandidateCyclotomicArithmeticDeterminant.}\par
-\artifactfile{arithmetic_normalized_det_bound_all_charts}.
-\end{center}
-It derives the determinant estimate rather than assuming it, but still
-requires placement and coordinate hypotheses for its rows. Combining
-it with Theorem~\ref{thm:endpoint} is a substantial remaining task of
-assignment, size control and counting, not an automatic consequence
-of importing both files.
-
-\section{Verification and reproducibility}
-The release pins Lean 4.35.0 and Mathlib revision
-\begin{center}\artifactfile{56a005855ea17e0b0958f73ec801ae140b0a1679}.\end{center}
-The verification runner compiles modules in dependency order and asks
-Lean for the axiom dependencies of the registered declarations.
-The allowlist is exactly
+The rational-coordinate substitution and coefficientwise rational descent
+preserve homogeneity and its degree bound. For auxiliary coefficient
+degree $e$, that bound is
 \[
- \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+ \max(1,e)\binom{564}{5}.
 \]
-It rejects nonzero compiler exits, warnings, errors, unexpected or
-duplicate axiom reports, and source changes during compilation.
-Numerical propositions use kernel-checked proofs; Python check output
-is never admitted as a theorem. The named audit targets and their
-source hashes appear in the generated manifest.
+For $e=19$ it is $8\,876\,608\,330\,128$.
+\artifactfile{CandidateEliminantDegreeNumber} also checks the binomial
+cardinality and numerical value. The formal proof does not expand the
+matrix or determinant. The degree-$640$ resultant and the earlier
+unproved degree-$5$ generation shortcut are not used by this release.
 
-\input{verification-status}
+\section{Constructing the count}
+The rational chart maps are Lipschitz on uniform neighborhoods of the
+compact admissible center sets. The weighted displacement proves that
+all constructed points eventually lie in these neighborhoods. Applying
+the actual arithmetic ratio identity gives
+\[
+ |\alpha_i-\alpha_k f_i(c)|\leq TLH^uH^{-w},
+\]
+with one $L$ across all $36$ charts. The radial estimate and a larger
+fixed constant give the exact rounded integer-interval hypotheses of
+the existing homogeneous-grid count.
 
-The number $284$ counts registered named declaration reports, including
-definitions or instances where listed; it is not a count of novel
-theorems or a percentage of completion. Standard axiom reports do not
-certify that a theorem states the intended informal claim. That requires
-reading its type, assumptions and definitions. The target definition
-is deliberately kept visible for this reason.
+\artifactfile{CandidateConstructBlock.construct_blocks} constructs a full
+\texttt{BlockData} value from arithmetic witnesses. Its cardinality
+bound is a conclusion, not a field supplied by the caller.
+\artifactfile{CandidateActualPairData.exists_pair_data} supplies those
+witnesses from the actual finite prime-pair set.
 
-For an external reproduction, unpack the artifact, install the pinned
-Lean toolchain using the official Lean installation method, and run:
-\begin{Verbatim}[fontsize=\small]
-lake exe cache get
-python3 verify_candidate_lean.py --project . \
-  --toolchain "$(lean --print-prefix)/bin" --jobs 2
-python3 candidate_arithmetic_certificate.py
-python3 candidate_det_check.py
-\end{Verbatim}
-The included Lake manifest pins transitive dependencies. The cache
-command obtains upstream compiled Mathlib dependencies; the runner
-then freshly compiles all candidate modules into
-\artifactfile{.candidate-build}. On a machine with an existing compatible
-Mathlib project, pass that path through \artifactfile{--project}.
-Network and platform availability of the upstream toolchain and
-dependency caches are external requirements.
+The completed assembly chooses one witness per pair, groups alpha values
+by the $36$ chart choices, and chooses consistent arithmetic representatives
+for each resulting alpha set. It derives the count
+\[
+ \#\{\text{chart--alpha labels}\}
+ \leq36\cdot20250000\,D C^5H^{9999/10000}.
+\]
+Each label fiber is a subset of the fixed-alpha set in the external input.
+Multiplication by its $O(H^{1/40000})$ bound yields exponent
+$39997/40000$, which is weakened to the stated $1-1/20000$ target.
+Because the radial and denominator estimates are global in the prime,
+no dyadic subdivision or logarithm loss is needed in this assembly.
 
-The archive contains source files and logs, not the upstream Mathlib
-repository or its compiled cache. Original historical manifests in
-\artifactfile{evidence/} retain the earlier incremental record.
-The release manifest at the artifact root describes the release build.
-Checksums bind the distributed source snapshot to that evidence.
+\section{Reproduction and audit interpretation}
+The repository is
+\url{https://github.com/QuantQJ/phi7-prime-squares}.
+Version \version{} contains the original artifact and the additions.
+Lean is pinned to 4.35.0 and Mathlib to commit
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+The release verifier compiles every project source into a separate
+build directory, ordered by its imports, using only the pinned cached
+Mathlib dependencies. Previous project object files are not placed on
+the search path. It records source hashes, exit codes, compiler output
+and axiom reports, and rejects errors, warnings and nonstandard axioms.
 
-\section{What remains outside the formal proof}
-The target is defined in \artifactfile{CandidateTarget.lean}:
-there exist $C>0$ and $H_0\in\N$ such that, for natural-number
-heights $H\geq H_0$, the finite prime-pair count is at most
-$CH^{1-1/20000}$. No theorem in the release asserts this predicate.
-The remaining obligations are:
-\begin{enumerate}
-\item Finish the arithmetic alpha-coordinate size and integrality
-connections needed for the determinant denominator and counting scales.
-\item Assign the actual points to representative centers and weighted
-boxes, controlling incidences across charts and dyadic prime blocks.
-\item Construct the generic curve and prove its index-$16$ property
-and the two-hyperplane consequence.
-\item Construct the nonzero homogeneous resultant of degree $640$ and
-prove vanishing for every relevant specialization, including exceptional
-coefficient-rank drops.
-\item Formalize Evertse--Silverman \cite{ES}, or the precise fixed-$\Phi_7$
-uniform multiplicity corollary used by the manuscript.
-\item Compose all bounds into the actual finite prime-pair count and
-dyadic summation. The prose manuscript treats real heights; the formal
-target currently uses natural-number heights.
-\end{enumerate}
-These omissions are not replaced by custom axioms. The ordinary-mathematics
-audit of an external theorem is distinct from a Lean proof of that theorem.
-The release is therefore a completed arithmetic reduction and a collection
-of verified supporting components within an incomplete formalization of
-the final count. It makes no claim to prove the abc conjecture.
+The endpoint reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. This does not discharge
+\texttt{FixedAlphaMultiplicity}: theorem hypotheses are not axioms and
+must be read in the type. No \texttt{sorry} or \texttt{admit} is used
+in the release proof. The machine-checked conclusion is the conditional
+statement printed above.
 
-\section{Design lessons and future use}
-Three interfaces deserve emphasis. First, choosing a concrete quotient
-field early lets the implementation prove that its explicit coordinate
-matrix computes genuine field multiplication. Second, balancing must
-transport both factors of an integral factorization; a norm bound on
-an unrelated generator is insufficient. Third, exact rational identities,
-nonvanishing of chart denominators, compact uniformity and assignment
-of points to boxes are different obligations. Keeping them separate
-makes it possible to identify the remaining work without weakening the
-endpoint statement.
-
-The generic finite-dimensional rank, weighted Taylor, compact rational
-determinant and polynomial-grid components are candidates for reuse.
-Adapting them to other fields or polynomials will require new arithmetic
-and geometric instantiations. No such generalization is claimed here.
+A reproducible build is evidence about the propositions in the source.
+It does not establish novelty, external peer review, an abc theorem,
+or squarefree density. The completed ordinary argument uses the cited
+classical input; the Lean proof explicitly leaves that input external.
 
 \paragraph{Authorship and assistance.}
-AI assistance, including OpenAI Codex, was used in the research,
-formalization, internal audits, verification scripting and manuscript
-preparation. The named author is James C. Kerr. The release separates
-kernel-checked declarations, finite computational checks and internally
-audited prose; it does not describe AI review as external peer review.
+James C. Kerr is the named author. AI assistance, including OpenAI Codex,
+was used in research, proof development, checking and manuscript
+preparation. These internal checks are not independent human review.
 
 \begin{thebibliography}{9}
-\bibitem{companion} J. C. Kerr, \emph{Large Prime-Square Divisors of the
-Seventh Cyclotomic Polynomial: A proof candidate with explicit determinant
-parameters}, companion preprint, version \version, December 2026.
-\href{https://doi.org/10.5281/zenodo.24769074}{doi:10.5281/zenodo.24769074}.
-\bibitem{Reuss} T. Reuss, \emph{Power-free values of polynomials},
-\href{https://arxiv.org/abs/1307.2802}{arXiv:1307.2802};
-\href{https://doi.org/10.1112/blms/bdu116}{doi:10.1112/blms/bdu116}.
 \bibitem{ES} J.-H. Evertse and J. H. Silverman,
 \emph{Uniform bounds for the number of solutions to $Y^n=f(X)$},
 Math. Proc. Cambridge Philos. Soc. 100 (1986), 237--248.
 \href{https://doi.org/10.1017/S0305004100066068}{doi:10.1017/S0305004100066068}.
-\bibitem{Lean} The Lean developers, \emph{Lean 4},
-toolchain \artifactfile{leanprover/lean4:v4.35.0}.
-\url{https://github.com/leanprover/lean4}.
-\bibitem{Mathlib} The Mathlib community, \emph{Mathlib 4},
-revision \artifactfile{56a005855ea17e0b0958f73ec801ae140b0a1679}.
-\url{https://github.com/leanprover-community/mathlib4}.
+Theorem 1(b).
+\bibitem{Paper} J. C. Kerr,
+\emph{Large Prime-Square Divisors of the Seventh Cyclotomic Polynomial},
+version 0.2.0, December 2026.
+\href{https://doi.org/10.5281/zenodo.24775519}{doi:10.5281/zenodo.24775519}.
 \end{thebibliography}
 \end{document}

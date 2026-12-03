@@ -1,0 +1,2 @@
+'CandidateNormBezout.X_pow_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateNormBezout.pow_eq_zero_of_norms' depends on axioms: [propext, Classical.choice, Quot.sound]

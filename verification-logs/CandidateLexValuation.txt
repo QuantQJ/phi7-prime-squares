@@ -1,0 +1,2 @@
+'CandidateLexValuation.val_sq_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateLexValuation.val_const_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

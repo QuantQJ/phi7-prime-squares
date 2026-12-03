@@ -1,0 +1,2 @@
+'CandidateArithmeticCone.center_direction_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateArithmeticCone.factorization_same_box_cone' depends on axioms: [propext, Classical.choice, Quot.sound]

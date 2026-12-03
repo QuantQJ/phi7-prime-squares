@@ -1,0 +1,2 @@
+'CandidateCountingChartPoint.exists_counting_chart_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateCountingChartPoint.radial_integer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

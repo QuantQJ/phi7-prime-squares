@@ -19,6 +19,7 @@ variable {K : Type*} [Field K] [CharZero K]
 /-- The six conjugates of `ζ`. -/
 def conj (ζ : K) (i : Fin 6) : K := ζ ^ ((i : ℕ) + 1)
 
+omit [CharZero K] in
 theorem conj_injective {ζ : K} (hζ : IsPrimitiveRoot ζ 7) : Function.Injective (conj ζ) := by
   intro i j hij
   have := hζ.pow_inj (by omega : (i : ℕ) + 1 < 7) (by omega : (j : ℕ) + 1 < 7) hij

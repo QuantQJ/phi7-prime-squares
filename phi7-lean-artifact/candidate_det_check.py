@@ -45,6 +45,8 @@ result={'status':'PASS: exact arithmetic only; analytic and algebraic proofs aud
 'jets_strictly_below_cutoff':count,'jets_taken_at_cutoff':remaining,'cutoff_classes':boundary,
 'sum_weights':str(W),'denominator_exponent':str(den),'margin':str(margin),
 'large_U_cone_exponent':str(w+5*u),'small_U_cone_exponent':str(6*w),
-'final_exponent_including_two_slacks':str(Q(19999,20000))}
+'historical_exponent_including_two_slacks':str(Q(19999,20000)),
+'global_assembly_exponent':str(w+5*u+Q(1,40000)),
+'final_target_exponent':str(Q(19999,20000))}
 print(json.dumps(result,indent=2))
 with open('candidate_det_check.json','w') as f:json.dump(result,f,indent=2)

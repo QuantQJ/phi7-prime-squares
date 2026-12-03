@@ -1,0 +1,3 @@
+'CandidateOccupiedBoxes.resolution_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateOccupiedBoxes.same_label_weighted_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateOccupiedBoxes.occupied_weighted_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,6 +19,7 @@ section Bezout
 
 variable {F : Type*} [Field F] {Λ : Type*} [Fintype Λ]
 
+omit [Fintype Λ] in
 theorem span_eq_top_of_no_common_root (nu : Λ → F[X])
     (hroot : ∀ t0 : AlgebraicClosure F, ∃ l, Polynomial.aeval t0 (nu l) ≠ 0) :
     Ideal.span (Set.range nu) = ⊤ := by
@@ -57,7 +58,7 @@ theorem bounded_bezout (nu : Λ → F[X]) (hdeg : ∀ l, (nu l).natDegree ≤ 32
       rw [← hc]; simp
     refine ⟨fun l => if l = l0 then Polynomial.C c⁻¹ else 0, ?_, ?_⟩
     · intro l; dsimp only; split_ifs <;> simp
-    · simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    · simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rw [← hc, ← Polynomial.C_mul, inv_mul_cancel₀ hc0, Polynomial.C_1]
   · set p := nu l0 with hp
     let w := ∑ l, (f l / p) * nu l
@@ -89,7 +90,7 @@ theorem bounded_bezout (nu : Λ → F[X]) (hdeg : ∀ l, (nu l).natDegree ≤ 32
       · simp
     · rw [← hsum]
       simp only [add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true]
+        Finset.mem_univ, ite_true]
       rfl
 
 end Bezout
@@ -173,10 +174,10 @@ theorem algebraMap_nB (G p q : Fin 4 → F) (a a' : F) :
   · funext i
     simp [algebraMap_C]
   · funext i
-    simp only [RingHom.coe_coe, map_add, map_mul, map_pow, algebraMap_C, Polynomial.aeval_C,
+    simp only [map_add, map_mul, map_pow, algebraMap_C, Polynomial.aeval_C,
       Polynomial.aeval_X, hx', hy']
     field_simp
-  · simp only [RingHom.coe_coe, map_add, map_mul, algebraMap_C, Polynomial.aeval_C,
+  · simp only [map_add, map_mul, algebraMap_C, Polynomial.aeval_C,
       Polynomial.aeval_X, hx', hy']
     field_simp
 

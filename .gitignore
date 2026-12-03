@@ -1,0 +1,11 @@
+.release-build/
+**/.candidate-build/
+**/.lake/
+**/*.olean
+**/*.ilean
+**/*.aux
+**/*.log
+**/*.synctex.gz
+**/*.toc
+**/*.out
+__pycache__/

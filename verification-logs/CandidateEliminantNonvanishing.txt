@@ -1,0 +1,2 @@
+'CandidateEliminantNonvanishing.eliminant_ne_zero_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateEliminantNonvanishing.exists_eliminant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
