@@ -1,6 +1,6 @@
 # Lean additions after v0.1.0-alpha
 
-Fifteen further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
+Sixteen further modules, checked with the same Lean 4.35.0 / Mathlib commit as the artifact. All depend only on `propext`, `Classical.choice` and `Quot.sound`; none contains `sorry`.
 
 ## `CandidateFinalAssembly.lean` — the final counting step
 
@@ -79,6 +79,13 @@ So the resultant step is machine-checked with a degree bound that is the same fo
 
 The passage between the alpha coordinates and the conjugates `A_i` is the Vandermonde change of variables; the passage from `k` to `ℚ` is `descend`. Both preserve the degree, so the bound on `N` depends only on `e`.
 
+## `CandidateConjugateEquations.lean` — from `α β² = x - ζ` to the six conjugate equations
+
+Let `ζ` be a primitive seventh root of unity in a field `K` of characteristic zero and `r_i = ζ^(i+1)`, `i < 6`.
+
+- `conjugate_equations`: if `a`, `β` are rational coordinate vectors and `x` is rational with `(∑ a_j ζ^j) (∑ β_j ζ^j)^2 = x - ζ`, then `(∑ a_j r_i^j) (∑ β_j r_i^j)^2 = x - r_i` for all six `i`. (The polynomial identity holds modulo the minimal polynomial of `ζ`, which is the seventh cyclotomic polynomial, and each `r_i` is a root of it.)
+- `exists_cyclotomic_eliminant`: `exists_rational_eliminant` with the curve hypothesis replaced by the single equation `α β² = x - ζ` in `K`, with the same degree bound.
+
 ## `CandidateEliminationDeterminant.lean` — specialization half of the resultant argument
 
 Imports Mathlib only. The eliminant is taken as a determinant of a Macaulay-type coefficient matrix: rows are monomial multiples of the six forms in degree five, columns are the 252 monomials of degree five in the beta variables.
@@ -94,7 +101,6 @@ The nonvanishing is proved in the modules above, in degree 559 in place of five.
 
 ## Still outside Lean
 
-- The derivation of the conjugate equations `A_i b_i^2 = s + t r_i` from `β^2 α = x - ζ` by applying the six embeddings of `ℚ(ζ_7)`.
 - The Evertse–Silverman multiplicity bound.
 - The assembly of arithmetic points into boxes that supplies the two hypotheses of `powerSaving_of_labels`.
 
@@ -107,7 +113,7 @@ LEAN_PATH=/path/to/phi7-lean-artifact/.candidate-build:$(lake env printenv LEAN_
 lake env lean CandidateIndexSixteenValuation.lean
 lake env lean CandidateEliminationDeterminant.lean
 # Eliminant chain: NormMatrix -> NormBezout -> UniformGeneration -> GenericEliminant
-#   -> EliminantPolynomial -> RationalEliminant.
+#   -> EliminantPolynomial -> RationalEliminant -> ConjugateEquations.
 # The index-16 modules form a chain: Valuation -> Degree -> Extension -> GenericValuation.
 # Build each to an .olean (lean -o build/<Name>.olean <Name>.lean) with build/ on LEAN_PATH.
 ```
