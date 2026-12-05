@@ -4,7 +4,6 @@ title: "Large Prime-Square Divisors of the Seventh Cyclotomic Polynomial: A Proo
 authors:
   - family-names: Kerr
     given-names: James C.
-version: 0.2.0
-doi: 10.5281/zenodo.24775519
-date-released: 2026-12-03
+version: 0.3.0
+date-released: 2026-12-05
 repository-code: "https://github.com/QuantQJ/phi7-prime-squares"

@@ -1,4 +1,4 @@
-# 5 December 2026 — unconditional theorem
+# Version 0.3.0 — unconditional theorem
 
 The main theorem is now `CandidateUnconditional.candidatePowerSaving : CandidateTarget.CandidatePowerSaving`, with no hypotheses.
 
