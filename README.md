@@ -24,6 +24,8 @@ The proposition [`FixedAlphaMultiplicity`](lean-additions/CandidateActualPairDat
 
 The historical Zenodo records are [10.5281/zenodo.24769074](https://doi.org/10.5281/zenodo.24769074) and [10.5281/zenodo.24769092](https://doi.org/10.5281/zenodo.24769092). Version-specific archives preserve their original contents; consult the current release's DOI and version metadata when citing an update.
 
+Version 0.3.0 DOI: [number-theory paper](https://doi.org/10.5281/zenodo.24875142).
+
 Version 0.2.0 DOI identifiers: [number-theory paper](https://doi.org/10.5281/zenodo.24775519) and [formalization report](https://doi.org/10.5281/zenodo.24775563).
 
 ## What changed
