@@ -4,23 +4,72 @@
   "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "mathlib_project": "/Users/qj/kerr-lean-v435",
-  "total_sources": 105,
-  "completed": 105,
+  "total_sources": 107,
+  "completed": 107,
   "success": true,
   "modules": [
     {
-      "module": "CandidateChartArithmeticCoordinates",
-      "source": "phi7-lean-artifact/CandidateChartArithmeticCoordinates.lean",
-      "sha256": "048aa4d69181850f2fcebdd0c04c5de819ab0784d315bf46d955af32cc50321a",
+      "module": "CandidateChartCenterTransfer",
+      "source": "phi7-lean-artifact/CandidateChartCenterTransfer.lean",
+      "sha256": "6ac5725da27f0c02fc61ff76c0c48cf99de4f268d033d0722a09aed4cee386ad",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 6,
+      "seconds": 28.16,
+      "log": "verification-logs/CandidateChartCenterTransfer.txt"
+    },
+    {
+      "module": "CandidateChartUniformSize",
+      "source": "phi7-lean-artifact/CandidateChartUniformSize.lean",
+      "sha256": "dcad6eb75118293e1152f8157fc580650c9a8022c2d733b5e38931a0d12d1937",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 15.91,
+      "seconds": 28.49,
+      "log": "verification-logs/CandidateChartUniformSize.txt"
+    },
+    {
+      "module": "CandidateCompactDenominator",
+      "source": "phi7-lean-artifact/CandidateCompactDenominator.lean",
+      "sha256": "f2c134ed2bb0a72cf9a790d6b907ee126cefb207e9584fd5462e049695bafb69",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 18.04,
+      "log": "verification-logs/CandidateCompactDenominator.txt"
+    },
+    {
+      "module": "CandidateChartArithmeticCoordinates",
+      "source": "phi7-lean-artifact/CandidateChartArithmeticCoordinates.lean",
+      "sha256": "048aa4d69181850f2fcebdd0c04c5de819ab0784d315bf46d955af32cc50321a",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 80.39,
       "log": "verification-logs/CandidateChartArithmeticCoordinates.txt"
     },
     {
@@ -29,13 +78,14 @@
       "sha256": "7ca8284b7b6a23a7bf29534343d2a3c1709c3b149c72fc57d3ce5bfb2c42912d",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 10,
-      "seconds": 15.99,
+      "seconds": 80.46,
       "log": "verification-logs/CandidateArithmetic.txt"
     },
     {
@@ -44,13 +94,14 @@
       "sha256": "b87fc451035095c0e485200748b687b9f633ad1c7c455bde8f615f9a4fd191f3",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 4,
-      "seconds": 16.01,
+      "seconds": 80.68,
       "log": "verification-logs/CandidateBoxAssignment.txt"
     },
     {
@@ -59,89 +110,15 @@
       "sha256": "c4e1f43fd28a2d9729c62d3fcbaace9359f416748f22a90200ca51106ebe4b1b",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 16.1,
+      "seconds": 80.71,
       "log": "verification-logs/CandidateAnalyticRemainder.txt"
-    },
-    {
-      "module": "CandidateCompactDenominator",
-      "source": "phi7-lean-artifact/CandidateCompactDenominator.lean",
-      "sha256": "f2c134ed2bb0a72cf9a790d6b907ee126cefb207e9584fd5462e049695bafb69",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 5.17,
-      "log": "verification-logs/CandidateCompactDenominator.txt"
-    },
-    {
-      "module": "CandidateChartUniformSize",
-      "source": "phi7-lean-artifact/CandidateChartUniformSize.lean",
-      "sha256": "dcad6eb75118293e1152f8157fc580650c9a8022c2d733b5e38931a0d12d1937",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 5.23,
-      "log": "verification-logs/CandidateChartUniformSize.txt"
-    },
-    {
-      "module": "CandidateChartCenterTransfer",
-      "source": "phi7-lean-artifact/CandidateChartCenterTransfer.lean",
-      "sha256": "6ac5725da27f0c02fc61ff76c0c48cf99de4f268d033d0722a09aed4cee386ad",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 6,
-      "seconds": 5.35,
-      "log": "verification-logs/CandidateChartCenterTransfer.txt"
-    },
-    {
-      "module": "CandidateCyclotomicSevenPID",
-      "source": "phi7-lean-artifact/CandidateCyclotomicSevenPID.lean",
-      "sha256": "46e114355ab0230d42aaec87d3a46e4d9384c374909418a280be8575edee0b64",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 4,
-      "seconds": 8.54,
-      "log": "verification-logs/CandidateCyclotomicSevenPID.txt"
-    },
-    {
-      "module": "CandidateCyclotomicPowerBasis",
-      "source": "phi7-lean-artifact/CandidateCyclotomicPowerBasis.lean",
-      "sha256": "ac9e93b46a420f32bc364dc3a7c3805ec09f15da67af8e62170e3c3cd4ebf174",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 11,
-      "seconds": 21.26,
-      "log": "verification-logs/CandidateCyclotomicPowerBasis.txt"
     },
     {
       "module": "CandidateCone",
@@ -149,14 +126,31 @@
       "sha256": "6f7d970822af6bdad8f72b4af34591fd62a37e7d56db18f094557eddbc11888d",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 7,
-      "seconds": 26.44,
+      "seconds": 60.46,
       "log": "verification-logs/CandidateCone.txt"
+    },
+    {
+      "module": "CandidateCyclotomicSevenPID",
+      "source": "phi7-lean-artifact/CandidateCyclotomicSevenPID.lean",
+      "sha256": "46e114355ab0230d42aaec87d3a46e4d9384c374909418a280be8575edee0b64",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 4,
+      "seconds": 13.34,
+      "log": "verification-logs/CandidateCyclotomicSevenPID.txt"
     },
     {
       "module": "CandidateCyclotomicChartFormulas",
@@ -164,29 +158,15 @@
       "sha256": "211a60e700c4e73d0ef1f5d16f40cc323c6dd12c94abf4d9cbaa9dd9cc936b6f",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 10,
-      "seconds": 21.45,
+      "seconds": 56.51,
       "log": "verification-logs/CandidateCyclotomicChartFormulas.txt"
-    },
-    {
-      "module": "CandidateCyclotomicSquareDivisibility",
-      "source": "phi7-lean-artifact/CandidateCyclotomicSquareDivisibility.lean",
-      "sha256": "d93b074d050d69f93556e7556d0ec1bdcb51cbe05fa2239949f6bfdee1ee5d12",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 5,
-      "seconds": 16.4,
-      "log": "verification-logs/CandidateCyclotomicSquareDivisibility.txt"
     },
     {
       "module": "CandidateDenominator",
@@ -194,29 +174,47 @@
       "sha256": "6512ccb414c189bbbd1d573c9d0f047b5866bdd363de30b554ba8bd6d66fc755",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 16.65,
+      "seconds": 38.34,
       "log": "verification-logs/CandidateDenominator.txt"
     },
     {
-      "module": "CandidateDeterminantPerturbation",
-      "source": "phi7-lean-artifact/CandidateDeterminantPerturbation.lean",
-      "sha256": "4524eb514c34629b5c6934c8d3e799541b4b0f0581e622f3e12f7c7e438a02ab",
+      "module": "CandidateCyclotomicPowerBasis",
+      "source": "phi7-lean-artifact/CandidateCyclotomicPowerBasis.lean",
+      "sha256": "ac9e93b46a420f32bc364dc3a7c3805ec09f15da67af8e62170e3c3cd4ebf174",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "audit_reports": 1,
-      "seconds": 16.95,
-      "log": "verification-logs/CandidateDeterminantPerturbation.txt"
+      "audit_reports": 11,
+      "seconds": 38.7,
+      "log": "verification-logs/CandidateCyclotomicPowerBasis.txt"
+    },
+    {
+      "module": "CandidateCyclotomicSquareDivisibility",
+      "source": "phi7-lean-artifact/CandidateCyclotomicSquareDivisibility.lean",
+      "sha256": "d93b074d050d69f93556e7556d0ec1bdcb51cbe05fa2239949f6bfdee1ee5d12",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 39.04,
+      "log": "verification-logs/CandidateCyclotomicSquareDivisibility.txt"
     },
     {
       "module": "CandidateEmbeddingCoefficientBound",
@@ -224,13 +222,14 @@
       "sha256": "ce9fc2bf5c7edfa7efda9368f59c8167cbd924a7adb1b3b2e0f74876bb63e722",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 5.01,
+      "seconds": 26.77,
       "log": "verification-logs/CandidateEmbeddingCoefficientBound.txt"
     },
     {
@@ -239,29 +238,31 @@
       "sha256": "4512f73518c9fa796f7cf39b6a6b14b6efb88ca7f736e9af3dabd98d83b24835",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 7,
-      "seconds": 16.96,
+      "seconds": 53.9,
       "log": "verification-logs/CandidateDimension.txt"
     },
     {
-      "module": "CandidateEliminationDeterminant",
-      "source": "lean-additions/CandidateEliminationDeterminant.lean",
-      "sha256": "ca188dabffb6a9dbed7ac83e5f4b7016b983fc8abed1fbd56e63ded4b38b734b",
+      "module": "CandidateDeterminantPerturbation",
+      "source": "phi7-lean-artifact/CandidateDeterminantPerturbation.lean",
+      "sha256": "4524eb514c34629b5c6934c8d3e799541b4b0f0581e622f3e12f7c7e438a02ab",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "audit_reports": 5,
-      "seconds": 16.8,
-      "log": "verification-logs/CandidateEliminationDeterminant.txt"
+      "audit_reports": 1,
+      "seconds": 72.62,
+      "log": "verification-logs/CandidateDeterminantPerturbation.txt"
     },
     {
       "module": "CandidateHomogeneous",
@@ -269,14 +270,31 @@
       "sha256": "712a58879342a542eb45f36efa4ad707dfc87275064ebcb6a37cb8deef6ff14a",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 14,
-      "seconds": 3.03,
+      "seconds": 13.76,
       "log": "verification-logs/CandidateHomogeneous.txt"
+    },
+    {
+      "module": "CandidateEliminationDeterminant",
+      "source": "lean-additions/CandidateEliminationDeterminant.lean",
+      "sha256": "ca188dabffb6a9dbed7ac83e5f4b7016b983fc8abed1fbd56e63ded4b38b734b",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 58.05,
+      "log": "verification-logs/CandidateEliminationDeterminant.txt"
     },
     {
       "module": "CandidateEvaluation",
@@ -284,13 +302,14 @@
       "sha256": "592b2a33ff5b80370cb3fb7f1f3ae39172b6cb6142a8c04eace826ab65870d4f",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 17.46,
+      "seconds": 50.35,
       "log": "verification-logs/CandidateEvaluation.txt"
     },
     {
@@ -299,13 +318,14 @@
       "sha256": "b3c97b23bfcd5cd72f1327ac29eb10ad19a929c299063bc65e4158480ff5c87d",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 5,
-      "seconds": 16.99,
+      "seconds": 46.97,
       "log": "verification-logs/CandidateGrid.txt"
     },
     {
@@ -314,13 +334,14 @@
       "sha256": "32bbcadbdbb870d7f1dd000eabd4254ea50f180fbc2597cebc2ea3feda3b5a5e",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 6,
-      "seconds": 17.16,
+      "seconds": 48.29,
       "log": "verification-logs/CandidateIndexSixteenValuation.txt"
     },
     {
@@ -329,13 +350,14 @@
       "sha256": "68299918e3db7cb05d9bd0b0b417670fde191a58a5d94be552544bf9261d8ba1",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 16.7,
+      "seconds": 52.28,
       "log": "verification-logs/CandidateLeadingChart.txt"
     },
     {
@@ -351,8 +373,24 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 40.05,
+      "seconds": 117.44,
       "log": "verification-logs/CandidateLexValuation.txt"
+    },
+    {
+      "module": "CandidateNormMatrix",
+      "source": "lean-additions/CandidateNormMatrix.lean",
+      "sha256": "c7773d2bd3f857c638f50860d43036f4b29f6beb47de10c3a6a28d2bff7aaf58",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 4,
+      "seconds": 147.6,
+      "log": "verification-logs/CandidateNormMatrix.txt"
     },
     {
       "module": "CandidateMinors",
@@ -367,7 +405,7 @@
         "propext"
       ],
       "audit_reports": 7,
-      "seconds": 17.16,
+      "seconds": 148.4,
       "log": "verification-logs/CandidateMinors.txt"
     },
     {
@@ -383,7 +421,7 @@
         "propext"
       ],
       "audit_reports": 6,
-      "seconds": 49.87,
+      "seconds": 148.31,
       "log": "verification-logs/CandidateMultiplicityElementary.txt"
     },
     {
@@ -399,7 +437,7 @@
         "propext"
       ],
       "audit_reports": 8,
-      "seconds": 19.09,
+      "seconds": 164.99,
       "log": "verification-logs/CandidatePolynomialTranslation.txt"
     },
     {
@@ -415,7 +453,7 @@
         "propext"
       ],
       "audit_reports": 4,
-      "seconds": 17.81,
+      "seconds": 193.2,
       "log": "verification-logs/CandidateRationalChartAnalytic.txt"
     },
     {
@@ -431,7 +469,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 5.03,
+      "seconds": 18.37,
       "log": "verification-logs/CandidateRationalDeterminant.txt"
     },
     {
@@ -447,8 +485,24 @@
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 46.96,
+      "seconds": 136.47,
       "log": "verification-logs/CandidateTarget.txt"
+    },
+    {
+      "module": "CandidateTotalRows",
+      "source": "lean-additions/CandidateTotalRows.lean",
+      "sha256": "356a78c429f2f73517f3dd9b635fe3e858729bbe1a3d7e91778ab7bd47664085",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 118.9,
+      "log": "verification-logs/CandidateTotalRows.txt"
     },
     {
       "module": "CandidateTaylorFinite",
@@ -463,7 +517,7 @@
         "propext"
       ],
       "audit_reports": 5,
-      "seconds": 42.39,
+      "seconds": 137.27,
       "log": "verification-logs/CandidateTaylorFinite.txt"
     },
     {
@@ -479,24 +533,8 @@
         "propext"
       ],
       "audit_reports": 6,
-      "seconds": 19.79,
+      "seconds": 136.18,
       "log": "verification-logs/CandidateTaylorPolynomial.txt"
-    },
-    {
-      "module": "CandidateTotalRows",
-      "source": "lean-additions/CandidateTotalRows.lean",
-      "sha256": "356a78c429f2f73517f3dd9b635fe3e858729bbe1a3d7e91778ab7bd47664085",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 19.62,
-      "log": "verification-logs/CandidateTotalRows.txt"
     },
     {
       "module": "CandidateUnitBalancing",
@@ -511,13 +549,13 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 6.06,
+      "seconds": 22.05,
       "log": "verification-logs/CandidateUnitBalancing.txt"
     },
     {
-      "module": "CandidateWeightSelection",
-      "source": "phi7-lean-artifact/CandidateWeightSelection.lean",
-      "sha256": "99f72988f736c044e389fc99f354aa0eb51d46cb248e0f8a154e976e7f19c947",
+      "module": "CandidateCyclotomicIdealGenerator",
+      "source": "phi7-lean-artifact/CandidateCyclotomicIdealGenerator.lean",
+      "sha256": "e4daa1cfa1857584d63baf4da02e92a8bfc8de5d9dfff5546fc9194a6f1b94f0",
       "exit": 0,
       "clean": true,
       "build_ok": true,
@@ -526,39 +564,9 @@
         "Quot.sound",
         "propext"
       ],
-      "audit_reports": 12,
-      "seconds": 19.35,
-      "log": "verification-logs/CandidateWeightSelection.txt"
-    },
-    {
-      "module": "CandidateCyclotomicIdealGenerator",
-      "source": "phi7-lean-artifact/CandidateCyclotomicIdealGenerator.lean",
-      "sha256": "e4daa1cfa1857584d63baf4da02e92a8bfc8de5d9dfff5546fc9194a6f1b94f0",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
       "audit_reports": 3,
-      "seconds": 5.29,
+      "seconds": 13.52,
       "log": "verification-logs/CandidateCyclotomicIdealGenerator.txt"
-    },
-    {
-      "module": "CandidateCyclotomicFieldStructure",
-      "source": "phi7-lean-artifact/CandidateCyclotomicFieldStructure.lean",
-      "sha256": "d54dba5befbc8b77da5d4d0048d363cff0e824c49f2666bf8bdef3541b91541b",
-      "exit": 0,
-      "clean": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 7,
-      "seconds": 16.71,
-      "log": "verification-logs/CandidateCyclotomicFieldStructure.txt"
     },
     {
       "module": "CandidateCyclotomicChartEvaluation",
@@ -566,14 +574,47 @@
       "sha256": "1a93b3d5fd4c9800e39c36da290638f58f2af9a19f738b56dc0e7ba00dfb2dc1",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 7,
-      "seconds": 16.75,
+      "seconds": 58.72,
       "log": "verification-logs/CandidateCyclotomicChartEvaluation.txt"
+    },
+    {
+      "module": "CandidateCyclotomicFieldStructure",
+      "source": "phi7-lean-artifact/CandidateCyclotomicFieldStructure.lean",
+      "sha256": "d54dba5befbc8b77da5d4d0048d363cff0e824c49f2666bf8bdef3541b91541b",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 7,
+      "seconds": 57.66,
+      "log": "verification-logs/CandidateCyclotomicFieldStructure.txt"
+    },
+    {
+      "module": "CandidateEliminantNonvanishing",
+      "source": "lean-additions/CandidateEliminantNonvanishing.lean",
+      "sha256": "25b7ab88db3de29cace64630802e0a4076ca601ab18110e6e0ca4ad595c058ca",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 51.24,
+      "log": "verification-logs/CandidateEliminantNonvanishing.txt"
     },
     {
       "module": "CandidateHomogeneousGrid",
@@ -581,13 +622,14 @@
       "sha256": "9cb07a9d8297fe571d988924ffeffd3e7f003d8b8adbd94c693497647a5c3358",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 16.41,
+      "seconds": 105.6,
       "log": "verification-logs/CandidateHomogeneousGrid.txt"
     },
     {
@@ -603,40 +645,8 @@
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 40.26,
+      "seconds": 104.64,
       "log": "verification-logs/CandidateIndexSixteenDegree.txt"
-    },
-    {
-      "module": "CandidateEliminantNonvanishing",
-      "source": "lean-additions/CandidateEliminantNonvanishing.lean",
-      "sha256": "25b7ab88db3de29cace64630802e0a4076ca601ab18110e6e0ca4ad595c058ca",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 50.01,
-      "log": "verification-logs/CandidateEliminantNonvanishing.txt"
-    },
-    {
-      "module": "CandidateAuxiliaries",
-      "source": "phi7-lean-artifact/CandidateAuxiliaries.lean",
-      "sha256": "12c89b9ed3252f450ba20c9ed28246a96609b1fb85a67487aa5b834c53d9086a",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 5,
-      "seconds": 50.04,
-      "log": "verification-logs/CandidateAuxiliaries.txt"
     },
     {
       "module": "CandidateNormalization",
@@ -651,8 +661,40 @@
         "propext"
       ],
       "audit_reports": 4,
-      "seconds": 24.51,
+      "seconds": 127.86,
       "log": "verification-logs/CandidateNormalization.txt"
+    },
+    {
+      "module": "CandidateAuxiliaries",
+      "source": "phi7-lean-artifact/CandidateAuxiliaries.lean",
+      "sha256": "12c89b9ed3252f450ba20c9ed28246a96609b1fb85a67487aa5b834c53d9086a",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 165.64,
+      "log": "verification-logs/CandidateAuxiliaries.txt"
+    },
+    {
+      "module": "CandidateNormBezout",
+      "source": "lean-additions/CandidateNormBezout.lean",
+      "sha256": "d7c821f4eb100257337ba39fcbf8c19f171489272a039c8148c0ac70d3699c2e",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 178.9,
+      "log": "verification-logs/CandidateNormBezout.txt"
     },
     {
       "module": "CandidatePowerBasisMatrix",
@@ -667,7 +709,7 @@
         "propext"
       ],
       "audit_reports": 6,
-      "seconds": 19.34,
+      "seconds": 139.97,
       "log": "verification-logs/CandidatePowerBasisMatrix.txt"
     },
     {
@@ -683,8 +725,24 @@
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 47.95,
+      "seconds": 140.05,
       "log": "verification-logs/CandidateRoundedBoxCount.txt"
+    },
+    {
+      "module": "CandidateTaylorMatrix",
+      "source": "phi7-lean-artifact/CandidateTaylorMatrix.lean",
+      "sha256": "3f6bc138f507e74c48e7fc576176a95a14d1c29c1dca8ee877343062b0bf71a2",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 115.83,
+      "log": "verification-logs/CandidateTaylorMatrix.txt"
     },
     {
       "module": "CandidateFinalAssembly",
@@ -699,7 +757,7 @@
         "propext"
       ],
       "audit_reports": 4,
-      "seconds": 20.38,
+      "seconds": 117.09,
       "log": "verification-logs/CandidateFinalAssembly.txt"
     },
     {
@@ -715,56 +773,8 @@
         "propext"
       ],
       "audit_reports": 5,
-      "seconds": 20.31,
+      "seconds": 116.96,
       "log": "verification-logs/CandidateCompactCoefficientDeterminant.txt"
-    },
-    {
-      "module": "CandidateTaylorMatrix",
-      "source": "phi7-lean-artifact/CandidateTaylorMatrix.lean",
-      "sha256": "3f6bc138f507e74c48e7fc576176a95a14d1c29c1dca8ee877343062b0bf71a2",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 19.63,
-      "log": "verification-logs/CandidateTaylorMatrix.txt"
-    },
-    {
-      "module": "CandidateUniformVanishing",
-      "source": "phi7-lean-artifact/CandidateUniformVanishing.lean",
-      "sha256": "840f5c6a9d3b770d261d44443ae30bac750c60d4be261975e5ea417ffe497465",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 19.6,
-      "log": "verification-logs/CandidateUniformVanishing.txt"
-    },
-    {
-      "module": "CandidateBalancedCoefficients",
-      "source": "phi7-lean-artifact/CandidateBalancedCoefficients.lean",
-      "sha256": "ea3435f3d056e31e77052863f163180d0748fd10d7019b08427ec4656187e363",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 20.18,
-      "log": "verification-logs/CandidateBalancedCoefficients.txt"
     },
     {
       "module": "CandidateCyclotomicPrimeIdeal",
@@ -772,13 +782,14 @@
       "sha256": "b31787de80ce927d9b2b0c27f76da94de016f522211d3022e272e320a42ab2f9",
       "exit": 0,
       "clean": true,
+      "build_ok": true,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "audit_reports": 12,
-      "seconds": 16.96,
+      "seconds": 50.89,
       "log": "verification-logs/CandidateCyclotomicPrimeIdeal.txt"
     },
     {
@@ -794,7 +805,7 @@
         "propext"
       ],
       "audit_reports": 5,
-      "seconds": 39.62,
+      "seconds": 128.73,
       "log": "verification-logs/CandidateIntegerConeCount.txt"
     },
     {
@@ -810,7 +821,7 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 50.15,
+      "seconds": 130.01,
       "log": "verification-logs/CandidateIndexSixteenExtension.txt"
     },
     {
@@ -826,7 +837,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 18.61,
+      "seconds": 192.05,
       "log": "verification-logs/CandidateChartAuxiliaries.txt"
     },
     {
@@ -842,7 +853,7 @@
         "propext"
       ],
       "audit_reports": 4,
-      "seconds": 18.25,
+      "seconds": 179.36,
       "log": "verification-logs/CandidateCoefficientDenominators.txt"
     },
     {
@@ -858,7 +869,7 @@
         "propext"
       ],
       "audit_reports": 7,
-      "seconds": 18.98,
+      "seconds": 153.54,
       "log": "verification-logs/CandidateProjectiveAuxiliaries.txt"
     },
     {
@@ -874,13 +885,13 @@
         "propext"
       ],
       "audit_reports": 7,
-      "seconds": 47.71,
+      "seconds": 154.13,
       "log": "verification-logs/CandidateRationalChartCoordinates.txt"
     },
     {
-      "module": "CandidateWeightedDeterminant",
-      "source": "phi7-lean-artifact/CandidateWeightedDeterminant.lean",
-      "sha256": "9e58b16a986f7e18ea2a43a727c0502d1e8d7e68aba37e9f26ca577f521c48c5",
+      "module": "CandidateUniformGeneration",
+      "source": "lean-additions/CandidateUniformGeneration.lean",
+      "sha256": "6509dd14493bf891f9cfaeede46e097a95080cecaba12c6459f403b7a402d055",
       "exit": 0,
       "clean": true,
       "build_ok": true,
@@ -890,40 +901,8 @@
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 27.74,
-      "log": "verification-logs/CandidateWeightedDeterminant.txt"
-    },
-    {
-      "module": "CandidateUniformAuxiliaries",
-      "source": "phi7-lean-artifact/CandidateUniformAuxiliaries.lean",
-      "sha256": "49e80df118ae3fba7619ae3c33c4d3751ec97a74e99fdf5dd0a5a8d7e8eb2f9b",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 28.29,
-      "log": "verification-logs/CandidateUniformAuxiliaries.txt"
-    },
-    {
-      "module": "CandidateCyclotomicBalancedFactorization",
-      "source": "phi7-lean-artifact/CandidateCyclotomicBalancedFactorization.lean",
-      "sha256": "130550a0b70f728b78c33fecca832ce48649f681afdb66971e138e6732a4454d",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 21.63,
-      "log": "verification-logs/CandidateCyclotomicBalancedFactorization.txt"
+      "seconds": 123.05,
+      "log": "verification-logs/CandidateUniformGeneration.txt"
     },
     {
       "module": "CandidatePermutedConeCount",
@@ -938,7 +917,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 24.46,
+      "seconds": 133.62,
       "log": "verification-logs/CandidatePermutedConeCount.txt"
     },
     {
@@ -954,7 +933,7 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 25.05,
+      "seconds": 137.46,
       "log": "verification-logs/CandidateGenericValuation.txt"
     },
     {
@@ -970,7 +949,7 @@
         "propext"
       ],
       "audit_reports": 5,
-      "seconds": 20.23,
+      "seconds": 136.22,
       "log": "verification-logs/CandidateCyclotomicFieldReduction.txt"
     },
     {
@@ -986,72 +965,8 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 20.38,
+      "seconds": 122.27,
       "log": "verification-logs/CandidateTwoHyperplanes.txt"
-    },
-    {
-      "module": "CandidateFixedSupportEvaluation",
-      "source": "phi7-lean-artifact/CandidateFixedSupportEvaluation.lean",
-      "sha256": "2c45f0a7594bc32d107f2dbf02d3963efc3fe70c4da6e6720ff6cc9dd9288922",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 20.04,
-      "log": "verification-logs/CandidateFixedSupportEvaluation.txt"
-    },
-    {
-      "module": "CandidateCyclotomicFreyFactorization",
-      "source": "phi7-lean-artifact/CandidateCyclotomicFreyFactorization.lean",
-      "sha256": "4b265b2f34cb8e0bc33d31ce63a39537163b1e0b314b1ea1f90d5cbd9fc9fd6d",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 20.09,
-      "log": "verification-logs/CandidateCyclotomicFreyFactorization.txt"
-    },
-    {
-      "module": "CandidateLocalAnalyticDeterminant",
-      "source": "phi7-lean-artifact/CandidateLocalAnalyticDeterminant.lean",
-      "sha256": "82f903f33d05ecf281a580bba3e6b9af933de6e42b686aaae210578865a6d507",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 20.2,
-      "log": "verification-logs/CandidateLocalAnalyticDeterminant.txt"
-    },
-    {
-      "module": "CandidateOccupiedBoxes",
-      "source": "lean-additions/CandidateOccupiedBoxes.lean",
-      "sha256": "03bf047fd1a3e7afc6669b3c1d7a547db218b8775c2ae243234034c7c041722f",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 21.82,
-      "log": "verification-logs/CandidateOccupiedBoxes.txt"
     },
     {
       "module": "CandidateBoxConeCount",
@@ -1066,7 +981,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 18.72,
+      "seconds": 158.05,
       "log": "verification-logs/CandidateBoxConeCount.txt"
     },
     {
@@ -1082,312 +997,8 @@
         "propext"
       ],
       "audit_reports": 4,
-      "seconds": 19.46,
+      "seconds": 115.3,
       "log": "verification-logs/CandidateCyclotomicNormalizedReduction.txt"
-    },
-    {
-      "module": "CandidateCompactPolynomialDeterminant",
-      "source": "phi7-lean-artifact/CandidateCompactPolynomialDeterminant.lean",
-      "sha256": "c7a01d072d284b4c199fc9edcc9c892209ea81f8c0412d48a412a435786309d5",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 22.09,
-      "log": "verification-logs/CandidateCompactPolynomialDeterminant.txt"
-    },
-    {
-      "module": "CandidateCompactRationalDeterminant",
-      "source": "phi7-lean-artifact/CandidateCompactRationalDeterminant.lean",
-      "sha256": "35c1724575df53c2b98d399c5a61b1f8f4b0835cc98dfc7e31d61c5b901d41db",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 21.62,
-      "log": "verification-logs/CandidateCompactRationalDeterminant.txt"
-    },
-    {
-      "module": "CandidateCompactRationalSelections",
-      "source": "phi7-lean-artifact/CandidateCompactRationalSelections.lean",
-      "sha256": "6050c1e4f5a9377b45ca346050e6622efee990258ba04b0212e7b49e044962d3",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 18.16,
-      "log": "verification-logs/CandidateCompactRationalSelections.txt"
-    },
-    {
-      "module": "CandidateHomogeneousRationalColumns",
-      "source": "phi7-lean-artifact/CandidateHomogeneousRationalColumns.lean",
-      "sha256": "906687466f096b77a97995c385653e8bdc982a60642b1f1cd306afd1399b2879",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 18.13,
-      "log": "verification-logs/CandidateHomogeneousRationalColumns.txt"
-    },
-    {
-      "module": "CandidateCyclotomicChartInstantiation",
-      "source": "phi7-lean-artifact/CandidateCyclotomicChartInstantiation.lean",
-      "sha256": "1819df472fda9877c3a47f45305e38445a3371b98a6dd3d95a7ede25fc957a7e",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 7,
-      "seconds": 18.22,
-      "log": "verification-logs/CandidateCyclotomicChartInstantiation.txt"
-    },
-    {
-      "module": "CandidateCyclotomicUniformCharts",
-      "source": "phi7-lean-artifact/CandidateCyclotomicUniformCharts.lean",
-      "sha256": "fad57c13e9647484a0bd2d4625540f381ada34aa2a5c60a33af7dac629f79571",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 19.34,
-      "log": "verification-logs/CandidateCyclotomicUniformCharts.txt"
-    },
-    {
-      "module": "CandidateChartConeGeometry",
-      "source": "lean-additions/CandidateChartConeGeometry.lean",
-      "sha256": "e41601d1970ae41808c21d3439aab3e5dbfe3a828f74c904eaab1094f5f62730",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 4,
-      "seconds": 19.38,
-      "log": "verification-logs/CandidateChartConeGeometry.txt"
-    },
-    {
-      "module": "CandidateCyclotomicArithmeticChartBridge",
-      "source": "phi7-lean-artifact/CandidateCyclotomicArithmeticChartBridge.lean",
-      "sha256": "4e8b6f376ee403eab51f23fd667eb81e686e134c0795252dda87009c61b755c3",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 5,
-      "seconds": 19.5,
-      "log": "verification-logs/CandidateCyclotomicArithmeticChartBridge.txt"
-    },
-    {
-      "module": "CandidateBalancedNormRegion",
-      "source": "phi7-lean-artifact/CandidateBalancedNormRegion.lean",
-      "sha256": "19a8767408851731719fd728fc726168373132310b522d5b17d17f2704911ab4",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 5,
-      "seconds": 19.69,
-      "log": "verification-logs/CandidateBalancedNormRegion.txt"
-    },
-    {
-      "module": "CandidateUniformConeGeometry",
-      "source": "lean-additions/CandidateUniformConeGeometry.lean",
-      "sha256": "8f8d142d81536669305e50e520cdb2bd17f66987031a8af8d150fa2fbc7c9c75",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 18.75,
-      "log": "verification-logs/CandidateUniformConeGeometry.txt"
-    },
-    {
-      "module": "CandidateCyclotomicArithmeticDeterminant",
-      "source": "phi7-lean-artifact/CandidateCyclotomicArithmeticDeterminant.lean",
-      "sha256": "8146ff8f445895cb517bd2c006de12efde075f7e008275cdc479e9946234a9bd",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 18.68,
-      "log": "verification-logs/CandidateCyclotomicArithmeticDeterminant.txt"
-    },
-    {
-      "module": "CandidateCyclotomicArithmeticPoint",
-      "source": "phi7-lean-artifact/CandidateCyclotomicArithmeticPoint.lean",
-      "sha256": "b3c71799662f059c2721ac65be5e21989cf57b2080da6c26509bf27dd73c96a1",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 5,
-      "seconds": 18.94,
-      "log": "verification-logs/CandidateCyclotomicArithmeticPoint.txt"
-    },
-    {
-      "module": "CandidateArithmeticCone",
-      "source": "lean-additions/CandidateArithmeticCone.lean",
-      "sha256": "2bc49924a885b7e8d1d45128d69b0be2f560b7425863e854500a48190d5038f9",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 19.21,
-      "log": "verification-logs/CandidateArithmeticCone.txt"
-    },
-    {
-      "module": "CandidateWeightedArithmeticCone",
-      "source": "lean-additions/CandidateWeightedArithmeticCone.lean",
-      "sha256": "a3b6d942a17b263f01653fa2d527c55c45f5e48a910d10b64fe167056431efac",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 19.51,
-      "log": "verification-logs/CandidateWeightedArithmeticCone.txt"
-    },
-    {
-      "module": "CandidatePrimeSquareChartReduction",
-      "source": "phi7-lean-artifact/CandidatePrimeSquareChartReduction.lean",
-      "sha256": "181aebde89d123f74531832eddb48b084d8852098ca41fbdaf583aecd722f935",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 19.6,
-      "log": "verification-logs/CandidatePrimeSquareChartReduction.txt"
-    },
-    {
-      "module": "CandidateUniformArithmeticCone",
-      "source": "lean-additions/CandidateUniformArithmeticCone.lean",
-      "sha256": "bb618421f496823e9f27fbb452198cab9f9ae92136d2072ddfc57a91976aa529",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 18.61,
-      "log": "verification-logs/CandidateUniformArithmeticCone.txt"
-    },
-    {
-      "module": "CandidateNormMatrix",
-      "source": "lean-additions/CandidateNormMatrix.lean",
-      "sha256": "c7773d2bd3f857c638f50860d43036f4b29f6beb47de10c3a6a28d2bff7aaf58",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 4,
-      "seconds": 19.07,
-      "log": "verification-logs/CandidateNormMatrix.txt"
-    },
-    {
-      "module": "CandidateNormBezout",
-      "source": "lean-additions/CandidateNormBezout.lean",
-      "sha256": "d7c821f4eb100257337ba39fcbf8c19f171489272a039c8148c0ac70d3699c2e",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 2,
-      "seconds": 21.45,
-      "log": "verification-logs/CandidateNormBezout.txt"
-    },
-    {
-      "module": "CandidateUniformGeneration",
-      "source": "lean-additions/CandidateUniformGeneration.lean",
-      "sha256": "6509dd14493bf891f9cfaeede46e097a95080cecaba12c6459f403b7a402d055",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 3,
-      "seconds": 19.83,
-      "log": "verification-logs/CandidateUniformGeneration.txt"
     },
     {
       "module": "CandidateGenericEliminant",
@@ -1402,8 +1013,40 @@
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 19.41,
+      "seconds": 145.19,
       "log": "verification-logs/CandidateGenericEliminant.txt"
+    },
+    {
+      "module": "CandidateUniformVanishing",
+      "source": "phi7-lean-artifact/CandidateUniformVanishing.lean",
+      "sha256": "840f5c6a9d3b770d261d44443ae30bac750c60d4be261975e5ea417ffe497465",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 155.69,
+      "log": "verification-logs/CandidateUniformVanishing.txt"
+    },
+    {
+      "module": "CandidateBalancedCoefficients",
+      "source": "phi7-lean-artifact/CandidateBalancedCoefficients.lean",
+      "sha256": "ea3435f3d056e31e77052863f163180d0748fd10d7019b08427ec4656187e363",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 155.8,
+      "log": "verification-logs/CandidateBalancedCoefficients.txt"
     },
     {
       "module": "CandidateEliminantPolynomial",
@@ -1418,7 +1061,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 17.98,
+      "seconds": 156.48,
       "log": "verification-logs/CandidateEliminantPolynomial.txt"
     },
     {
@@ -1434,8 +1077,72 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 16.47,
+      "seconds": 64.29,
       "log": "verification-logs/CandidateEliminantDegreeNumber.txt"
+    },
+    {
+      "module": "CandidateUniformAuxiliaries",
+      "source": "phi7-lean-artifact/CandidateUniformAuxiliaries.lean",
+      "sha256": "49e80df118ae3fba7619ae3c33c4d3751ec97a74e99fdf5dd0a5a8d7e8eb2f9b",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 65.18,
+      "log": "verification-logs/CandidateUniformAuxiliaries.txt"
+    },
+    {
+      "module": "CandidateCyclotomicBalancedFactorization",
+      "source": "phi7-lean-artifact/CandidateCyclotomicBalancedFactorization.lean",
+      "sha256": "130550a0b70f728b78c33fecca832ce48649f681afdb66971e138e6732a4454d",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 65.12,
+      "log": "verification-logs/CandidateCyclotomicBalancedFactorization.txt"
+    },
+    {
+      "module": "CandidateWeightSelection",
+      "source": "phi7-lean-artifact/CandidateWeightSelection.lean",
+      "sha256": "99f72988f736c044e389fc99f354aa0eb51d46cb248e0f8a154e976e7f19c947",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 12,
+      "seconds": 82.54,
+      "log": "verification-logs/CandidateWeightSelection.txt"
+    },
+    {
+      "module": "CandidateCyclotomicFreyFactorization",
+      "source": "phi7-lean-artifact/CandidateCyclotomicFreyFactorization.lean",
+      "sha256": "4b265b2f34cb8e0bc33d31ce63a39537163b1e0b314b1ea1f90d5cbd9fc9fd6d",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 82.48,
+      "log": "verification-logs/CandidateCyclotomicFreyFactorization.txt"
     },
     {
       "module": "CandidateRationalEliminant",
@@ -1450,13 +1157,13 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 18.21,
+      "seconds": 84.43,
       "log": "verification-logs/CandidateRationalEliminant.txt"
     },
     {
-      "module": "CandidateConjugateEquations",
-      "source": "lean-additions/CandidateConjugateEquations.lean",
-      "sha256": "3da89853765b48ceb3dbdb3d2dc744b27ec060da6e369603dd7932c0cbf14667",
+      "module": "CandidateWeightedDeterminant",
+      "source": "phi7-lean-artifact/CandidateWeightedDeterminant.lean",
+      "sha256": "9e58b16a986f7e18ea2a43a727c0502d1e8d7e68aba37e9f26ca577f521c48c5",
       "exit": 0,
       "clean": true,
       "build_ok": true,
@@ -1465,9 +1172,9 @@
         "Quot.sound",
         "propext"
       ],
-      "audit_reports": 2,
-      "seconds": 16.6,
-      "log": "verification-logs/CandidateConjugateEquations.txt"
+      "audit_reports": 3,
+      "seconds": 66.65,
+      "log": "verification-logs/CandidateWeightedDeterminant.txt"
     },
     {
       "module": "CandidateBoxAuxiliaries",
@@ -1482,8 +1189,40 @@
         "propext"
       ],
       "audit_reports": 3,
-      "seconds": 16.63,
+      "seconds": 64.86,
       "log": "verification-logs/CandidateBoxAuxiliaries.txt"
+    },
+    {
+      "module": "CandidateConjugateEquations",
+      "source": "lean-additions/CandidateConjugateEquations.lean",
+      "sha256": "3da89853765b48ceb3dbdb3d2dc744b27ec060da6e369603dd7932c0cbf14667",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 65.01,
+      "log": "verification-logs/CandidateConjugateEquations.txt"
+    },
+    {
+      "module": "CandidateFixedSupportEvaluation",
+      "source": "phi7-lean-artifact/CandidateFixedSupportEvaluation.lean",
+      "sha256": "2c45f0a7594bc32d107f2dbf02d3963efc3fe70c4da6e6720ff6cc9dd9288922",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 45.09,
+      "log": "verification-logs/CandidateFixedSupportEvaluation.txt"
     },
     {
       "module": "CandidateBoxEliminantCount",
@@ -1498,13 +1237,13 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 16.8,
+      "seconds": 44.95,
       "log": "verification-logs/CandidateBoxEliminantCount.txt"
     },
     {
-      "module": "CandidateMinorVanishing",
-      "source": "lean-additions/CandidateMinorVanishing.lean",
-      "sha256": "e6a1f325027b0ddaa12146eb07ec9a2195699bfbb50f98af4d2a11c48ea9c4c1",
+      "module": "CandidateLocalAnalyticDeterminant",
+      "source": "phi7-lean-artifact/CandidateLocalAnalyticDeterminant.lean",
+      "sha256": "82f903f33d05ecf281a580bba3e6b9af933de6e42b686aaae210578865a6d507",
       "exit": 0,
       "clean": true,
       "build_ok": true,
@@ -1513,9 +1252,9 @@
         "Quot.sound",
         "propext"
       ],
-      "audit_reports": 5,
-      "seconds": 17.14,
-      "log": "verification-logs/CandidateMinorVanishing.txt"
+      "audit_reports": 2,
+      "seconds": 45.54,
+      "log": "verification-logs/CandidateLocalAnalyticDeterminant.txt"
     },
     {
       "module": "CandidateCyclotomicHeightCount",
@@ -1530,8 +1269,312 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 16.79,
+      "seconds": 46.3,
       "log": "verification-logs/CandidateCyclotomicHeightCount.txt"
+    },
+    {
+      "module": "CandidateOccupiedBoxes",
+      "source": "lean-additions/CandidateOccupiedBoxes.lean",
+      "sha256": "03bf047fd1a3e7afc6669b3c1d7a547db218b8775c2ae243234034c7c041722f",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 45.91,
+      "log": "verification-logs/CandidateOccupiedBoxes.txt"
+    },
+    {
+      "module": "CandidateCompactPolynomialDeterminant",
+      "source": "phi7-lean-artifact/CandidateCompactPolynomialDeterminant.lean",
+      "sha256": "c7a01d072d284b4c199fc9edcc9c892209ea81f8c0412d48a412a435786309d5",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 46.46,
+      "log": "verification-logs/CandidateCompactPolynomialDeterminant.txt"
+    },
+    {
+      "module": "CandidateArithmeticBlock",
+      "source": "lean-additions/CandidateArithmeticBlock.lean",
+      "sha256": "57ff0353f6042ad139fb26a76bc59e91195cbbc69de6992b1fdfe8a04f626b07",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 56.07,
+      "log": "verification-logs/CandidateArithmeticBlock.txt"
+    },
+    {
+      "module": "CandidateCompactRationalDeterminant",
+      "source": "phi7-lean-artifact/CandidateCompactRationalDeterminant.lean",
+      "sha256": "35c1724575df53c2b98d399c5a61b1f8f4b0835cc98dfc7e31d61c5b901d41db",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 55.96,
+      "log": "verification-logs/CandidateCompactRationalDeterminant.txt"
+    },
+    {
+      "module": "CandidateCompactRationalSelections",
+      "source": "phi7-lean-artifact/CandidateCompactRationalSelections.lean",
+      "sha256": "6050c1e4f5a9377b45ca346050e6622efee990258ba04b0212e7b49e044962d3",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 51.37,
+      "log": "verification-logs/CandidateCompactRationalSelections.txt"
+    },
+    {
+      "module": "CandidateHomogeneousRationalColumns",
+      "source": "phi7-lean-artifact/CandidateHomogeneousRationalColumns.lean",
+      "sha256": "906687466f096b77a97995c385653e8bdc982a60642b1f1cd306afd1399b2879",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 3,
+      "seconds": 41.09,
+      "log": "verification-logs/CandidateHomogeneousRationalColumns.txt"
+    },
+    {
+      "module": "CandidateCyclotomicChartInstantiation",
+      "source": "phi7-lean-artifact/CandidateCyclotomicChartInstantiation.lean",
+      "sha256": "1819df472fda9877c3a47f45305e38445a3371b98a6dd3d95a7ede25fc957a7e",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 7,
+      "seconds": 44.49,
+      "log": "verification-logs/CandidateCyclotomicChartInstantiation.txt"
+    },
+    {
+      "module": "CandidateCyclotomicArithmeticChartBridge",
+      "source": "phi7-lean-artifact/CandidateCyclotomicArithmeticChartBridge.lean",
+      "sha256": "4e8b6f376ee403eab51f23fd667eb81e686e134c0795252dda87009c61b755c3",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 45.89,
+      "log": "verification-logs/CandidateCyclotomicArithmeticChartBridge.txt"
+    },
+    {
+      "module": "CandidateChartConeGeometry",
+      "source": "lean-additions/CandidateChartConeGeometry.lean",
+      "sha256": "e41601d1970ae41808c21d3439aab3e5dbfe3a828f74c904eaab1094f5f62730",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 4,
+      "seconds": 45.88,
+      "log": "verification-logs/CandidateChartConeGeometry.txt"
+    },
+    {
+      "module": "CandidateBalancedNormRegion",
+      "source": "phi7-lean-artifact/CandidateBalancedNormRegion.lean",
+      "sha256": "19a8767408851731719fd728fc726168373132310b522d5b17d17f2704911ab4",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 46.39,
+      "log": "verification-logs/CandidateBalancedNormRegion.txt"
+    },
+    {
+      "module": "CandidateUniformConeGeometry",
+      "source": "lean-additions/CandidateUniformConeGeometry.lean",
+      "sha256": "8f8d142d81536669305e50e520cdb2bd17f66987031a8af8d150fa2fbc7c9c75",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 33.43,
+      "log": "verification-logs/CandidateUniformConeGeometry.txt"
+    },
+    {
+      "module": "CandidateCyclotomicUniformCharts",
+      "source": "phi7-lean-artifact/CandidateCyclotomicUniformCharts.lean",
+      "sha256": "fad57c13e9647484a0bd2d4625540f381ada34aa2a5c60a33af7dac629f79571",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 33.99,
+      "log": "verification-logs/CandidateCyclotomicUniformCharts.txt"
+    },
+    {
+      "module": "CandidateCyclotomicArithmeticPoint",
+      "source": "phi7-lean-artifact/CandidateCyclotomicArithmeticPoint.lean",
+      "sha256": "b3c71799662f059c2721ac65be5e21989cf57b2080da6c26509bf27dd73c96a1",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 34.52,
+      "log": "verification-logs/CandidateCyclotomicArithmeticPoint.txt"
+    },
+    {
+      "module": "CandidateArithmeticCone",
+      "source": "lean-additions/CandidateArithmeticCone.lean",
+      "sha256": "2bc49924a885b7e8d1d45128d69b0be2f560b7425863e854500a48190d5038f9",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 36.78,
+      "log": "verification-logs/CandidateArithmeticCone.txt"
+    },
+    {
+      "module": "CandidateWeightedArithmeticCone",
+      "source": "lean-additions/CandidateWeightedArithmeticCone.lean",
+      "sha256": "a3b6d942a17b263f01653fa2d527c55c45f5e48a910d10b64fe167056431efac",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 37.38,
+      "log": "verification-logs/CandidateWeightedArithmeticCone.txt"
+    },
+    {
+      "module": "CandidateCyclotomicArithmeticDeterminant",
+      "source": "phi7-lean-artifact/CandidateCyclotomicArithmeticDeterminant.lean",
+      "sha256": "8146ff8f445895cb517bd2c006de12efde075f7e008275cdc479e9946234a9bd",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 37.42,
+      "log": "verification-logs/CandidateCyclotomicArithmeticDeterminant.txt"
+    },
+    {
+      "module": "CandidateUniformArithmeticCone",
+      "source": "lean-additions/CandidateUniformArithmeticCone.lean",
+      "sha256": "bb618421f496823e9f27fbb452198cab9f9ae92136d2072ddfc57a91976aa529",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 31.32,
+      "log": "verification-logs/CandidateUniformArithmeticCone.txt"
+    },
+    {
+      "module": "CandidatePrimeSquareChartReduction",
+      "source": "phi7-lean-artifact/CandidatePrimeSquareChartReduction.lean",
+      "sha256": "181aebde89d123f74531832eddb48b084d8852098ca41fbdaf583aecd722f935",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 1,
+      "seconds": 31.71,
+      "log": "verification-logs/CandidatePrimeSquareChartReduction.txt"
+    },
+    {
+      "module": "CandidateMinorVanishing",
+      "source": "lean-additions/CandidateMinorVanishing.lean",
+      "sha256": "e6a1f325027b0ddaa12146eb07ec9a2195699bfbb50f98af4d2a11c48ea9c4c1",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 5,
+      "seconds": 31.9,
+      "log": "verification-logs/CandidateMinorVanishing.txt"
     },
     {
       "module": "CandidateOccupiedBoxRows",
@@ -1546,7 +1589,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 16.64,
+      "seconds": 43.15,
       "log": "verification-logs/CandidateOccupiedBoxRows.txt"
     },
     {
@@ -1562,24 +1605,8 @@
         "propext"
       ],
       "audit_reports": 5,
-      "seconds": 17.07,
+      "seconds": 44.12,
       "log": "verification-logs/CandidateArithmeticSize.txt"
-    },
-    {
-      "module": "CandidateArithmeticBlock",
-      "source": "lean-additions/CandidateArithmeticBlock.lean",
-      "sha256": "57ff0353f6042ad139fb26a76bc59e91195cbbc69de6992b1fdfe8a04f626b07",
-      "exit": 0,
-      "clean": true,
-      "build_ok": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "audit_reports": 1,
-      "seconds": 16.54,
-      "log": "verification-logs/CandidateArithmeticBlock.txt"
     },
     {
       "module": "CandidateArithmeticRadial",
@@ -1594,7 +1621,7 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 16.37,
+      "seconds": 86.81,
       "log": "verification-logs/CandidateArithmeticRadial.txt"
     },
     {
@@ -1610,7 +1637,7 @@
         "propext"
       ],
       "audit_reports": 2,
-      "seconds": 16.06,
+      "seconds": 66.07,
       "log": "verification-logs/CandidateCountingChartPoint.txt"
     },
     {
@@ -1626,7 +1653,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 16.85,
+      "seconds": 34.56,
       "log": "verification-logs/CandidateConstructBlock.txt"
     },
     {
@@ -1642,7 +1669,7 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 17.54,
+      "seconds": 45.72,
       "log": "verification-logs/CandidateActualPairData.txt"
     },
     {
@@ -1658,8 +1685,40 @@
         "propext"
       ],
       "audit_reports": 1,
-      "seconds": 17.54,
+      "seconds": 29.64,
       "log": "verification-logs/CandidateCompletedAssembly.txt"
+    },
+    {
+      "module": "CandidateFixedAlphaUniqueness",
+      "source": "lean-additions/CandidateFixedAlphaUniqueness.lean",
+      "sha256": "193ab4eca4f05af3881de59d4007b46725012834fc1f6182aefb7dcd0a34cd6a",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 36.86,
+      "log": "verification-logs/CandidateFixedAlphaUniqueness.txt"
+    },
+    {
+      "module": "CandidateUnconditional",
+      "source": "lean-additions/CandidateUnconditional.lean",
+      "sha256": "fe8bae28b47014c1eab55196b7bdbebaf91b42205ce6a54b28cf9fe88cc0562c",
+      "exit": 0,
+      "clean": true,
+      "build_ok": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_reports": 2,
+      "seconds": 48.17,
+      "log": "verification-logs/CandidateUnconditional.txt"
     }
   ]
 }

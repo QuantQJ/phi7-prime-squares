@@ -1,0 +1,2 @@
+'CandidateFixedAlphaUniqueness.fixedAlphaMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateUnconditional.candidatePowerSaving' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,16 @@
+# 5 December 2026 — unconditional theorem
+
+The main theorem is now `CandidateUnconditional.candidatePowerSaving : CandidateTarget.CandidatePowerSaving`, with no hypotheses.
+
+Two modules are added to `lean-additions/`:
+
+- `CandidateFixedAlphaUniqueness` proves the lemma `fixed_alpha_unique` (for a fixed α, the equations x₁ − ζ = αβ₁² and x₂ − ζ = αβ₂² in the integers of Q(ζ₇), with (x₁ − x₂)⁶ < (x₁ − 1)³(x₂ − 1)³, force x₁ = x₂) and from it the theorem `fixedAlphaMultiplicity : CandidateActualPairData.FixedAlphaMultiplicity`, with F = 1 and CF = 1.
+- `CandidateUnconditional` applies `CandidateCompletedAssembly.powerSaving_of_fixedAlphaMultiplicity` to that theorem.
+
+The 105 existing modules are unchanged. All 107 modules were rebuilt from source; the axiom report of `candidatePowerSaving`, `fixedAlphaMultiplicity` and `fixed_alpha_unique` is `[propext, Classical.choice, Quot.sound]`. The build record is `verification-logs/full-build.txt` and `release-verification.json`.
+
+The number-theory paper states the theorem without hypotheses and contains the uniqueness lemma with its proof; this replaces the section that used the Evertse–Silverman theorem.
+
 # Version 0.2.0 — completed conditional counting chain
 
 This release removes the previous box, radial, cone, auxiliary-row and final-assembly hypotheses by constructing their data from the actual prime-square pairs. The final theorem is `CandidateCompletedAssembly.powerSaving_of_fixedAlphaMultiplicity`.

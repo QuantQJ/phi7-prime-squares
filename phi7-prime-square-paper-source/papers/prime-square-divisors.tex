@@ -1,12 +1,11 @@
 \input{preamble}
 \title{Large Prime-Square Divisors of the\break Seventh Cyclotomic Polynomial\\[0.5em]\large A proof with a Lean-checked counting chain}
 \author{James C. Kerr\\\small Independent researcher}
-\date{December 2026\quad\textbullet\quad Version \version}
+\date{5 December 2026}
 \begin{document}
 \maketitle
-\begin{center}\small\url{https://doi.org/10.5281/zenodo.24775519}\end{center}
 \begin{abstract}
-We give a proof of the bound $O(H^{1-1/20000})$ for the number of
+We prove the bound $O(H^{1-1/20000})$ for the number of
 pairs $(x,p)$ with $H<x\leq2H$, $p>H^{5/2-1/100000}$ prime, and
 $p^2\mid\Phi_7(x)$, for integer heights $H$. The argument combines
 balanced extraction in $\Q(\zeta_7)$, a weighted determinant estimate,
@@ -14,31 +13,30 @@ a valuation obstruction to two independent hyperplanes meeting the
 generic curve, and a uniformly bounded-degree eliminant. A norm-pencil
 argument supplies generation degree $559$ and an eliminant degree bound
 $19\binom{564}{5}=8\,876\,608\,330\,128$. The size of this fixed
-constant does not affect the exponent. The companion Lean development
-connects the actual prime pairs to the stated power saving, conditional
-on one explicit fixed-alpha multiplicity corollary of Evertse--Silverman.
-We give the ordinary-mathematics deduction of that corollary here; it is
-not formalized in Lean. The manuscript and formalization have not had
-independent external review. No established priority, abc proof, or
-squarefree-density theorem is claimed.
+constant does not affect the exponent. An elementary uniqueness lemma shows that
+for a fixed $\alpha\in\Z[\zeta_7]$ at most one integer $x$ with
+$H<x\leq2H$ admits a factorization $x-\zeta_7=\alpha\beta^2$ with
+$\beta\in\Z[\zeta_7]$. The theorem is formalized in Lean~4 with Mathlib
+as \texttt{CandidateUnconditional.candidatePowerSaving}; the formal
+proof depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
 \end{abstract}
 
-\section{Statement, context, and scope}
+\section{Statement and context}
 For integer $H\geq8$, define
 \[
  T(H)=\#\{(x,p)\in\Z\times\N:H<x\leq2H,\ p\text{ prime},\
  p>H^{5/2-\delta},\ p^2\mid\PhiS(x)\},\qquad \delta=10^{-5}.
 \]
-The conclusion is
+\begin{theorem}\label{thm:main}
+There are a constant $C>0$ and an integer $H_0\geq8$ such that, for every
+integer $H\geq H_0$,
 \begin{equation}\label{eq:target}
- T(H)\ll H^{1-1/20000}.
+ T(H)\leq C\,H^{1-1/20000}.
 \end{equation}
-The implied constant is independent of $H$. All degrees and numerical
-parameters below are fixed. The ordinary proof uses the published
-Evertse--Silverman theorem. Its precise specialization is an explicit
-hypothesis of the Lean endpoint, rather than an unproved axiom hidden
-inside the formal development. External review and novelty assessment
-remain separate from this proof-verification claim.
+\end{theorem}
+The constant $C$ is independent of $H$. All degrees and numerical
+parameters below are fixed.
 
 The threshold has a concrete comparison. For a fixed polynomial $f$,
 Browning--Shparlinski's Lemma 2.5 \cite{BS} bounds the number of triples
@@ -50,24 +48,21 @@ where $H_f$ bounds the coefficients. For a fixed sextic and
 $r>N^{5/2+\epsilon}$, the cofactor has size $O(N^{1-2\epsilon})$,
 giving a power saving for fixed $0<\epsilon<1/2$. At
 $r>N^{5/2-\delta}$ this substitution no longer gives a saving.
-This is a comparison with that estimate, not an assertion that $5/2$
-is a universal barrier for all prior methods.
 
 Number-field extraction, unit balancing, normalized coordinates and
 approximate determinants have close precedents in Reuss \cite{Reuss}.
 The paired projective geometry is also related to the September 2026
-manuscript \cite{OpenAI}. We do not claim these general ingredients as new.
+manuscript \cite{OpenAI}.
 The curve used below belongs geometrically to the established Humbert--Edge
 family \cite{HER}. The specific mechanism examined here is the use of its
 generic arithmetic index together with two independent auxiliary rows and
-a uniform exceptional-specialization count. The literature comparison is
-bounded; novelty remains unestablished.
+a uniform exceptional-specialization count.
 
 The companion formalization report
 (\href{https://doi.org/10.5281/zenodo.24775563}{doi:10.5281/zenodo.24775563})
-records the exact conditional Lean endpoint and reproduction instructions.
-Equation~\eqref{eq:target} concerns only primes above the displayed cutoff,
-not all primes $p>H$ and not squarefree density.
+describes the Lean development of the counting chain. The Lean statement
+of Theorem~\ref{thm:main} and the reproduction instructions are given in
+Section~\ref{sec:lean}.
 
 \section{Balanced extraction and the arithmetic scales}
 Put $K=\Q(\zeta)$ with $\zeta=\zeta_7$ and
@@ -359,51 +354,146 @@ Consequently the number of alpha values per box is
 This bound is uniform in all coefficients and interval centers.
 Repeated alpha values in different boxes cause only overcounting.
 
-\section{A uniform multiplicity bound from Evertse--Silverman}
-For $n\geq1$, let
-\[
- A(n)=\#\{x\in\Z:\exists y\in\Z,\ \PhiS(x)=ny^2\}.
-\]
-We record the precise classical input to avoid a hidden dependence
-on the twisting parameter.
-Apply Theorem 1(b) of Evertse--Silverman \cite{ES} with base field
-$\Q$, polynomial $f_n=\PhiS/n$, root field $K=\Q(\zeta_7)$ and
-$S$ consisting of the infinite place and primes dividing $7n$.
-The coefficients are $S$-integers, $\deg f_n=6$, and
-\[
- \operatorname{disc}(f_n)=-7^5/n^{10}
-\]
-is an $S$-unit. The one fixed root field contains all six roots.
-The theorem bounds the number of $S$-integral $x$ for which $f_n(x)$
-is a nonzero rational square by
-\[
- 7^{6(4+9s)}4^{\kappa_2(K)},\qquad s=1+\omega(7n),
-\]
-where $\kappa_2$ is the $2$-rank of the ideal class group.
-Every integer solution is included, and $\PhiS$ has no rational root.
-It follows that
-\begin{equation}\label{eq:twist}
- A(n)\leq 7^{132}4^{\kappa_2(K)}(7^{54})^{\omega(n)}
- \ll_\varepsilon n^\varepsilon.
+\section{Uniqueness of \texorpdfstring{$x$}{x} for a fixed \texorpdfstring{$\alpha$}{alpha}}\label{sec:unique}
+Let $c$ denote the automorphism of $K$ with $c(\zeta)=\zeta^{-1}$.
+It maps $\OK=\Z[\zeta]$ to itself and fixes $\Q$. For every embedding
+$\sigma\colon K\to\mathbb C$ and every $y\in K$,
+\begin{equation}\label{eq:conj}
+ \sigma(c(y))=\overline{\sigma(y)}.
 \end{equation}
-The last inequality is elementary: separate primes below the fixed
-threshold $(7^{54})^{1/\varepsilon}$; each larger prime contributes
-a factor at most its $\varepsilon$th power. No varying class group
-or coefficient-height bound is being used.
+Indeed $y\mapsto\overline{\sigma(y)}$ and $\sigma\circ c$ are field
+embeddings of $K$ into $\mathbb C$, and they agree on the generator
+$\zeta$: since $\sigma(\zeta)$ is a root of unity,
+$\overline{\sigma(\zeta)}=\sigma(\zeta)^{-1}=\sigma(c(\zeta))$.
 
-For a fixed nonzero integral $\alpha$ in \eqref{eq:factor}, put
-$n=\Nm(\alpha)>0$. Taking norms gives
-$\PhiS(x)=n\Nm(\beta)^2$. For fixed $x$ there are at most two beta
-values, since they solve a quadratic equation in the field $K$.
-Thus every alpha fiber has at most $2A(n)$ pairs $(x,\beta)$.
-For the original prime pairs, $p$ is then determined by $x$ and $n$.
-The lower prime cutoff gives $n<127H^{1+2\delta}$.
-Given any fixed $\eta>0$, take
-$\varepsilon=\eta/(1+2\delta)$ in \eqref{eq:twist} to obtain
-a uniform $O_\eta(H^\eta)$ multiplicity. This applies to exceptional
-auxiliary specializations as well as ordinary ones.
+We also use two standard facts about the norm. First,
+$\Nm(y)=\prod_\sigma\sigma(y)$, the product over the six embeddings of
+$K$ into $\mathbb C$; since $\Nm(y)$ is rational, this gives
+\begin{equation}\label{eq:normprod}
+ \prod_\sigma|\sigma(y)|^2=\Nm(y)^2 .
+\end{equation}
+Second, if $y\in\OK$ then $\Nm(y)\in\Z$: multiplication by $y$ maps the
+lattice $\Z[\zeta]$ to itself, so its matrix in the basis
+$1,\zeta,\ldots,\zeta^5$ has integer entries, and $\Nm(y)$ is the
+determinant of this matrix. Moreover $\Nm(y)=0$ only for $y=0$, because
+each $\sigma$ is injective.
 
-\section{The final exponent budget and formal endpoint}
+\begin{lemma}[Uniqueness for a fixed $\alpha$]\label{lem:unique}
+Let $x_1,x_2\geq2$ be integers with
+\begin{equation}\label{eq:close}
+ (x_1-x_2)^6<(x_1-1)^3(x_2-1)^3 .
+\end{equation}
+Suppose that $\alpha,\beta_1,\beta_2\in\OK$ satisfy
+\[
+ x_1-\zeta=\alpha\beta_1^2,\qquad x_2-\zeta=\alpha\beta_2^2 .
+\]
+Then $x_1=x_2$.
+\end{lemma}
+\begin{proof}
+First $\alpha\neq0$, since otherwise $\zeta=x_1\in\Q$. Hence
+$\Nm(\alpha)$ is a nonzero integer. Put
+\[
+ P=(x_1-1)(x_2-1)>0,\qquad
+ w=\beta_1\,c(\beta_2)-c(\beta_1)\,\beta_2\in\OK .
+\]
+
+\emph{Step 1: one embedding.} Fix an embedding $\sigma$ and write
+$\theta=\sigma(\zeta)$, $a=\sigma(\alpha)$, $b_i=\sigma(\beta_i)$ and
+$z=b_1\overline{b_2}$. Then $|\theta|=1$, and by \eqref{eq:conj}
+\[
+ \sigma(w)=z-\overline z=2i\operatorname{Im}z .
+\]
+Applying $\sigma$ to the two factorizations gives
+$x_1-\theta=ab_1^2$ and $x_2-\theta=ab_2^2$. Multiplying the first by
+the complex conjugate of the second,
+\[
+ |a|^2z^2=(x_1-\theta)(x_2-\overline\theta)
+ =x_1x_2+1-x_1\overline\theta-x_2\theta .
+\]
+Write $z=s+it$ with $s,t$ real. Comparing real and imaginary parts,
+\begin{align}
+ |a|^2(s^2-t^2)&=x_1x_2+1-(x_1+x_2)\operatorname{Re}\theta,\label{eq:re}\\
+ 2|a|^2st&=(x_1-x_2)\operatorname{Im}\theta.\label{eq:im}
+\end{align}
+Since $\operatorname{Re}\theta\leq1$ and $x_1+x_2>0$, the right side of
+\eqref{eq:re} is at least $x_1x_2+1-(x_1+x_2)=P$. Therefore
+\[
+ |a|^2s^2\geq P+|a|^2t^2\geq P .
+\]
+Using this, then \eqref{eq:im}, then $|\operatorname{Im}\theta|\leq1$,
+\[
+ |\sigma(w)|^2\,|\sigma(\alpha)|^2\,P
+ =4t^2|a|^2P\leq4t^2|a|^2\cdot|a|^2s^2
+ =(2|a|^2st)^2=(x_1-x_2)^2(\operatorname{Im}\theta)^2 ,
+\]
+so that
+\begin{equation}\label{eq:local}
+ |\sigma(w)|^2\,|\sigma(\alpha)|^2\,P\leq(x_1-x_2)^2 .
+\end{equation}
+
+\emph{Step 2: the norm of $w$ vanishes.} Both sides of
+\eqref{eq:local} are nonnegative. Multiplying \eqref{eq:local} over the
+six embeddings and using \eqref{eq:normprod} for $w$ and for $\alpha$,
+\[
+ \Nm(w)^2\,\Nm(\alpha)^2\,P^6\leq(x_1-x_2)^{12} .
+\]
+Both sides of \eqref{eq:close} are nonnegative, so squaring it gives
+$(x_1-x_2)^{12}<P^6$. Hence
+\[
+ \bigl(\Nm(w)\Nm(\alpha)\bigr)^2<1 .
+\]
+Since $w,\alpha\in\OK$, the number $\Nm(w)\Nm(\alpha)$ is an integer,
+and an integer whose square is less than $1$ is $0$. As
+$\Nm(\alpha)\neq0$, we get $\Nm(w)=0$, and so $w=0$:
+\begin{equation}\label{eq:sym}
+ \beta_1\,c(\beta_2)=c(\beta_1)\,\beta_2 .
+\end{equation}
+
+\emph{Step 3: conclusion.} Since $c$ is a ring automorphism,
+\[
+ (x_1-\zeta)\,c(x_2-\zeta)=\alpha\,c(\alpha)\bigl(\beta_1c(\beta_2)\bigr)^2,
+ \qquad
+ c(x_1-\zeta)\,(x_2-\zeta)=\alpha\,c(\alpha)\bigl(c(\beta_1)\beta_2\bigr)^2 .
+\]
+By \eqref{eq:sym} the two right sides are equal. As $c$ fixes $x_1,x_2$
+and $c(\zeta)=\zeta^{-1}$,
+\[
+ (x_1-\zeta)(x_2-\zeta^{-1})=(x_1-\zeta^{-1})(x_2-\zeta) .
+\]
+Expanding and cancelling $x_1x_2+1$ on both sides leaves
+\[
+ (x_1-x_2)(\zeta-\zeta^{-1})=0 .
+\]
+Here $\zeta\neq\zeta^{-1}$, because $\zeta^2\neq1$ for a primitive
+seventh root of unity. Therefore $x_1=x_2$.
+\end{proof}
+
+\begin{corollary}\label{cor:fibre}
+Let $H\geq1$ be an integer and let $\alpha\in\OK$. There is at most one
+pair $(x,p)$ of integers with $H<x\leq2H$ and $p\geq0$ for which some
+$\beta\in\OK$ satisfies
+\[
+ x-\zeta=\alpha\beta^2,\qquad |\Nm(\beta)|=p .
+\]
+\end{corollary}
+\begin{proof}
+Let $(x_1,p_1)$ and $(x_2,p_2)$ be two such pairs, with elements
+$\beta_1,\beta_2$. Then $x_1,x_2\geq H+1\geq2$, and
+\[
+ |x_1-x_2|\leq H-1<H\leq x_i-1\qquad(i=1,2),
+\]
+so $(x_1-x_2)^6<H^6\leq(x_1-1)^3(x_2-1)^3$, which is \eqref{eq:close}.
+Lemma~\ref{lem:unique} gives $x_1=x_2$. Then
+$\alpha\beta_1^2=\alpha\beta_2^2$, and $\alpha\neq0$ as in the proof of
+the lemma, so $\beta_1^2=\beta_2^2$. Taking norms,
+$\Nm(\beta_1)^2=\Nm(\beta_2)^2$, hence
+$p_1=|\Nm(\beta_1)|=|\Nm(\beta_2)|=p_2$.
+\end{proof}
+Corollary~\ref{cor:fibre} holds for every $\alpha\in\OK$; no size
+condition on $\alpha$ is used, and exceptional auxiliary
+specializations are included.
+
+\section{The final exponent budget}
 Put $U=H^u$, $u=50001/300000$, using the global bound
 \eqref{eq:scales}. There are at most $(2\lceil H^w\rceil+1)^5$
 occupied direction boxes within each of the $36$ chart choices.
@@ -428,45 +518,57 @@ rounding of intervals and box resolution.
 
 Label each actual pair by its chosen chart and alpha vector.
 The label count is at most $36$ times this per-chart bound. For each
-label, its fiber is contained in the fixed-alpha set from the
-preceding section. Taking its exponent $\eta=1/40000$ bounds the
-pair count by a constant times
+label, the pairs carrying it all have a factorization \eqref{eq:factor}
+with the same $\alpha$, so by Corollary~\ref{cor:fibre} there is at most
+one of them. The formal proof applies the fibre bound in the form
+$F\leq C_FH^{1/40000}$, here with $F=1$ and $C_F=1$, and records the
+resulting estimate as a constant times
 \[
  H^{9999/10000+1/40000}=H^{39997/40000}
  \leq H^{1-1/20000}.
 \]
-This proves \eqref{eq:target}. The global arithmetic bound removes
-the former dyadic prime subdivision and logarithm factor; no claim
-of exponent optimization is made.
+This proves Theorem~\ref{thm:main}. The global arithmetic bound removes
+the former dyadic prime subdivision and logarithm factor.
 
-\section{Verification boundary and reproducibility}
-The Lean endpoint is
+\section{Lean formalization and reproducibility}\label{sec:lean}
+Theorem~\ref{thm:main} is the Lean theorem
+\begin{Verbatim}[fontsize=\small]
+theorem CandidateUnconditional.candidatePowerSaving :
+    CandidateTarget.CandidatePowerSaving
+\end{Verbatim}
+Here \texttt{CandidatePowerSaving} is the proposition that there exist
+a real $C>0$ and a natural number $H_0$ such that, for all natural
+$H\geq H_0$,
+\[
+ \sum_{H<x\leq2H}\#\{p\text{ prime}:\ H^{5/2-1/100000}<p,\
+ p^2\mid 1+x+\cdots+x^6\}\ \leq\ C\,H^{1-1/20000}.
+\]
+The theorem has no hypotheses. Lean reports that it depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+Lemma~\ref{lem:unique} is
+\texttt{CandidateFixedAlphaUniqueness.fixed\_alpha\_unique}; the formal
+proof follows the argument of Section~\ref{sec:unique}, with complex
+conjugation taken from Mathlib's CM-field interface. The module
+\texttt{CandidateFixedAlphaUniqueness} then proves the proposition
+\texttt{CandidateActualPairData.FixedAlphaMultiplicity} as the theorem
+\texttt{fixedAlphaMultiplicity}, with fibre bound $F=1$ and constant
+$C_F=1$. The counting chain of Sections~2--6 and~8 is the theorem
 \begin{Verbatim}[fontsize=\small]
 CandidateCompletedAssembly.powerSaving_of_fixedAlphaMultiplicity
   (hMultiplicity : FixedAlphaMultiplicity) :
   CandidateTarget.CandidatePowerSaving
 \end{Verbatim}
-The external input bounds the number of actual prime pairs admitting
-a fixed integral alpha factorization, uniformly for alpha coordinates
-bounded by $T H^u$, by $C_T H^{1/40000}$. The previous section gives
-its ordinary deduction from Evertse--Silverman. This corollary and
-that deduction are not formalized in Lean. In particular this is a
-conditional formal theorem, not an axiom-free formalization of the
-published Diophantine theorem. No other box, determinant, eliminant,
-radial, cone, label-count, or assembly hypothesis appears in the endpoint.
+and \texttt{candidatePowerSaving} is its application to
+\texttt{fixedAlphaMultiplicity}.
 
-The source repository includes a fresh-build verifier, pinned Lean
-and Mathlib versions, the exact statement of the external input,
-source hashes and axiom audit results. The verifier builds project
-modules from source against cached pinned Mathlib; it does not claim
-a new proof of Mathlib or a fresh dependency download. The code does
-not expand the enormous eliminant or evaluation determinant. It
-proves their existence and the required bounds abstractly.
-
-This preprint has not undergone independent external review. Internal
-AI-assisted audits, exact arithmetic checks, kernel compilation and
-research novelty are different standards. The result concerns the
-specified large-prime cutoff only and gives no proof of abc.
+The source repository contains the 107 Lean modules of the
+development, a verifier that builds all of them from source against
+the pinned Lean and cached pinned Mathlib versions, source hashes, and
+the axiom reports of that build. The code does not expand the eliminant
+or the evaluation determinant; it proves their existence and the
+required bounds abstractly.
 
 \paragraph{Authorship and assistance.}
 The research notes, proof development, computational checks, formalization,

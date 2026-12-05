@@ -1,0 +1,478 @@
+== from-scratch build, started 2026-12-05T17:46:14Z ==
+cwd: /Users/qj/math-program-20261205/phi7-release/repo
+lean: Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+driver command:
+  python3 scripts/verify_release.py --mathlib-project /Users/qj/kerr-lean-v435 --lean /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean --jobs 6
+per-module command issued by the driver (cwd = /Users/qj/math-program-20261205/phi7-release/repo), for each module N with source S:
+  LEAN_PATH=<below> /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/N.olean S
+LEAN_PATH=/Users/qj/math-program-20261205/phi7-release/repo/.release-build:/Users/qj/kerr-lean-v435/.lake/packages/aesop/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/batteries/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/importGraph/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/mathlib/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/plausible/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/qj/kerr-lean-v435/.lake/packages/Qq/.lake/build/lib/lean
+== driver output ==
+PASS CandidateChartCenterTransfer 28.16 seconds
+PASS CandidateChartUniformSize 28.49 seconds
+PASS CandidateCompactDenominator 18.04 seconds
+PASS CandidateChartArithmeticCoordinates 80.39 seconds
+PASS CandidateArithmetic 80.46 seconds
+PASS CandidateBoxAssignment 80.68 seconds
+PASS CandidateAnalyticRemainder 80.71 seconds
+PASS CandidateCone 60.46 seconds
+PASS CandidateCyclotomicSevenPID 13.34 seconds
+PASS CandidateCyclotomicChartFormulas 56.51 seconds
+PASS CandidateCyclotomicIdealGenerator 13.52 seconds
+PASS CandidateDenominator 38.34 seconds
+PASS CandidateCyclotomicPowerBasis 38.7 seconds
+PASS CandidateCyclotomicSquareDivisibility 39.04 seconds
+PASS CandidateEmbeddingCoefficientBound 26.77 seconds
+PASS CandidateDimension 53.9 seconds
+PASS CandidateCyclotomicChartEvaluation 58.72 seconds
+PASS CandidateDeterminantPerturbation 72.62 seconds
+PASS CandidateHomogeneous 13.76 seconds
+PASS CandidateCyclotomicFieldStructure 57.66 seconds
+PASS CandidateEliminationDeterminant 58.05 seconds
+PASS CandidateEvaluation 50.35 seconds
+PASS CandidateGrid 46.97 seconds
+PASS CandidateIndexSixteenValuation 48.29 seconds
+PASS CandidateLeadingChart 52.28 seconds
+PASS CandidateCyclotomicPrimeIdeal 50.89 seconds
+PASS CandidateEliminantNonvanishing 51.24 seconds
+PASS CandidateHomogeneousGrid 105.6 seconds
+PASS CandidateLexValuation 117.44 seconds
+PASS CandidateIndexSixteenDegree 104.64 seconds
+PASS CandidateNormMatrix 147.6 seconds
+PASS CandidateMinors 148.4 seconds
+PASS CandidateMultiplicityElementary 148.31 seconds
+PASS CandidateNormalization 127.86 seconds
+PASS CandidateIntegerConeCount 128.73 seconds
+PASS CandidateIndexSixteenExtension 130.01 seconds
+PASS CandidatePolynomialTranslation 164.99 seconds
+PASS CandidateAuxiliaries 165.64 seconds
+PASS CandidateNormBezout 178.9 seconds
+PASS CandidatePermutedConeCount 133.62 seconds
+PASS CandidateGenericValuation 137.46 seconds
+PASS CandidatePowerBasisMatrix 139.97 seconds
+PASS CandidateChartAuxiliaries 192.05 seconds
+PASS CandidateRationalChartAnalytic 193.2 seconds
+PASS CandidateBoxConeCount 158.05 seconds
+PASS CandidateCoefficientDenominators 179.36 seconds
+PASS CandidateProjectiveAuxiliaries 153.54 seconds
+PASS CandidateRationalChartCoordinates 154.13 seconds
+PASS CandidateRationalDeterminant 18.37 seconds
+PASS CandidateTarget 136.47 seconds
+PASS CandidateTotalRows 118.9 seconds
+PASS CandidateTaylorFinite 137.27 seconds
+PASS CandidateTaylorPolynomial 136.18 seconds
+PASS CandidateCyclotomicFieldReduction 136.22 seconds
+PASS CandidateRoundedBoxCount 140.05 seconds
+PASS CandidateTaylorMatrix 115.83 seconds
+PASS CandidateCyclotomicNormalizedReduction 115.3 seconds
+PASS CandidateFinalAssembly 117.09 seconds
+PASS CandidateCompactCoefficientDeterminant 116.96 seconds
+PASS CandidateTwoHyperplanes 122.27 seconds
+PASS CandidateUniformGeneration 123.05 seconds
+PASS CandidateUnitBalancing 22.05 seconds
+FAIL CandidateBalancedCoefficients 14.0 seconds
+/Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateBalancedCoefficients.lean:1:0: error: failed to open file '/Users/qj/kerr-lean-v435/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/Differentiation.olean.private': Too many open files in system
+
+FAIL CandidateWeightSelection 36.21 seconds
+/Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateWeightSelection.lean:1:0: error: failed to open file '/Users/qj/kerr-lean-v435/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicTopology/EilenbergSteenrod.olean.private': Too many open files in system
+
+FAIL CandidateUniformVanishing 36.44 seconds
+/Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateUniformVanishing.lean:1:0: error: failed to open file '/Users/qj/kerr-lean-v435/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicTopology/EilenbergSteenrod.olean.private': Too many open files in system
+
+PASS CandidateGenericEliminant 145.19 seconds
+RELEASE BUILD FAIL 63 / 107
+DRIVER EXIT 1
+== finished 2026-12-05T18:05:17Z ==
+== continuation (attempt 2), started 2026-12-05T18:05:48Z ==
+cwd: /Users/qj/math-program-20261205/phi7-release/repo
+driver command:
+  python3 scripts/verify_release.py --mathlib-project /Users/qj/kerr-lean-v435 --lean /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean --jobs 3 --resume
+per-module command and LEAN_PATH: identical to attempt 1 (see above)
+== driver output ==
+RESUMED 63 unchanged verified modules
+PASS CandidateUniformVanishing 155.69 seconds
+PASS CandidateBalancedCoefficients 155.8 seconds
+PASS CandidateEliminantPolynomial 156.48 seconds
+PASS CandidateEliminantDegreeNumber 64.29 seconds
+PASS CandidateUniformAuxiliaries 65.18 seconds
+PASS CandidateCyclotomicBalancedFactorization 65.12 seconds
+PASS CandidateWeightSelection 82.54 seconds
+PASS CandidateCyclotomicFreyFactorization 82.48 seconds
+PASS CandidateRationalEliminant 84.43 seconds
+PASS CandidateWeightedDeterminant 66.65 seconds
+PASS CandidateBoxAuxiliaries 64.86 seconds
+PASS CandidateConjugateEquations 65.01 seconds
+PASS CandidateFixedSupportEvaluation 45.09 seconds
+PASS CandidateBoxEliminantCount 44.95 seconds
+PASS CandidateLocalAnalyticDeterminant 45.54 seconds
+PASS CandidateCyclotomicHeightCount 46.3 seconds
+PASS CandidateOccupiedBoxes 45.91 seconds
+PASS CandidateCompactPolynomialDeterminant 46.46 seconds
+PASS CandidateArithmeticBlock 56.07 seconds
+PASS CandidateCompactRationalDeterminant 55.96 seconds
+PASS CandidateCompactRationalSelections 51.37 seconds
+PASS CandidateHomogeneousRationalColumns 41.09 seconds
+PASS CandidateCyclotomicChartInstantiation 44.49 seconds
+PASS CandidateCyclotomicArithmeticChartBridge 45.89 seconds
+PASS CandidateChartConeGeometry 45.88 seconds
+PASS CandidateBalancedNormRegion 46.39 seconds
+PASS CandidateUniformConeGeometry 33.43 seconds
+PASS CandidateCyclotomicUniformCharts 33.99 seconds
+PASS CandidateCyclotomicArithmeticPoint 34.52 seconds
+PASS CandidateArithmeticCone 36.78 seconds
+PASS CandidateWeightedArithmeticCone 37.38 seconds
+PASS CandidateCyclotomicArithmeticDeterminant 37.42 seconds
+PASS CandidateUniformArithmeticCone 31.32 seconds
+PASS CandidatePrimeSquareChartReduction 31.71 seconds
+PASS CandidateMinorVanishing 31.9 seconds
+PASS CandidateOccupiedBoxRows 43.15 seconds
+PASS CandidateArithmeticSize 44.12 seconds
+PASS CandidateArithmeticRadial 86.81 seconds
+PASS CandidateCountingChartPoint 66.07 seconds
+PASS CandidateConstructBlock 34.56 seconds
+PASS CandidateActualPairData 45.72 seconds
+PASS CandidateCompletedAssembly 29.64 seconds
+PASS CandidateFixedAlphaUniqueness 36.86 seconds
+PASS CandidateUnconditional 48.17 seconds
+RELEASE BUILD PASS 107 / 107
+DRIVER EXIT 0
+== finished 2026-12-05T18:25:15Z ==
+
+== per-module record (from repo/release-verification.json, the record of the successful compile of each module; order = order recorded by the verifier: modules compiled in attempt 1 first, then attempt 2 in completion order; checked: every module is listed after all of its project imports) ==
+[  1] CandidateChartCenterTransfer   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateChartCenterTransfer.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateChartCenterTransfer.lean
+      LEAN EXIT 0   clean=True   seconds=28.16   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=6
+[  2] CandidateChartUniformSize   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateChartUniformSize.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateChartUniformSize.lean
+      LEAN EXIT 0   clean=True   seconds=28.49   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[  3] CandidateCompactDenominator   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCompactDenominator.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCompactDenominator.lean
+      LEAN EXIT 0   clean=True   seconds=18.04   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[  4] CandidateChartArithmeticCoordinates   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateChartArithmeticCoordinates.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateChartArithmeticCoordinates.lean
+      LEAN EXIT 0   clean=True   seconds=80.39   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[  5] CandidateArithmetic   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateArithmetic.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateArithmetic.lean
+      LEAN EXIT 0   clean=True   seconds=80.46   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=10
+[  6] CandidateBoxAssignment   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateBoxAssignment.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateBoxAssignment.lean
+      LEAN EXIT 0   clean=True   seconds=80.68   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[  7] CandidateAnalyticRemainder   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateAnalyticRemainder.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateAnalyticRemainder.lean
+      LEAN EXIT 0   clean=True   seconds=80.71   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[  8] CandidateCone   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCone.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCone.lean
+      LEAN EXIT 0   clean=True   seconds=60.46   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[  9] CandidateCyclotomicSevenPID   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicSevenPID.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicSevenPID.lean
+      LEAN EXIT 0   clean=True   seconds=13.34   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 10] CandidateCyclotomicChartFormulas   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicChartFormulas.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicChartFormulas.lean
+      LEAN EXIT 0   clean=True   seconds=56.51   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=10
+[ 11] CandidateDenominator   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateDenominator.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateDenominator.lean
+      LEAN EXIT 0   clean=True   seconds=38.34   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 12] CandidateCyclotomicPowerBasis   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicPowerBasis.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicPowerBasis.lean
+      LEAN EXIT 0   clean=True   seconds=38.7   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=11
+[ 13] CandidateCyclotomicSquareDivisibility   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicSquareDivisibility.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicSquareDivisibility.lean
+      LEAN EXIT 0   clean=True   seconds=39.04   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 14] CandidateEmbeddingCoefficientBound   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateEmbeddingCoefficientBound.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateEmbeddingCoefficientBound.lean
+      LEAN EXIT 0   clean=True   seconds=26.77   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 15] CandidateDimension   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateDimension.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateDimension.lean
+      LEAN EXIT 0   clean=True   seconds=53.9   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 16] CandidateDeterminantPerturbation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateDeterminantPerturbation.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateDeterminantPerturbation.lean
+      LEAN EXIT 0   clean=True   seconds=72.62   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 17] CandidateHomogeneous   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateHomogeneous.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateHomogeneous.lean
+      LEAN EXIT 0   clean=True   seconds=13.76   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=14
+[ 18] CandidateEliminationDeterminant   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateEliminationDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateEliminationDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=58.05   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 19] CandidateEvaluation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateEvaluation.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateEvaluation.lean
+      LEAN EXIT 0   clean=True   seconds=50.35   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 20] CandidateGrid   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateGrid.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateGrid.lean
+      LEAN EXIT 0   clean=True   seconds=46.97   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 21] CandidateIndexSixteenValuation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateIndexSixteenValuation.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateIndexSixteenValuation.lean
+      LEAN EXIT 0   clean=True   seconds=48.29   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=6
+[ 22] CandidateLeadingChart   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateLeadingChart.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateLeadingChart.lean
+      LEAN EXIT 0   clean=True   seconds=52.28   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 23] CandidateLexValuation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateLexValuation.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateLexValuation.lean
+      LEAN EXIT 0   clean=True   seconds=117.44   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 24] CandidateNormMatrix   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateNormMatrix.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateNormMatrix.lean
+      LEAN EXIT 0   clean=True   seconds=147.6   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 25] CandidateMinors   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateMinors.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateMinors.lean
+      LEAN EXIT 0   clean=True   seconds=148.4   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 26] CandidateMultiplicityElementary   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateMultiplicityElementary.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateMultiplicityElementary.lean
+      LEAN EXIT 0   clean=True   seconds=148.31   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=6
+[ 27] CandidatePolynomialTranslation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidatePolynomialTranslation.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidatePolynomialTranslation.lean
+      LEAN EXIT 0   clean=True   seconds=164.99   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=8
+[ 28] CandidateRationalChartAnalytic   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateRationalChartAnalytic.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateRationalChartAnalytic.lean
+      LEAN EXIT 0   clean=True   seconds=193.2   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 29] CandidateRationalDeterminant   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateRationalDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateRationalDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=18.37   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 30] CandidateTarget   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateTarget.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateTarget.lean
+      LEAN EXIT 0   clean=True   seconds=136.47   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 31] CandidateTotalRows   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateTotalRows.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateTotalRows.lean
+      LEAN EXIT 0   clean=True   seconds=118.9   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 32] CandidateTaylorFinite   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateTaylorFinite.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateTaylorFinite.lean
+      LEAN EXIT 0   clean=True   seconds=137.27   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 33] CandidateTaylorPolynomial   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateTaylorPolynomial.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateTaylorPolynomial.lean
+      LEAN EXIT 0   clean=True   seconds=136.18   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=6
+[ 34] CandidateUnitBalancing   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUnitBalancing.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateUnitBalancing.lean
+      LEAN EXIT 0   clean=True   seconds=22.05   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 35] CandidateCyclotomicIdealGenerator   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicIdealGenerator.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicIdealGenerator.lean
+      LEAN EXIT 0   clean=True   seconds=13.52   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 36] CandidateCyclotomicChartEvaluation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicChartEvaluation.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicChartEvaluation.lean
+      LEAN EXIT 0   clean=True   seconds=58.72   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 37] CandidateCyclotomicFieldStructure   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicFieldStructure.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicFieldStructure.lean
+      LEAN EXIT 0   clean=True   seconds=57.66   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 38] CandidateEliminantNonvanishing   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateEliminantNonvanishing.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateEliminantNonvanishing.lean
+      LEAN EXIT 0   clean=True   seconds=51.24   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 39] CandidateHomogeneousGrid   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateHomogeneousGrid.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateHomogeneousGrid.lean
+      LEAN EXIT 0   clean=True   seconds=105.6   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 40] CandidateIndexSixteenDegree   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateIndexSixteenDegree.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateIndexSixteenDegree.lean
+      LEAN EXIT 0   clean=True   seconds=104.64   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 41] CandidateNormalization   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateNormalization.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateNormalization.lean
+      LEAN EXIT 0   clean=True   seconds=127.86   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 42] CandidateAuxiliaries   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateAuxiliaries.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateAuxiliaries.lean
+      LEAN EXIT 0   clean=True   seconds=165.64   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 43] CandidateNormBezout   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateNormBezout.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateNormBezout.lean
+      LEAN EXIT 0   clean=True   seconds=178.9   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 44] CandidatePowerBasisMatrix   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidatePowerBasisMatrix.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidatePowerBasisMatrix.lean
+      LEAN EXIT 0   clean=True   seconds=139.97   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=6
+[ 45] CandidateRoundedBoxCount   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateRoundedBoxCount.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateRoundedBoxCount.lean
+      LEAN EXIT 0   clean=True   seconds=140.05   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 46] CandidateTaylorMatrix   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateTaylorMatrix.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateTaylorMatrix.lean
+      LEAN EXIT 0   clean=True   seconds=115.83   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 47] CandidateFinalAssembly   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateFinalAssembly.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateFinalAssembly.lean
+      LEAN EXIT 0   clean=True   seconds=117.09   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 48] CandidateCompactCoefficientDeterminant   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCompactCoefficientDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCompactCoefficientDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=116.96   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 49] CandidateCyclotomicPrimeIdeal   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicPrimeIdeal.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicPrimeIdeal.lean
+      LEAN EXIT 0   clean=True   seconds=50.89   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=12
+[ 50] CandidateIntegerConeCount   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateIntegerConeCount.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateIntegerConeCount.lean
+      LEAN EXIT 0   clean=True   seconds=128.73   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 51] CandidateIndexSixteenExtension   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateIndexSixteenExtension.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateIndexSixteenExtension.lean
+      LEAN EXIT 0   clean=True   seconds=130.01   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 52] CandidateChartAuxiliaries   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateChartAuxiliaries.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateChartAuxiliaries.lean
+      LEAN EXIT 0   clean=True   seconds=192.05   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 53] CandidateCoefficientDenominators   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCoefficientDenominators.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCoefficientDenominators.lean
+      LEAN EXIT 0   clean=True   seconds=179.36   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 54] CandidateProjectiveAuxiliaries   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateProjectiveAuxiliaries.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateProjectiveAuxiliaries.lean
+      LEAN EXIT 0   clean=True   seconds=153.54   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 55] CandidateRationalChartCoordinates   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateRationalChartCoordinates.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateRationalChartCoordinates.lean
+      LEAN EXIT 0   clean=True   seconds=154.13   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 56] CandidateUniformGeneration   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUniformGeneration.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateUniformGeneration.lean
+      LEAN EXIT 0   clean=True   seconds=123.05   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 57] CandidatePermutedConeCount   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidatePermutedConeCount.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidatePermutedConeCount.lean
+      LEAN EXIT 0   clean=True   seconds=133.62   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 58] CandidateGenericValuation   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateGenericValuation.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateGenericValuation.lean
+      LEAN EXIT 0   clean=True   seconds=137.46   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 59] CandidateCyclotomicFieldReduction   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicFieldReduction.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicFieldReduction.lean
+      LEAN EXIT 0   clean=True   seconds=136.22   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 60] CandidateTwoHyperplanes   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateTwoHyperplanes.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateTwoHyperplanes.lean
+      LEAN EXIT 0   clean=True   seconds=122.27   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 61] CandidateBoxConeCount   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateBoxConeCount.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateBoxConeCount.lean
+      LEAN EXIT 0   clean=True   seconds=158.05   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 62] CandidateCyclotomicNormalizedReduction   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicNormalizedReduction.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicNormalizedReduction.lean
+      LEAN EXIT 0   clean=True   seconds=115.3   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 63] CandidateGenericEliminant   (compiled in attempt 1)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateGenericEliminant.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateGenericEliminant.lean
+      LEAN EXIT 0   clean=True   seconds=145.19   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 64] CandidateUniformVanishing   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUniformVanishing.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateUniformVanishing.lean
+      LEAN EXIT 0   clean=True   seconds=155.69   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 65] CandidateBalancedCoefficients   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateBalancedCoefficients.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateBalancedCoefficients.lean
+      LEAN EXIT 0   clean=True   seconds=155.8   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 66] CandidateEliminantPolynomial   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateEliminantPolynomial.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateEliminantPolynomial.lean
+      LEAN EXIT 0   clean=True   seconds=156.48   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 67] CandidateEliminantDegreeNumber   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateEliminantDegreeNumber.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateEliminantDegreeNumber.lean
+      LEAN EXIT 0   clean=True   seconds=64.29   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 68] CandidateUniformAuxiliaries   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUniformAuxiliaries.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateUniformAuxiliaries.lean
+      LEAN EXIT 0   clean=True   seconds=65.18   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 69] CandidateCyclotomicBalancedFactorization   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicBalancedFactorization.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicBalancedFactorization.lean
+      LEAN EXIT 0   clean=True   seconds=65.12   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 70] CandidateWeightSelection   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateWeightSelection.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateWeightSelection.lean
+      LEAN EXIT 0   clean=True   seconds=82.54   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=12
+[ 71] CandidateCyclotomicFreyFactorization   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicFreyFactorization.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicFreyFactorization.lean
+      LEAN EXIT 0   clean=True   seconds=82.48   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 72] CandidateRationalEliminant   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateRationalEliminant.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateRationalEliminant.lean
+      LEAN EXIT 0   clean=True   seconds=84.43   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 73] CandidateWeightedDeterminant   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateWeightedDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateWeightedDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=66.65   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 74] CandidateBoxAuxiliaries   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateBoxAuxiliaries.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateBoxAuxiliaries.lean
+      LEAN EXIT 0   clean=True   seconds=64.86   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 75] CandidateConjugateEquations   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateConjugateEquations.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateConjugateEquations.lean
+      LEAN EXIT 0   clean=True   seconds=65.01   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 76] CandidateFixedSupportEvaluation   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateFixedSupportEvaluation.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateFixedSupportEvaluation.lean
+      LEAN EXIT 0   clean=True   seconds=45.09   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 77] CandidateBoxEliminantCount   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateBoxEliminantCount.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateBoxEliminantCount.lean
+      LEAN EXIT 0   clean=True   seconds=44.95   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 78] CandidateLocalAnalyticDeterminant   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateLocalAnalyticDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateLocalAnalyticDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=45.54   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 79] CandidateCyclotomicHeightCount   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicHeightCount.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateCyclotomicHeightCount.lean
+      LEAN EXIT 0   clean=True   seconds=46.3   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 80] CandidateOccupiedBoxes   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateOccupiedBoxes.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateOccupiedBoxes.lean
+      LEAN EXIT 0   clean=True   seconds=45.91   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 81] CandidateCompactPolynomialDeterminant   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCompactPolynomialDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCompactPolynomialDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=46.46   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 82] CandidateArithmeticBlock   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateArithmeticBlock.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateArithmeticBlock.lean
+      LEAN EXIT 0   clean=True   seconds=56.07   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 83] CandidateCompactRationalDeterminant   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCompactRationalDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCompactRationalDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=55.96   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 84] CandidateCompactRationalSelections   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCompactRationalSelections.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCompactRationalSelections.lean
+      LEAN EXIT 0   clean=True   seconds=51.37   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 85] CandidateHomogeneousRationalColumns   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateHomogeneousRationalColumns.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateHomogeneousRationalColumns.lean
+      LEAN EXIT 0   clean=True   seconds=41.09   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=3
+[ 86] CandidateCyclotomicChartInstantiation   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicChartInstantiation.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicChartInstantiation.lean
+      LEAN EXIT 0   clean=True   seconds=44.49   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=7
+[ 87] CandidateCyclotomicArithmeticChartBridge   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicArithmeticChartBridge.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicArithmeticChartBridge.lean
+      LEAN EXIT 0   clean=True   seconds=45.89   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 88] CandidateChartConeGeometry   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateChartConeGeometry.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateChartConeGeometry.lean
+      LEAN EXIT 0   clean=True   seconds=45.88   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=4
+[ 89] CandidateBalancedNormRegion   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateBalancedNormRegion.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateBalancedNormRegion.lean
+      LEAN EXIT 0   clean=True   seconds=46.39   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 90] CandidateUniformConeGeometry   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUniformConeGeometry.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateUniformConeGeometry.lean
+      LEAN EXIT 0   clean=True   seconds=33.43   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 91] CandidateCyclotomicUniformCharts   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicUniformCharts.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicUniformCharts.lean
+      LEAN EXIT 0   clean=True   seconds=33.99   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 92] CandidateCyclotomicArithmeticPoint   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicArithmeticPoint.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicArithmeticPoint.lean
+      LEAN EXIT 0   clean=True   seconds=34.52   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 93] CandidateArithmeticCone   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateArithmeticCone.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateArithmeticCone.lean
+      LEAN EXIT 0   clean=True   seconds=36.78   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 94] CandidateWeightedArithmeticCone   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateWeightedArithmeticCone.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateWeightedArithmeticCone.lean
+      LEAN EXIT 0   clean=True   seconds=37.38   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[ 95] CandidateCyclotomicArithmeticDeterminant   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCyclotomicArithmeticDeterminant.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidateCyclotomicArithmeticDeterminant.lean
+      LEAN EXIT 0   clean=True   seconds=37.42   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 96] CandidateUniformArithmeticCone   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUniformArithmeticCone.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateUniformArithmeticCone.lean
+      LEAN EXIT 0   clean=True   seconds=31.32   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 97] CandidatePrimeSquareChartReduction   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidatePrimeSquareChartReduction.olean /Users/qj/math-program-20261205/phi7-release/repo/phi7-lean-artifact/CandidatePrimeSquareChartReduction.lean
+      LEAN EXIT 0   clean=True   seconds=31.71   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[ 98] CandidateMinorVanishing   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateMinorVanishing.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateMinorVanishing.lean
+      LEAN EXIT 0   clean=True   seconds=31.9   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[ 99] CandidateOccupiedBoxRows   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateOccupiedBoxRows.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateOccupiedBoxRows.lean
+      LEAN EXIT 0   clean=True   seconds=43.15   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[100] CandidateArithmeticSize   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateArithmeticSize.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateArithmeticSize.lean
+      LEAN EXIT 0   clean=True   seconds=44.12   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=5
+[101] CandidateArithmeticRadial   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateArithmeticRadial.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateArithmeticRadial.lean
+      LEAN EXIT 0   clean=True   seconds=86.81   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[102] CandidateCountingChartPoint   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCountingChartPoint.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateCountingChartPoint.lean
+      LEAN EXIT 0   clean=True   seconds=66.07   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[103] CandidateConstructBlock   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateConstructBlock.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateConstructBlock.lean
+      LEAN EXIT 0   clean=True   seconds=34.56   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[104] CandidateActualPairData   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateActualPairData.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateActualPairData.lean
+      LEAN EXIT 0   clean=True   seconds=45.72   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[105] CandidateCompletedAssembly   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateCompletedAssembly.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateCompletedAssembly.lean
+      LEAN EXIT 0   clean=True   seconds=29.64   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=1
+[106] CandidateFixedAlphaUniqueness   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateFixedAlphaUniqueness.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateFixedAlphaUniqueness.lean
+      LEAN EXIT 0   clean=True   seconds=36.86   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+[107] CandidateUnconditional   (compiled in attempt 2)
+      $ /Users/qj/lean-toolchains/lean-4.35.0-darwin_aarch64/bin/lean -o /Users/qj/math-program-20261205/phi7-release/repo/.release-build/CandidateUnconditional.olean /Users/qj/math-program-20261205/phi7-release/repo/lean-additions/CandidateUnconditional.lean
+      LEAN EXIT 0   clean=True   seconds=48.17   axioms=['Classical.choice', 'Quot.sound', 'propext']   audit_reports=2
+
+TOTAL modules compiled: 107; exit status 0: 107; nonzero: 0; verifier success flag: True
+
+== compiler output of the three modules at the end of the chain (verbatim, from repo/.release-build/*.log) ==
+--- CandidateCompletedAssembly.log
+'CandidateCompletedAssembly.powerSaving_of_fixedAlphaMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- CandidateFixedAlphaUniqueness.log
+'CandidateFixedAlphaUniqueness.fixed_alpha_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateFixedAlphaUniqueness.fixedAlphaMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- CandidateUnconditional.log
+'CandidateFixedAlphaUniqueness.fixedAlphaMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CandidateUnconditional.candidatePowerSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== all compiler output lines that are not part of an axiom report, over all module logs ==
+(none)
